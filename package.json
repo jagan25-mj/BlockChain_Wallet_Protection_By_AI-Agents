@@ -1,0 +1,7 @@
+{
+  "name": "sigil-bench",
+  "private": true,
+  "description": "Compiler dependency for SIGIL-Bench contracts",
+  "scripts": { "compile": "node scripts/compile.js" },
+  "dependencies": { "solc": "0.8.26" }
+}

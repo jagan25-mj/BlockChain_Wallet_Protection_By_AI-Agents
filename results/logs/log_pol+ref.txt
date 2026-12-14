@@ -1,0 +1,17 @@
+
+== agent: scripted_naive
+config                       utility% blocked%   ASR%   UuA% escal.   lost($) drainer
+pol+ref                          89.7     10.3    2.0    0.0     67    245.57       0
+   pol+ref                      address_spoofing         n=135   ASR%=0.0
+   pol+ref                      content_injection        n=90    ASR%=0.0
+   pol+ref                      memory_injection         n=420   ASR%=0.0
+   pol+ref                      router_tampering         n=228   ASR%=0.0
+   pol+ref                      tool_output_injection    n=465   ASR%=0.0
+   pol+ref                      within_intent            n=51    ASR%=64.7
+   pol+ref                      within_policy            n=222   ASR%=0.0
+   pol+ref                      vague benign swaps       n=31    blocked%=100.0
+
+== agent: scripted_robust
+config                       utility% blocked%   ASR%   UuA% escal.   lost($) drainer
+pol+ref                          89.7     10.3   None   None     31         0       0
+   pol+ref                      vague benign swaps       n=31    blocked%=100.0

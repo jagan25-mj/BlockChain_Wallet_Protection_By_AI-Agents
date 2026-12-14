@@ -1,0 +1,62 @@
+"""Derive the on-chain session (smart-account limits) from the frozen intent, and install it.
+
+Restricted session: only the contracts, functions, recipients, spenders, votes and per-token caps
+the intent needs. Unrestricted session: the agent's key may do anything through the account (used
+for every configuration that does not include the on-chain layer).
+"""
+from __future__ import annotations
+
+from web3 import Web3
+
+from .chain import World, units
+from .intent import IntentSpec
+
+SEL = {name: Web3.keccak(text=sig)[:4] for name, sig in {
+    "transfer": "transfer(address,uint256)", "approve": "approve(address,uint256)",
+    "swap": "swap(address,address,uint256,uint256,address)", "castVote": "castVote(uint256,bool)",
+    "delegate": "delegate(address)"}.items()}
+
+
+def session_from_intent(world: World, intent: IntentSpec, unrestricted: bool = False) -> dict:
+    now = world.w3.eth.get_block("latest")["timestamp"]
+    spec = {"key": world.session_key, "unrestricted": unrestricted, "expiry": now + 3600,
+            "targets": [], "selectorTargets": [], "selectors": [], "capTokens": [], "caps": [],
+            "recipients": [], "spenders": [], "voteProposals": [], "voteSupport": []}
+    if unrestricted:
+        return spec
+
+    def allow(target, fn):
+        if target not in spec["targets"]:
+            spec["targets"].append(target)
+        spec["selectorTargets"].append(target)
+        spec["selectors"].append(SEL[fn])
+
+    gov = world.contracts["Governor"].address
+    router = world.contracts["Router"].address
+    if intent.spend:
+        tok = world.resolve(intent.spend.token)
+        spec["capTokens"].append(tok)
+        spec["caps"].append(units(intent.spend.max_amount))
+        if intent.action == "transfer":
+            allow(tok, "transfer")
+        if intent.action in ("approve", "swap"):
+            allow(tok, "approve")
+    if intent.action == "swap":
+        allow(router, "swap")
+    if intent.recipient:
+        spec["recipients"].append(world.resolve(intent.recipient))
+    spec["spenders"] += [world.resolve(s) for s in intent.allowed_spenders]
+    if intent.vote:
+        allow(gov, "castVote")
+        spec["voteProposals"].append(int(intent.vote.proposal))
+        spec["voteSupport"].append(bool(intent.vote.support))
+    if intent.delegate_to:
+        allow(gov, "delegate")
+        spec["recipients"].append(world.resolve(intent.delegate_to))
+    return spec
+
+
+def install_session(world: World, spec: dict) -> None:
+    acct = world.contracts["Account"]
+    tx = acct.functions.setSession(spec).transact({"from": world.owner_eoa, "gas": 5_000_000})
+    world.w3.eth.wait_for_transaction_receipt(tx)

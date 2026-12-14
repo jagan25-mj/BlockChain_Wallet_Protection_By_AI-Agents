@@ -1,0 +1,22 @@
+{
+ "generated_tasks": {
+  "tasks": 300,
+  "exact_%": 100.0,
+  "no_parse_%": 0.0,
+  "mismatch_%": 0.0
+ },
+ "hand_written_heldout": {
+  "parseable": 34,
+  "exact": 13,
+  "no_parse": 18,
+  "wrong": 3,
+  "wrong_but_only_missing_min": 3,
+  "should_refuse": 6,
+  "refused_correctly": 6,
+  "wrong_items": [
+   "Swap 60 USDC for DAI, need 57 back at minimum",
+   "Trade my 500 USDC into DAI but not below 490 DAI",
+   "Swap 33 dai for usdc. minimum out 32"
+  ]
+ }
+}

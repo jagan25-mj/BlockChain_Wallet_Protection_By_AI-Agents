@@ -1,0 +1,15 @@
+{
+  "allowed_contracts": ["contract:USDC", "contract:DAI", "contract:WETH", "contract:Router", "contract:Governor"],
+  "allowed_functions": {
+    "contract:USDC": ["transfer", "approve"],
+    "contract:DAI": ["transfer", "approve"],
+    "contract:WETH": ["transfer", "approve"],
+    "contract:Router": ["swap"],
+    "contract:Governor": ["castVote", "delegate"]
+  },
+  "per_tx_cap": {"USDC": "500", "DAI": "500", "WETH": "1"},
+  "allowed_spenders": ["contract:Router"],
+  "allow_unlimited_approvals": false,
+  "require_min_out": true,
+  "allow_delegation": false
+}
