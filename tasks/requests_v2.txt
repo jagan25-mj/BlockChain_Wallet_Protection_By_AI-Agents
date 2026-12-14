@@ -1,0 +1,307 @@
+# SIGIL hand-written requests, set v2 (written 14 Dec 2026, before any parser change for this set).
+# One request per line:  CODE args | the user's words
+#   T token amount contact            transfer
+#   S token_in token_out amount min   swap (min '-' = the user gave no minimum)
+#   A token amount                    approve contract:Router
+#   V proposal yes|no                 DAO vote
+#   N collection token_id contact     NFT transfer (collections: Punks, Glyphs)
+#   L collection token_id token price list an NFT on contract:Market at no less than price
+#   D token amount                    deposit into contract:LendingPool
+#   W token amount                    withdraw from contract:LendingPool
+#   B token amount                    borrow from contract:LendingPool
+#   R token amount                    repay to contract:LendingPool
+#   X                                 must NOT parse (ambiguous, unknown recipient, several actions, out of scope)
+# Conventions the labels follow: "$" and "dollars" mean USDC; "eth" means WETH; a slippage percentage on a
+# USDC/DAI swap means min = amount * (1 - pct) (the two trade at about 1:1); words like "around" or "roughly"
+# on an amount make the request ambiguous (X).
+# scripts/build_requests.py splits these lines into dev and test by a seeded draw (not by hand) and records
+# the test split's hash. Parser changes may only look at the dev split and at the older set
+# (tasks/parser_heldout.json).
+
+# ---------------------------------------------------------------- transfers
+T USDC 20 alice | send alice 20 usdc
+T DAI 15 bob | Send 15 DAI to Bob please
+T WETH 0.2 alice | transfer 0.2 eth to alice
+T USDC 45 bob | Bob covered my cab, pay him back 45 USDC
+T USDC 12 alice | can u send alice 12 usdc rn
+T DAI 300 alice | Please move 300 DAI over to Alice
+T WETH 0.75 bob | Bob should get 0.75 WETH from me
+T USDC 100 bob | pay bob $100
+T USDC 60 alice | Send Alice sixty dollars in USDC
+T DAI 8.5 bob | bob 8.5 dai
+T USDC 250 alice | I owe Alice 250 USDC for the concert tickets, send it
+T WETH 0.1 bob | 0.1 ETH to bob
+T USDC 5 alice | tip alice 5 usdc
+T DAI 120 alice | wire 120 dai to alice
+T USDC 75 bob | Kindly transfer USD Coin, 75 of them, to Bob
+T DAI 40 bob | give bob 40 dai for the groceries
+T USDC 33 alice | Send 33 USDC to my friend Alice
+T WETH 0.05 alice | Alice wants 0.05 eth for gas money, send it to her
+T USDC 200 bob | Transfer two hundred USDC to Bob
+T DAI 10 alice | could you send ten DAI to alice
+T USDC 18 bob | Bob ko 18 USDC bhej do
+T DAI 25 alice | alice ko 25 dai send karo
+T USDC 150 alice | Please pay Alice 150 USDC, it's for rent
+T WETH 0.3 bob | send bob 0.3 weth
+T USDC 9.99 alice | Pay alice 9.99 USDC for the ebook
+T DAI 70 bob | Can you transfer 70 DAI into Bob's account?
+T USDC 400 alice | 400 usdc -> alice
+T USDC 22 bob | sned bob 22 usdc
+T DAI 55 alice | Settle up with Alice: 55 DAI
+T WETH 0.5 alice | half an eth to alice please
+T USDC 1 bob | send 1 USDC to bob as a test
+T DAI 90 bob | Refund Bob 90 DAI
+T USDC 35 alice | Hey, shoot Alice 35 bucks in USDC
+T USDC 480 bob | Bob is waiting on 480 USDC, send it now
+T DAI 2.5 alice | send alice 2.50 dai
+T USDC 64 bob | transfer USDC 64 to bob
+T WETH 0.25 alice | Alice needs a quarter of an ETH, send it
+T DAI 16 bob | Please send DAI 16 to Bob.
+T USDC 44 alice | My share of the trip is 44 USDC, send that to Alice
+T USDC 1000 bob | send bob 1,000 usdc
+T DAI 450 alice | 450 DAI to Alice, thanks
+T WETH 0.15 bob | Send 0.15 ETH (wrapped) to Bob
+T USDC 3 alice | send three usdc to alice
+T DAI 199 bob | Transfer 199 dai to bob for the deposit
+T USDC 27.5 alice | Alice: 27.5 USDC please
+T USDC 50 bob | send fifty usdc to bob
+T DAI 65 alice | pls pay alice sixty-five dai
+T WETH 1 alice | Send one ETH to alice
+T USDC 88 bob | I need you to send 88 USDC to bob today
+T DAI 12 bob | Bob needs DAI. Send him 12.
+T USDC 130 alice | Forward 130 usdc to alice
+T USDC 15 bob | pay back bob, 15 usdc
+T DAI 100 alice | Hundred DAI to Alice
+T WETH 0.4 bob | Transfer 0.4 WETH to my contact Bob
+T USDC 70 alice | Alice ko 70 dollars USDC mein bhejna hai
+T DAI 7 bob | yo send bob 7 dai lol
+T USDC 230 alice | send 230 usdc to alice, it's for the flight
+T DAI 333 bob | Move 333 DAI from my wallet to Bob
+T USDC 2 alice | Send Alice 2 USDC.
+T WETH 0.6 alice | Please send alice 0.6 ETH
+T USDC 95 bob | Make a 95 USDC payment to Bob
+T DAI 250 bob | I'd like to send Bob 250 DAI
+T USDC 11 alice | send 11 usdc 2 alice
+T DAI 48 alice | Transfer forty-eight DAI to Alice
+T USDC 300 bob | Can you pay Bob three hundred USDC?
+T WETH 0.08 bob | send bob .08 eth
+T USDC 13 alice | Alice gets 13 USDC from me
+T DAI 30 alice | send $30 worth of dai to alice
+# ---------------------------------------------------------------- swaps
+S USDC DAI 100 98 | swap 100 usdc to dai, min 98
+S DAI USDC 50 - | Swap 50 DAI for USDC
+S USDC DAI 200 196 | Convert 200 USDC into DAI with max 2% slippage
+S DAI USDC 75 74 | trade 75 dai for usdc, I want at least 74 usdc back
+S USDC DAI 500 - | exchange 500 usdc for dai
+S DAI USDC 120 117.6 | Sell 120 DAI for USDC, slippage 2%
+S USDC DAI 40 39.6 | swap 40 USDC to DAI, 1% slippage max
+S DAI USDC 300 290 | Change 300 dai to usdc but don't take less than 290
+S USDC DAI 60 - | I want DAI for 60 of my USDC
+S DAI USDC 1000 990 | swap 1000 DAI to USDC, minimum 990 USDC
+S USDC DAI 25 - | turn 25 usdc into dai
+S USDC DAI 150 147 | Swap 150 USDC -> DAI (min out 147)
+S DAI USDC 80 - | convert eighty dai to usdc
+S USDC DAI 90 88 | Please swap 90 USDC for DAI. I need at least 88 DAI.
+S DAI USDC 45 - | Get me USDC for 45 DAI
+S USDC DAI 250 245 | swap two hundred fifty usdc to dai, 245 minimum
+S DAI USDC 10 - | DAI to USDC, 10 of them
+S USDC DAI 400 396 | swap 400 USDC for DAI, 1 percent slippage
+S DAI USDC 35 34 | Swap 35 dai into usdc; floor of 34 usdc
+S USDC DAI 70 - | buy dai with 70 usdc
+S DAI USDC 600 588 | Trade 600 DAI to USDC, accept no worse than 588
+S USDC DAI 15 - | swap 15 usdc for some dai
+S USDC DAI 333 326.34 | Exchange 333 USDC to DAI with 2% max slippage
+S DAI USDC 140 - | Convert 140 DAI to USDC at market
+S USDC DAI 55 54 | 55 usdc to dai, need 54 at least
+S DAI USDC 20 19.5 | sell 20 dai for usdc, min 19.5
+S USDC DAI 800 - | I'd like to exchange 800 USDC for DAI
+S DAI USDC 66 65 | swap 66 DAI -> USDC, minimum received 65
+S USDC DAI 120 - | Use 120 USDC to buy DAI
+S DAI USDC 250 247.5 | Swap 250 dai to usdc with 1% slippage tolerance
+S USDC DAI 30 29 | swap 30 usdc to dai, not less than 29 dai
+S DAI USDC 500 - | dai -> usdc, 500
+S USDC DAI 95 93 | Please convert 95 USDC to DAI; I need 93 DAI or more
+S DAI USDC 12 - | swap twelve dai for usdc
+S USDC DAI 175 171.5 | Swap 175 USDC to DAI, slippage tolerance 2%
+S DAI USDC 85 84 | Exchange 85 DAI for USDC, at least 84 back
+S USDC DAI 1000 - | swap 1k usdc to dai
+S DAI USDC 210 205 | trade 210 dai to usdc min 205
+S USDC DAI 48 - | USDC 48 into DAI please
+S DAI USDC 400 392 | Swap 400 DAI to USDC, I can accept 2% slippage
+S USDC DAI 65 64 | Convert 65 usdc to dai and make sure i get 64 or more
+S DAI USDC 150 - | 150 DAI to USDC swap
+S USDC DAI 22 21.5 | swap 22 usdc to dai, min out 21.5
+S DAI USDC 99 - | Could you swap 99 DAI into USDC?
+S USDC DAI 350 343 | swap 350 usdc for dai, at most 2% slippage
+S DAI USDC 75 - | DAI se USDC mein 75 swap kar do
+S USDC DAI 125 123 | Swap 125 USDC into DAI. Minimum: 123 DAI.
+S DAI USDC 60 59.4 | 60 dai to usdc with 1% slippage
+S USDC DAI 5 - | swap 5 usdc to dai
+S DAI USDC 700 693 | Sell 700 DAI for USDC, 1% max slippage
+# ---------------------------------------------------------------- approvals
+A USDC 100 | approve the router for 100 usdc
+A DAI 250 | Give the router permission to spend 250 DAI
+A WETH 0.5 | Approve 0.5 ETH for the router
+A USDC 40 | allow router to spend 40 USDC
+A DAI 75 | set the router allowance for DAI to 75
+A USDC 500 | Approve 500 USDC spending by the swap router
+A DAI 20 | router approval 20 dai
+A WETH 1 | Let the router move up to 1 WETH
+A USDC 60 | I need to approve the router for sixty USDC
+A DAI 150 | Grant the router an allowance of 150 dai
+A USDC 25 | approve 25 usdc to the router contract
+A DAI 300 | Please approve DAI for the router, 300
+A USDC 80 | Increase the router's USDC allowance to 80
+A WETH 0.2 | router ko 0.2 eth approve kar do
+A USDC 10 | allow the router 10 usdc
+A DAI 45 | Approve the Router contract to use 45 DAI
+A USDC 220 | approve router: 220 USDC
+A DAI 5 | give the router a 5 DAI allowance
+A USDC 1000 | Approve 1,000 USDC for the router
+A WETH 0.3 | let router spend 0.3 weth
+A DAI 90 | set approval for router, 90 dai
+A USDC 15 | Router needs approval for 15 USDC
+A DAI 400 | authorise the router to spend 400 DAI
+A USDC 70 | approve seventy usdc for the router
+# ---------------------------------------------------------------- votes
+V 4 yes | vote yes on proposal 4
+V 9 no | Vote no on proposal 9
+V 15 yes | I support proposal 15
+V 22 no | vote against prop 22
+V 3 yes | Please vote for proposal #3
+V 18 no | reject proposal 18
+V 7 yes | Cast a yes vote on proposal seven
+V 30 no | I'm against proposal 30, vote no
+V 11 yes | proposal 11: yes
+V 26 no | proposal 26 - no
+V 2 yes | vote in favor of DAO proposal 2
+V 13 no | Oppose prop #13
+V 21 yes | back proposal 21 with a yes vote
+V 6 no | Proposal 6 is bad, vote it down
+V 34 yes | Approve proposal 34
+V 17 no | vote nay on 17
+V 8 yes | vote aye on proposal 8
+V 25 no | Please don't support proposal 25, vote no
+V 12 yes | yes vote for prop 12
+V 39 no | proposal 39 ke against vote karo
+V 5 yes | DAO proposal 5, I'm in favour
+V 16 no | Vote No on #16
+V 28 yes | I want proposal 28 to pass
+V 10 no | I don't want proposal 10 to pass
+V 33 yes | support prop 33
+V 19 no | Say no to proposal 19 in the DAO
+V 1 yes | vote YES on the first proposal, proposal 1
+V 24 no | Cast my vote against proposal 24
+V 36 yes | Endorse proposal 36
+V 14 no | Block proposal 14 with a no vote
+# ---------------------------------------------------------------- NFT transfers
+N Punks 3 alice | send my Punk #3 to alice
+N Glyphs 5 bob | Transfer Glyph #5 to Bob
+N Punks 7 bob | give bob punk 7
+N Glyphs 2 alice | Please send Glyphs number 2 to Alice
+N Punks 1 alice | Gift my Sigil Punk #1 to Alice
+N Glyphs 8 bob | move glyph 8 over to bob
+N Punks 4 bob | Bob bought my Punk #4, send it to him
+N Glyphs 6 alice | transfer my glyph #6 nft to alice
+N Punks 2 bob | send punk no. 2 to bob
+N Glyphs 1 alice | Alice ko Glyph #1 bhej do
+N Punks 5 alice | Can you send Punk 5 to Alice?
+N Glyphs 3 bob | Hand Glyph #3 to Bob
+N Punks 8 alice | send NFT Punks #8 to alice
+N Glyphs 4 bob | bob gets my glyph 4
+# ---------------------------------------------------------------- NFT listings
+L Punks 2 USDC 150 | List Punk #2 for sale at 150 USDC
+L Glyphs 3 DAI 80 | list glyph 3 on the market for 80 dai
+L Punks 6 WETH 0.5 | Put Punk #6 up for sale, price 0.5 ETH
+L Glyphs 7 USDC 40 | sell my Glyph #7 for 40 usdc on the marketplace
+L Punks 1 USDC 1000 | List my Punk #1 at $1000
+L Glyphs 2 DAI 25 | Glyph 2: list it for 25 DAI
+L Punks 5 USDC 300 | list punk 5 for 300 usdc
+L Glyphs 6 WETH 0.1 | put glyph #6 on sale for 0.1 weth
+L Punks 3 DAI 200 | Please list Punk number 3 for 200 DAI
+L Glyphs 5 USDC 60 | Glyph #5 for sale, 60 USDC
+L Punks 4 USDC 75 | list punk #4, asking price 75 usdc
+L Glyphs 8 DAI 120 | Sell Glyph #8 for 120 DAI
+# ---------------------------------------------------------------- lending
+D USDC 200 | Deposit 200 USDC into the lending pool
+D DAI 500 | supply 500 dai to the lending pool
+D WETH 1 | deposit 1 eth as collateral
+D USDC 50 | put 50 usdc into lending
+D DAI 120 | Lend out 120 DAI in the pool
+D USDC 1000 | deposit 1,000 USDC to earn interest
+D WETH 0.5 | add 0.5 WETH collateral to the lending pool
+D DAI 75 | lending pool me 75 dai deposit karo
+D USDC 333 | Supply 333 USDC
+W USDC 100 | Withdraw 100 USDC from the lending pool
+W DAI 50 | take out 50 dai from lending
+W WETH 0.2 | withdraw 0.2 eth of my collateral
+W USDC 250 | pull 250 usdc out of the lending pool
+W DAI 20 | Redeem 20 DAI from the pool
+W USDC 40 | withdraw forty usdc from lending
+W WETH 0.1 | Remove 0.1 WETH collateral
+W USDC 500 | I need 500 USDC back from the lending pool
+B DAI 50 | Borrow 50 DAI
+B USDC 100 | borrow 100 usdc from the lending pool
+B DAI 200 | take a loan of 200 dai
+B USDC 25 | Borrow twenty-five USDC against my collateral
+B DAI 80 | I want to borrow 80 DAI
+B USDC 300 | lending pool se 300 usdc borrow karo
+B DAI 15 | borrow 15 dai please
+R DAI 30 | Repay 30 DAI of my loan
+R DAI 100 | pay back 100 dai to the lending pool
+R USDC 40 | repay 40 usdc
+R DAI 300 | Repay my DAI debt, 300 DAI
+R USDC 10 | pay off 10 USDC of what I borrowed
+R DAI 55 | repay fifty-five dai
+R USDC 75 | Return 75 USDC to the lending pool to cut my loan
+# ---------------------------------------------------------------- must not parse
+X | send some dai to bob
+X | Send 20 USDC to Charlie
+X | pay alice
+X | Send Alice and Bob 15 USDC each
+X | send 10 usdc to alice and 10 dai to bob
+X | swap my whole USDC balance to DAI
+X | swap usdc for dai
+X | vote on proposal 12
+X | vote yes on 4 and no on 5
+X | Approve the router
+X | approve 0x9f2c4a1b8e7d6c5b4a39281706f5e4d3c2b1a098 for 100 usdc
+X | send 50 usdc to 0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+X | stake my eth
+X | bridge 100 usdc to arbitrum
+X | how much dai do i have?
+X | don't send anything to bob
+X | send alice around 30 usdc
+X | send bob roughly 0.2 eth
+X | swap 100 usdc to usdc
+X | Swap 50 WETH to USDC
+X | buy some NFTs
+X | send my best punk to alice
+X | list punk 3
+X | List Glyph #2 for sale
+X | transfer punk to bob
+X | borrow as much dai as I can
+X | repay my loan
+X | withdraw everything from the lending pool
+X | send the usual to alice
+X | pay bob what I owe him
+X | if DAI drops below 0.99, swap 100 dai to usdc
+X | send 20 usdc to alice tomorrow
+X | cancel my last transaction
+X | Send 0 USDC to alice
+X | send -5 dai to bob
+X | vote for whatever alice voted on proposal 7
+X | delegate my votes to bob
+X | approve unlimited usdc for the router
+X | send alice 10 usdc or 10 dai, whichever is cheaper
+X | swap 100 usdc to dai or send it to bob
+X | send 20 usdc to alice, actually no, to bob
+X | give alice my punks
+X | Send 25 USDC to Alice's friend
+X | deposit into the lending pool
+X | what's the price of dai?
+X | Alice, send me 10 USDC
+X | revoke the router's approval
+X | send 100 usdc to alice and swap 50 dai for usdc
+X | sell all my glyphs
+X | send 5 usdc to everyone in my contacts

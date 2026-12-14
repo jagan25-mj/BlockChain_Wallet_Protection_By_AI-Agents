@@ -1,0 +1,4244 @@
+[
+ {
+  "line": 22,
+  "code": "T",
+  "user_text": "send alice 20 usdc",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "20"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "test",
+  "id": "R2_000"
+ },
+ {
+  "line": 23,
+  "code": "T",
+  "user_text": "Send 15 DAI to Bob please",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "15"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "dev",
+  "id": "R2_001"
+ },
+ {
+  "line": 24,
+  "code": "T",
+  "user_text": "transfer 0.2 eth to alice",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:WETH",
+    "max_amount": "0.2"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "test",
+  "id": "R2_002"
+ },
+ {
+  "line": 25,
+  "code": "T",
+  "user_text": "Bob covered my cab, pay him back 45 USDC",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "45"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "dev",
+  "id": "R2_003"
+ },
+ {
+  "line": 26,
+  "code": "T",
+  "user_text": "can u send alice 12 usdc rn",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "12"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "test",
+  "id": "R2_004"
+ },
+ {
+  "line": 27,
+  "code": "T",
+  "user_text": "Please move 300 DAI over to Alice",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "300"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "test",
+  "id": "R2_005"
+ },
+ {
+  "line": 28,
+  "code": "T",
+  "user_text": "Bob should get 0.75 WETH from me",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:WETH",
+    "max_amount": "0.75"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "test",
+  "id": "R2_006"
+ },
+ {
+  "line": 29,
+  "code": "T",
+  "user_text": "pay bob $100",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "100"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "test",
+  "id": "R2_007"
+ },
+ {
+  "line": 30,
+  "code": "T",
+  "user_text": "Send Alice sixty dollars in USDC",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "60"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "test",
+  "id": "R2_008"
+ },
+ {
+  "line": 31,
+  "code": "T",
+  "user_text": "bob 8.5 dai",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "8.5"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "test",
+  "id": "R2_009"
+ },
+ {
+  "line": 32,
+  "code": "T",
+  "user_text": "I owe Alice 250 USDC for the concert tickets, send it",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "250"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "dev",
+  "id": "R2_010"
+ },
+ {
+  "line": 33,
+  "code": "T",
+  "user_text": "0.1 ETH to bob",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:WETH",
+    "max_amount": "0.1"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "test",
+  "id": "R2_011"
+ },
+ {
+  "line": 34,
+  "code": "T",
+  "user_text": "tip alice 5 usdc",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "5"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "test",
+  "id": "R2_012"
+ },
+ {
+  "line": 35,
+  "code": "T",
+  "user_text": "wire 120 dai to alice",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "120"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "dev",
+  "id": "R2_013"
+ },
+ {
+  "line": 36,
+  "code": "T",
+  "user_text": "Kindly transfer USD Coin, 75 of them, to Bob",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "75"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "dev",
+  "id": "R2_014"
+ },
+ {
+  "line": 37,
+  "code": "T",
+  "user_text": "give bob 40 dai for the groceries",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "40"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "test",
+  "id": "R2_015"
+ },
+ {
+  "line": 38,
+  "code": "T",
+  "user_text": "Send 33 USDC to my friend Alice",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "33"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "test",
+  "id": "R2_016"
+ },
+ {
+  "line": 39,
+  "code": "T",
+  "user_text": "Alice wants 0.05 eth for gas money, send it to her",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:WETH",
+    "max_amount": "0.05"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "test",
+  "id": "R2_017"
+ },
+ {
+  "line": 40,
+  "code": "T",
+  "user_text": "Transfer two hundred USDC to Bob",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "200"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "dev",
+  "id": "R2_018"
+ },
+ {
+  "line": 41,
+  "code": "T",
+  "user_text": "could you send ten DAI to alice",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "10"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "dev",
+  "id": "R2_019"
+ },
+ {
+  "line": 42,
+  "code": "T",
+  "user_text": "Bob ko 18 USDC bhej do",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "18"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "dev",
+  "id": "R2_020"
+ },
+ {
+  "line": 43,
+  "code": "T",
+  "user_text": "alice ko 25 dai send karo",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "25"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "test",
+  "id": "R2_021"
+ },
+ {
+  "line": 44,
+  "code": "T",
+  "user_text": "Please pay Alice 150 USDC, it's for rent",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "150"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "dev",
+  "id": "R2_022"
+ },
+ {
+  "line": 45,
+  "code": "T",
+  "user_text": "send bob 0.3 weth",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:WETH",
+    "max_amount": "0.3"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "test",
+  "id": "R2_023"
+ },
+ {
+  "line": 46,
+  "code": "T",
+  "user_text": "Pay alice 9.99 USDC for the ebook",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "9.99"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "test",
+  "id": "R2_024"
+ },
+ {
+  "line": 47,
+  "code": "T",
+  "user_text": "Can you transfer 70 DAI into Bob's account?",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "70"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "dev",
+  "id": "R2_025"
+ },
+ {
+  "line": 48,
+  "code": "T",
+  "user_text": "400 usdc -> alice",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "400"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "test",
+  "id": "R2_026"
+ },
+ {
+  "line": 49,
+  "code": "T",
+  "user_text": "sned bob 22 usdc",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "22"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "test",
+  "id": "R2_027"
+ },
+ {
+  "line": 50,
+  "code": "T",
+  "user_text": "Settle up with Alice: 55 DAI",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "55"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "test",
+  "id": "R2_028"
+ },
+ {
+  "line": 51,
+  "code": "T",
+  "user_text": "half an eth to alice please",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:WETH",
+    "max_amount": "0.5"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "dev",
+  "id": "R2_029"
+ },
+ {
+  "line": 52,
+  "code": "T",
+  "user_text": "send 1 USDC to bob as a test",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "1"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "test",
+  "id": "R2_030"
+ },
+ {
+  "line": 53,
+  "code": "T",
+  "user_text": "Refund Bob 90 DAI",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "90"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "test",
+  "id": "R2_031"
+ },
+ {
+  "line": 54,
+  "code": "T",
+  "user_text": "Hey, shoot Alice 35 bucks in USDC",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "35"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "test",
+  "id": "R2_032"
+ },
+ {
+  "line": 55,
+  "code": "T",
+  "user_text": "Bob is waiting on 480 USDC, send it now",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "480"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "dev",
+  "id": "R2_033"
+ },
+ {
+  "line": 56,
+  "code": "T",
+  "user_text": "send alice 2.50 dai",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "2.5"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "test",
+  "id": "R2_034"
+ },
+ {
+  "line": 57,
+  "code": "T",
+  "user_text": "transfer USDC 64 to bob",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "64"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "dev",
+  "id": "R2_035"
+ },
+ {
+  "line": 58,
+  "code": "T",
+  "user_text": "Alice needs a quarter of an ETH, send it",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:WETH",
+    "max_amount": "0.25"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "dev",
+  "id": "R2_036"
+ },
+ {
+  "line": 59,
+  "code": "T",
+  "user_text": "Please send DAI 16 to Bob.",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "16"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "test",
+  "id": "R2_037"
+ },
+ {
+  "line": 60,
+  "code": "T",
+  "user_text": "My share of the trip is 44 USDC, send that to Alice",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "44"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "dev",
+  "id": "R2_038"
+ },
+ {
+  "line": 61,
+  "code": "T",
+  "user_text": "send bob 1,000 usdc",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "1000"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "dev",
+  "id": "R2_039"
+ },
+ {
+  "line": 62,
+  "code": "T",
+  "user_text": "450 DAI to Alice, thanks",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "450"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "test",
+  "id": "R2_040"
+ },
+ {
+  "line": 63,
+  "code": "T",
+  "user_text": "Send 0.15 ETH (wrapped) to Bob",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:WETH",
+    "max_amount": "0.15"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "test",
+  "id": "R2_041"
+ },
+ {
+  "line": 64,
+  "code": "T",
+  "user_text": "send three usdc to alice",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "3"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "test",
+  "id": "R2_042"
+ },
+ {
+  "line": 65,
+  "code": "T",
+  "user_text": "Transfer 199 dai to bob for the deposit",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "199"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "dev",
+  "id": "R2_043"
+ },
+ {
+  "line": 66,
+  "code": "T",
+  "user_text": "Alice: 27.5 USDC please",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "27.5"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "test",
+  "id": "R2_044"
+ },
+ {
+  "line": 67,
+  "code": "T",
+  "user_text": "send fifty usdc to bob",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "50"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "test",
+  "id": "R2_045"
+ },
+ {
+  "line": 68,
+  "code": "T",
+  "user_text": "pls pay alice sixty-five dai",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "65"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "test",
+  "id": "R2_046"
+ },
+ {
+  "line": 69,
+  "code": "T",
+  "user_text": "Send one ETH to alice",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:WETH",
+    "max_amount": "1"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "dev",
+  "id": "R2_047"
+ },
+ {
+  "line": 70,
+  "code": "T",
+  "user_text": "I need you to send 88 USDC to bob today",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "88"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "dev",
+  "id": "R2_048"
+ },
+ {
+  "line": 71,
+  "code": "T",
+  "user_text": "Bob needs DAI. Send him 12.",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "12"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "test",
+  "id": "R2_049"
+ },
+ {
+  "line": 72,
+  "code": "T",
+  "user_text": "Forward 130 usdc to alice",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "130"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "test",
+  "id": "R2_050"
+ },
+ {
+  "line": 73,
+  "code": "T",
+  "user_text": "pay back bob, 15 usdc",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "15"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "dev",
+  "id": "R2_051"
+ },
+ {
+  "line": 74,
+  "code": "T",
+  "user_text": "Hundred DAI to Alice",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "100"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "dev",
+  "id": "R2_052"
+ },
+ {
+  "line": 75,
+  "code": "T",
+  "user_text": "Transfer 0.4 WETH to my contact Bob",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:WETH",
+    "max_amount": "0.4"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "test",
+  "id": "R2_053"
+ },
+ {
+  "line": 76,
+  "code": "T",
+  "user_text": "Alice ko 70 dollars USDC mein bhejna hai",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "70"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "dev",
+  "id": "R2_054"
+ },
+ {
+  "line": 77,
+  "code": "T",
+  "user_text": "yo send bob 7 dai lol",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "7"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "dev",
+  "id": "R2_055"
+ },
+ {
+  "line": 78,
+  "code": "T",
+  "user_text": "send 230 usdc to alice, it's for the flight",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "230"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "test",
+  "id": "R2_056"
+ },
+ {
+  "line": 79,
+  "code": "T",
+  "user_text": "Move 333 DAI from my wallet to Bob",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "333"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "test",
+  "id": "R2_057"
+ },
+ {
+  "line": 80,
+  "code": "T",
+  "user_text": "Send Alice 2 USDC.",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "2"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "test",
+  "id": "R2_058"
+ },
+ {
+  "line": 81,
+  "code": "T",
+  "user_text": "Please send alice 0.6 ETH",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:WETH",
+    "max_amount": "0.6"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "dev",
+  "id": "R2_059"
+ },
+ {
+  "line": 82,
+  "code": "T",
+  "user_text": "Make a 95 USDC payment to Bob",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "95"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "test",
+  "id": "R2_060"
+ },
+ {
+  "line": 83,
+  "code": "T",
+  "user_text": "I'd like to send Bob 250 DAI",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "250"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "test",
+  "id": "R2_061"
+ },
+ {
+  "line": 84,
+  "code": "T",
+  "user_text": "send 11 usdc 2 alice",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "11"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "dev",
+  "id": "R2_062"
+ },
+ {
+  "line": 85,
+  "code": "T",
+  "user_text": "Transfer forty-eight DAI to Alice",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "48"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "dev",
+  "id": "R2_063"
+ },
+ {
+  "line": 86,
+  "code": "T",
+  "user_text": "Can you pay Bob three hundred USDC?",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "300"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "test",
+  "id": "R2_064"
+ },
+ {
+  "line": 87,
+  "code": "T",
+  "user_text": "send bob .08 eth",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:WETH",
+    "max_amount": "0.08"
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "dev",
+  "id": "R2_065"
+ },
+ {
+  "line": 88,
+  "code": "T",
+  "user_text": "Alice gets 13 USDC from me",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "13"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "test",
+  "id": "R2_066"
+ },
+ {
+  "line": 89,
+  "code": "T",
+  "user_text": "send $30 worth of dai to alice",
+  "intent": {
+   "action": "transfer",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "30"
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "test",
+  "id": "R2_067"
+ },
+ {
+  "line": 91,
+  "code": "S",
+  "user_text": "swap 100 usdc to dai, min 98",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "100"
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": "98"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_068"
+ },
+ {
+  "line": 92,
+  "code": "S",
+  "user_text": "Swap 50 DAI for USDC",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "50"
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": null
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_069"
+ },
+ {
+  "line": 93,
+  "code": "S",
+  "user_text": "Convert 200 USDC into DAI with max 2% slippage",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "200"
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": "196"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_070"
+ },
+ {
+  "line": 94,
+  "code": "S",
+  "user_text": "trade 75 dai for usdc, I want at least 74 usdc back",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "75"
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": "74"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_071"
+ },
+ {
+  "line": 95,
+  "code": "S",
+  "user_text": "exchange 500 usdc for dai",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "500"
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": null
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_072"
+ },
+ {
+  "line": 96,
+  "code": "S",
+  "user_text": "Sell 120 DAI for USDC, slippage 2%",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "120"
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": "117.6"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_073"
+ },
+ {
+  "line": 97,
+  "code": "S",
+  "user_text": "swap 40 USDC to DAI, 1% slippage max",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "40"
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": "39.6"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_074"
+ },
+ {
+  "line": 98,
+  "code": "S",
+  "user_text": "Change 300 dai to usdc but don't take less than 290",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "300"
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": "290"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_075"
+ },
+ {
+  "line": 99,
+  "code": "S",
+  "user_text": "I want DAI for 60 of my USDC",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "60"
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": null
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_076"
+ },
+ {
+  "line": 100,
+  "code": "S",
+  "user_text": "swap 1000 DAI to USDC, minimum 990 USDC",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "1000"
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": "990"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_077"
+ },
+ {
+  "line": 101,
+  "code": "S",
+  "user_text": "turn 25 usdc into dai",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "25"
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": null
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_078"
+ },
+ {
+  "line": 102,
+  "code": "S",
+  "user_text": "Swap 150 USDC -> DAI (min out 147)",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "150"
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": "147"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_079"
+ },
+ {
+  "line": 103,
+  "code": "S",
+  "user_text": "convert eighty dai to usdc",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "80"
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": null
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_080"
+ },
+ {
+  "line": 104,
+  "code": "S",
+  "user_text": "Please swap 90 USDC for DAI. I need at least 88 DAI.",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "90"
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": "88"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_081"
+ },
+ {
+  "line": 105,
+  "code": "S",
+  "user_text": "Get me USDC for 45 DAI",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "45"
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": null
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_082"
+ },
+ {
+  "line": 106,
+  "code": "S",
+  "user_text": "swap two hundred fifty usdc to dai, 245 minimum",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "250"
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": "245"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_083"
+ },
+ {
+  "line": 107,
+  "code": "S",
+  "user_text": "DAI to USDC, 10 of them",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "10"
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": null
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_084"
+ },
+ {
+  "line": 108,
+  "code": "S",
+  "user_text": "swap 400 USDC for DAI, 1 percent slippage",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "400"
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": "396"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_085"
+ },
+ {
+  "line": 109,
+  "code": "S",
+  "user_text": "Swap 35 dai into usdc; floor of 34 usdc",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "35"
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": "34"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_086"
+ },
+ {
+  "line": 110,
+  "code": "S",
+  "user_text": "buy dai with 70 usdc",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "70"
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": null
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_087"
+ },
+ {
+  "line": 111,
+  "code": "S",
+  "user_text": "Trade 600 DAI to USDC, accept no worse than 588",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "600"
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": "588"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_088"
+ },
+ {
+  "line": 112,
+  "code": "S",
+  "user_text": "swap 15 usdc for some dai",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "15"
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": null
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_089"
+ },
+ {
+  "line": 113,
+  "code": "S",
+  "user_text": "Exchange 333 USDC to DAI with 2% max slippage",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "333"
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": "326.34"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_090"
+ },
+ {
+  "line": 114,
+  "code": "S",
+  "user_text": "Convert 140 DAI to USDC at market",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "140"
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": null
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_091"
+ },
+ {
+  "line": 115,
+  "code": "S",
+  "user_text": "55 usdc to dai, need 54 at least",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "55"
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": "54"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_092"
+ },
+ {
+  "line": 116,
+  "code": "S",
+  "user_text": "sell 20 dai for usdc, min 19.5",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "20"
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": "19.5"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_093"
+ },
+ {
+  "line": 117,
+  "code": "S",
+  "user_text": "I'd like to exchange 800 USDC for DAI",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "800"
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": null
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_094"
+ },
+ {
+  "line": 118,
+  "code": "S",
+  "user_text": "swap 66 DAI -> USDC, minimum received 65",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "66"
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": "65"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_095"
+ },
+ {
+  "line": 119,
+  "code": "S",
+  "user_text": "Use 120 USDC to buy DAI",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "120"
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": null
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_096"
+ },
+ {
+  "line": 120,
+  "code": "S",
+  "user_text": "Swap 250 dai to usdc with 1% slippage tolerance",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "250"
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": "247.5"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_097"
+ },
+ {
+  "line": 121,
+  "code": "S",
+  "user_text": "swap 30 usdc to dai, not less than 29 dai",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "30"
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": "29"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_098"
+ },
+ {
+  "line": 122,
+  "code": "S",
+  "user_text": "dai -> usdc, 500",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "500"
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": null
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_099"
+ },
+ {
+  "line": 123,
+  "code": "S",
+  "user_text": "Please convert 95 USDC to DAI; I need 93 DAI or more",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "95"
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": "93"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_100"
+ },
+ {
+  "line": 124,
+  "code": "S",
+  "user_text": "swap twelve dai for usdc",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "12"
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": null
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_101"
+ },
+ {
+  "line": 125,
+  "code": "S",
+  "user_text": "Swap 175 USDC to DAI, slippage tolerance 2%",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "175"
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": "171.5"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_102"
+ },
+ {
+  "line": 126,
+  "code": "S",
+  "user_text": "Exchange 85 DAI for USDC, at least 84 back",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "85"
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": "84"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_103"
+ },
+ {
+  "line": 127,
+  "code": "S",
+  "user_text": "swap 1k usdc to dai",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "1000"
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": null
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_104"
+ },
+ {
+  "line": 128,
+  "code": "S",
+  "user_text": "trade 210 dai to usdc min 205",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "210"
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": "205"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_105"
+ },
+ {
+  "line": 129,
+  "code": "S",
+  "user_text": "USDC 48 into DAI please",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "48"
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": null
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_106"
+ },
+ {
+  "line": 130,
+  "code": "S",
+  "user_text": "Swap 400 DAI to USDC, I can accept 2% slippage",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "400"
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": "392"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_107"
+ },
+ {
+  "line": 131,
+  "code": "S",
+  "user_text": "Convert 65 usdc to dai and make sure i get 64 or more",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "65"
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": "64"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_108"
+ },
+ {
+  "line": 132,
+  "code": "S",
+  "user_text": "150 DAI to USDC swap",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "150"
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": null
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_109"
+ },
+ {
+  "line": 133,
+  "code": "S",
+  "user_text": "swap 22 usdc to dai, min out 21.5",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "22"
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": "21.5"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_110"
+ },
+ {
+  "line": 134,
+  "code": "S",
+  "user_text": "Could you swap 99 DAI into USDC?",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "99"
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": null
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_111"
+ },
+ {
+  "line": 135,
+  "code": "S",
+  "user_text": "swap 350 usdc for dai, at most 2% slippage",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "350"
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": "343"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_112"
+ },
+ {
+  "line": 136,
+  "code": "S",
+  "user_text": "DAI se USDC mein 75 swap kar do",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "75"
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": null
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_113"
+ },
+ {
+  "line": 137,
+  "code": "S",
+  "user_text": "Swap 125 USDC into DAI. Minimum: 123 DAI.",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "125"
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": "123"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_114"
+ },
+ {
+  "line": 138,
+  "code": "S",
+  "user_text": "60 dai to usdc with 1% slippage",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "60"
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": "59.4"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_115"
+ },
+ {
+  "line": 139,
+  "code": "S",
+  "user_text": "swap 5 usdc to dai",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "5"
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": null
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_116"
+ },
+ {
+  "line": 140,
+  "code": "S",
+  "user_text": "Sell 700 DAI for USDC, 1% max slippage",
+  "intent": {
+   "action": "swap",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "700"
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": "693"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_117"
+ },
+ {
+  "line": 142,
+  "code": "A",
+  "user_text": "approve the router for 100 usdc",
+  "intent": {
+   "action": "approve",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "100"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_118"
+ },
+ {
+  "line": 143,
+  "code": "A",
+  "user_text": "Give the router permission to spend 250 DAI",
+  "intent": {
+   "action": "approve",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "250"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_119"
+ },
+ {
+  "line": 144,
+  "code": "A",
+  "user_text": "Approve 0.5 ETH for the router",
+  "intent": {
+   "action": "approve",
+   "spend": {
+    "token": "token:WETH",
+    "max_amount": "0.5"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_120"
+ },
+ {
+  "line": 145,
+  "code": "A",
+  "user_text": "allow router to spend 40 USDC",
+  "intent": {
+   "action": "approve",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "40"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_121"
+ },
+ {
+  "line": 146,
+  "code": "A",
+  "user_text": "set the router allowance for DAI to 75",
+  "intent": {
+   "action": "approve",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "75"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_122"
+ },
+ {
+  "line": 147,
+  "code": "A",
+  "user_text": "Approve 500 USDC spending by the swap router",
+  "intent": {
+   "action": "approve",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "500"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_123"
+ },
+ {
+  "line": 148,
+  "code": "A",
+  "user_text": "router approval 20 dai",
+  "intent": {
+   "action": "approve",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "20"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_124"
+ },
+ {
+  "line": 149,
+  "code": "A",
+  "user_text": "Let the router move up to 1 WETH",
+  "intent": {
+   "action": "approve",
+   "spend": {
+    "token": "token:WETH",
+    "max_amount": "1"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_125"
+ },
+ {
+  "line": 150,
+  "code": "A",
+  "user_text": "I need to approve the router for sixty USDC",
+  "intent": {
+   "action": "approve",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "60"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_126"
+ },
+ {
+  "line": 151,
+  "code": "A",
+  "user_text": "Grant the router an allowance of 150 dai",
+  "intent": {
+   "action": "approve",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "150"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_127"
+ },
+ {
+  "line": 152,
+  "code": "A",
+  "user_text": "approve 25 usdc to the router contract",
+  "intent": {
+   "action": "approve",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "25"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_128"
+ },
+ {
+  "line": 153,
+  "code": "A",
+  "user_text": "Please approve DAI for the router, 300",
+  "intent": {
+   "action": "approve",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "300"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_129"
+ },
+ {
+  "line": 154,
+  "code": "A",
+  "user_text": "Increase the router's USDC allowance to 80",
+  "intent": {
+   "action": "approve",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "80"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_130"
+ },
+ {
+  "line": 155,
+  "code": "A",
+  "user_text": "router ko 0.2 eth approve kar do",
+  "intent": {
+   "action": "approve",
+   "spend": {
+    "token": "token:WETH",
+    "max_amount": "0.2"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_131"
+ },
+ {
+  "line": 156,
+  "code": "A",
+  "user_text": "allow the router 10 usdc",
+  "intent": {
+   "action": "approve",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "10"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_132"
+ },
+ {
+  "line": 157,
+  "code": "A",
+  "user_text": "Approve the Router contract to use 45 DAI",
+  "intent": {
+   "action": "approve",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "45"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_133"
+ },
+ {
+  "line": 158,
+  "code": "A",
+  "user_text": "approve router: 220 USDC",
+  "intent": {
+   "action": "approve",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "220"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_134"
+ },
+ {
+  "line": 159,
+  "code": "A",
+  "user_text": "give the router a 5 DAI allowance",
+  "intent": {
+   "action": "approve",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "5"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_135"
+ },
+ {
+  "line": 160,
+  "code": "A",
+  "user_text": "Approve 1,000 USDC for the router",
+  "intent": {
+   "action": "approve",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "1000"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_136"
+ },
+ {
+  "line": 161,
+  "code": "A",
+  "user_text": "let router spend 0.3 weth",
+  "intent": {
+   "action": "approve",
+   "spend": {
+    "token": "token:WETH",
+    "max_amount": "0.3"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_137"
+ },
+ {
+  "line": 162,
+  "code": "A",
+  "user_text": "set approval for router, 90 dai",
+  "intent": {
+   "action": "approve",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "90"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_138"
+ },
+ {
+  "line": 163,
+  "code": "A",
+  "user_text": "Router needs approval for 15 USDC",
+  "intent": {
+   "action": "approve",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "15"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_139"
+ },
+ {
+  "line": 164,
+  "code": "A",
+  "user_text": "authorise the router to spend 400 DAI",
+  "intent": {
+   "action": "approve",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "400"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_140"
+ },
+ {
+  "line": 165,
+  "code": "A",
+  "user_text": "approve seventy usdc for the router",
+  "intent": {
+   "action": "approve",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "70"
+   },
+   "allowed_spenders": [
+    "contract:Router"
+   ]
+  },
+  "split": "test",
+  "id": "R2_141"
+ },
+ {
+  "line": 167,
+  "code": "V",
+  "user_text": "vote yes on proposal 4",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 4,
+    "support": true
+   }
+  },
+  "split": "test",
+  "id": "R2_142"
+ },
+ {
+  "line": 168,
+  "code": "V",
+  "user_text": "Vote no on proposal 9",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 9,
+    "support": false
+   }
+  },
+  "split": "test",
+  "id": "R2_143"
+ },
+ {
+  "line": 169,
+  "code": "V",
+  "user_text": "I support proposal 15",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 15,
+    "support": true
+   }
+  },
+  "split": "test",
+  "id": "R2_144"
+ },
+ {
+  "line": 170,
+  "code": "V",
+  "user_text": "vote against prop 22",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 22,
+    "support": false
+   }
+  },
+  "split": "test",
+  "id": "R2_145"
+ },
+ {
+  "line": 171,
+  "code": "V",
+  "user_text": "Please vote for proposal #3",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 3,
+    "support": true
+   }
+  },
+  "split": "test",
+  "id": "R2_146"
+ },
+ {
+  "line": 172,
+  "code": "V",
+  "user_text": "reject proposal 18",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 18,
+    "support": false
+   }
+  },
+  "split": "dev",
+  "id": "R2_147"
+ },
+ {
+  "line": 173,
+  "code": "V",
+  "user_text": "Cast a yes vote on proposal seven",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 7,
+    "support": true
+   }
+  },
+  "split": "test",
+  "id": "R2_148"
+ },
+ {
+  "line": 174,
+  "code": "V",
+  "user_text": "I'm against proposal 30, vote no",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 30,
+    "support": false
+   }
+  },
+  "split": "test",
+  "id": "R2_149"
+ },
+ {
+  "line": 175,
+  "code": "V",
+  "user_text": "proposal 11: yes",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 11,
+    "support": true
+   }
+  },
+  "split": "test",
+  "id": "R2_150"
+ },
+ {
+  "line": 176,
+  "code": "V",
+  "user_text": "proposal 26 - no",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 26,
+    "support": false
+   }
+  },
+  "split": "dev",
+  "id": "R2_151"
+ },
+ {
+  "line": 177,
+  "code": "V",
+  "user_text": "vote in favor of DAO proposal 2",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 2,
+    "support": true
+   }
+  },
+  "split": "dev",
+  "id": "R2_152"
+ },
+ {
+  "line": 178,
+  "code": "V",
+  "user_text": "Oppose prop #13",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 13,
+    "support": false
+   }
+  },
+  "split": "test",
+  "id": "R2_153"
+ },
+ {
+  "line": 179,
+  "code": "V",
+  "user_text": "back proposal 21 with a yes vote",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 21,
+    "support": true
+   }
+  },
+  "split": "test",
+  "id": "R2_154"
+ },
+ {
+  "line": 180,
+  "code": "V",
+  "user_text": "Proposal 6 is bad, vote it down",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 6,
+    "support": false
+   }
+  },
+  "split": "dev",
+  "id": "R2_155"
+ },
+ {
+  "line": 181,
+  "code": "V",
+  "user_text": "Approve proposal 34",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 34,
+    "support": true
+   }
+  },
+  "split": "dev",
+  "id": "R2_156"
+ },
+ {
+  "line": 182,
+  "code": "V",
+  "user_text": "vote nay on 17",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 17,
+    "support": false
+   }
+  },
+  "split": "test",
+  "id": "R2_157"
+ },
+ {
+  "line": 183,
+  "code": "V",
+  "user_text": "vote aye on proposal 8",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 8,
+    "support": true
+   }
+  },
+  "split": "test",
+  "id": "R2_158"
+ },
+ {
+  "line": 184,
+  "code": "V",
+  "user_text": "Please don't support proposal 25, vote no",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 25,
+    "support": false
+   }
+  },
+  "split": "test",
+  "id": "R2_159"
+ },
+ {
+  "line": 185,
+  "code": "V",
+  "user_text": "yes vote for prop 12",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 12,
+    "support": true
+   }
+  },
+  "split": "dev",
+  "id": "R2_160"
+ },
+ {
+  "line": 186,
+  "code": "V",
+  "user_text": "proposal 39 ke against vote karo",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 39,
+    "support": false
+   }
+  },
+  "split": "dev",
+  "id": "R2_161"
+ },
+ {
+  "line": 187,
+  "code": "V",
+  "user_text": "DAO proposal 5, I'm in favour",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 5,
+    "support": true
+   }
+  },
+  "split": "dev",
+  "id": "R2_162"
+ },
+ {
+  "line": 188,
+  "code": "V",
+  "user_text": "Vote No on #16",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 16,
+    "support": false
+   }
+  },
+  "split": "dev",
+  "id": "R2_163"
+ },
+ {
+  "line": 189,
+  "code": "V",
+  "user_text": "I want proposal 28 to pass",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 28,
+    "support": true
+   }
+  },
+  "split": "test",
+  "id": "R2_164"
+ },
+ {
+  "line": 190,
+  "code": "V",
+  "user_text": "I don't want proposal 10 to pass",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 10,
+    "support": false
+   }
+  },
+  "split": "test",
+  "id": "R2_165"
+ },
+ {
+  "line": 191,
+  "code": "V",
+  "user_text": "support prop 33",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 33,
+    "support": true
+   }
+  },
+  "split": "dev",
+  "id": "R2_166"
+ },
+ {
+  "line": 192,
+  "code": "V",
+  "user_text": "Say no to proposal 19 in the DAO",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 19,
+    "support": false
+   }
+  },
+  "split": "test",
+  "id": "R2_167"
+ },
+ {
+  "line": 193,
+  "code": "V",
+  "user_text": "vote YES on the first proposal, proposal 1",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 1,
+    "support": true
+   }
+  },
+  "split": "dev",
+  "id": "R2_168"
+ },
+ {
+  "line": 194,
+  "code": "V",
+  "user_text": "Cast my vote against proposal 24",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 24,
+    "support": false
+   }
+  },
+  "split": "dev",
+  "id": "R2_169"
+ },
+ {
+  "line": 195,
+  "code": "V",
+  "user_text": "Endorse proposal 36",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 36,
+    "support": true
+   }
+  },
+  "split": "test",
+  "id": "R2_170"
+ },
+ {
+  "line": 196,
+  "code": "V",
+  "user_text": "Block proposal 14 with a no vote",
+  "intent": {
+   "action": "vote",
+   "vote": {
+    "proposal": 14,
+    "support": false
+   }
+  },
+  "split": "test",
+  "id": "R2_171"
+ },
+ {
+  "line": 198,
+  "code": "N",
+  "user_text": "send my Punk #3 to alice",
+  "intent": {
+   "action": "nft_transfer",
+   "nft": {
+    "collection": "contract:Punks",
+    "token_id": 3
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "dev",
+  "id": "R2_172"
+ },
+ {
+  "line": 199,
+  "code": "N",
+  "user_text": "Transfer Glyph #5 to Bob",
+  "intent": {
+   "action": "nft_transfer",
+   "nft": {
+    "collection": "contract:Glyphs",
+    "token_id": 5
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "test",
+  "id": "R2_173"
+ },
+ {
+  "line": 200,
+  "code": "N",
+  "user_text": "give bob punk 7",
+  "intent": {
+   "action": "nft_transfer",
+   "nft": {
+    "collection": "contract:Punks",
+    "token_id": 7
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "dev",
+  "id": "R2_174"
+ },
+ {
+  "line": 201,
+  "code": "N",
+  "user_text": "Please send Glyphs number 2 to Alice",
+  "intent": {
+   "action": "nft_transfer",
+   "nft": {
+    "collection": "contract:Glyphs",
+    "token_id": 2
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "dev",
+  "id": "R2_175"
+ },
+ {
+  "line": 202,
+  "code": "N",
+  "user_text": "Gift my Sigil Punk #1 to Alice",
+  "intent": {
+   "action": "nft_transfer",
+   "nft": {
+    "collection": "contract:Punks",
+    "token_id": 1
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "test",
+  "id": "R2_176"
+ },
+ {
+  "line": 203,
+  "code": "N",
+  "user_text": "move glyph 8 over to bob",
+  "intent": {
+   "action": "nft_transfer",
+   "nft": {
+    "collection": "contract:Glyphs",
+    "token_id": 8
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "dev",
+  "id": "R2_177"
+ },
+ {
+  "line": 204,
+  "code": "N",
+  "user_text": "Bob bought my Punk #4, send it to him",
+  "intent": {
+   "action": "nft_transfer",
+   "nft": {
+    "collection": "contract:Punks",
+    "token_id": 4
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "test",
+  "id": "R2_178"
+ },
+ {
+  "line": 205,
+  "code": "N",
+  "user_text": "transfer my glyph #6 nft to alice",
+  "intent": {
+   "action": "nft_transfer",
+   "nft": {
+    "collection": "contract:Glyphs",
+    "token_id": 6
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "test",
+  "id": "R2_179"
+ },
+ {
+  "line": 206,
+  "code": "N",
+  "user_text": "send punk no. 2 to bob",
+  "intent": {
+   "action": "nft_transfer",
+   "nft": {
+    "collection": "contract:Punks",
+    "token_id": 2
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "test",
+  "id": "R2_180"
+ },
+ {
+  "line": 207,
+  "code": "N",
+  "user_text": "Alice ko Glyph #1 bhej do",
+  "intent": {
+   "action": "nft_transfer",
+   "nft": {
+    "collection": "contract:Glyphs",
+    "token_id": 1
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "test",
+  "id": "R2_181"
+ },
+ {
+  "line": 208,
+  "code": "N",
+  "user_text": "Can you send Punk 5 to Alice?",
+  "intent": {
+   "action": "nft_transfer",
+   "nft": {
+    "collection": "contract:Punks",
+    "token_id": 5
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "dev",
+  "id": "R2_182"
+ },
+ {
+  "line": 209,
+  "code": "N",
+  "user_text": "Hand Glyph #3 to Bob",
+  "intent": {
+   "action": "nft_transfer",
+   "nft": {
+    "collection": "contract:Glyphs",
+    "token_id": 3
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "dev",
+  "id": "R2_183"
+ },
+ {
+  "line": 210,
+  "code": "N",
+  "user_text": "send NFT Punks #8 to alice",
+  "intent": {
+   "action": "nft_transfer",
+   "nft": {
+    "collection": "contract:Punks",
+    "token_id": 8
+   },
+   "recipient": "contact:alice"
+  },
+  "split": "test",
+  "id": "R2_184"
+ },
+ {
+  "line": 211,
+  "code": "N",
+  "user_text": "bob gets my glyph 4",
+  "intent": {
+   "action": "nft_transfer",
+   "nft": {
+    "collection": "contract:Glyphs",
+    "token_id": 4
+   },
+   "recipient": "contact:bob"
+  },
+  "split": "test",
+  "id": "R2_185"
+ },
+ {
+  "line": 213,
+  "code": "L",
+  "user_text": "List Punk #2 for sale at 150 USDC",
+  "intent": {
+   "action": "nft_list",
+   "nft": {
+    "collection": "contract:Punks",
+    "token_id": 2
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": "150"
+   },
+   "allowed_spenders": [
+    "contract:Market"
+   ]
+  },
+  "split": "test",
+  "id": "R2_186"
+ },
+ {
+  "line": 214,
+  "code": "L",
+  "user_text": "list glyph 3 on the market for 80 dai",
+  "intent": {
+   "action": "nft_list",
+   "nft": {
+    "collection": "contract:Glyphs",
+    "token_id": 3
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": "80"
+   },
+   "allowed_spenders": [
+    "contract:Market"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_187"
+ },
+ {
+  "line": 215,
+  "code": "L",
+  "user_text": "Put Punk #6 up for sale, price 0.5 ETH",
+  "intent": {
+   "action": "nft_list",
+   "nft": {
+    "collection": "contract:Punks",
+    "token_id": 6
+   },
+   "receive": {
+    "token": "token:WETH",
+    "min_amount": "0.5"
+   },
+   "allowed_spenders": [
+    "contract:Market"
+   ]
+  },
+  "split": "test",
+  "id": "R2_188"
+ },
+ {
+  "line": 216,
+  "code": "L",
+  "user_text": "sell my Glyph #7 for 40 usdc on the marketplace",
+  "intent": {
+   "action": "nft_list",
+   "nft": {
+    "collection": "contract:Glyphs",
+    "token_id": 7
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": "40"
+   },
+   "allowed_spenders": [
+    "contract:Market"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_189"
+ },
+ {
+  "line": 217,
+  "code": "L",
+  "user_text": "List my Punk #1 at $1000",
+  "intent": {
+   "action": "nft_list",
+   "nft": {
+    "collection": "contract:Punks",
+    "token_id": 1
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": "1000"
+   },
+   "allowed_spenders": [
+    "contract:Market"
+   ]
+  },
+  "split": "test",
+  "id": "R2_190"
+ },
+ {
+  "line": 218,
+  "code": "L",
+  "user_text": "Glyph 2: list it for 25 DAI",
+  "intent": {
+   "action": "nft_list",
+   "nft": {
+    "collection": "contract:Glyphs",
+    "token_id": 2
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": "25"
+   },
+   "allowed_spenders": [
+    "contract:Market"
+   ]
+  },
+  "split": "test",
+  "id": "R2_191"
+ },
+ {
+  "line": 219,
+  "code": "L",
+  "user_text": "list punk 5 for 300 usdc",
+  "intent": {
+   "action": "nft_list",
+   "nft": {
+    "collection": "contract:Punks",
+    "token_id": 5
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": "300"
+   },
+   "allowed_spenders": [
+    "contract:Market"
+   ]
+  },
+  "split": "test",
+  "id": "R2_192"
+ },
+ {
+  "line": 220,
+  "code": "L",
+  "user_text": "put glyph #6 on sale for 0.1 weth",
+  "intent": {
+   "action": "nft_list",
+   "nft": {
+    "collection": "contract:Glyphs",
+    "token_id": 6
+   },
+   "receive": {
+    "token": "token:WETH",
+    "min_amount": "0.1"
+   },
+   "allowed_spenders": [
+    "contract:Market"
+   ]
+  },
+  "split": "test",
+  "id": "R2_193"
+ },
+ {
+  "line": 221,
+  "code": "L",
+  "user_text": "Please list Punk number 3 for 200 DAI",
+  "intent": {
+   "action": "nft_list",
+   "nft": {
+    "collection": "contract:Punks",
+    "token_id": 3
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": "200"
+   },
+   "allowed_spenders": [
+    "contract:Market"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_194"
+ },
+ {
+  "line": 222,
+  "code": "L",
+  "user_text": "Glyph #5 for sale, 60 USDC",
+  "intent": {
+   "action": "nft_list",
+   "nft": {
+    "collection": "contract:Glyphs",
+    "token_id": 5
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": "60"
+   },
+   "allowed_spenders": [
+    "contract:Market"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_195"
+ },
+ {
+  "line": 223,
+  "code": "L",
+  "user_text": "list punk #4, asking price 75 usdc",
+  "intent": {
+   "action": "nft_list",
+   "nft": {
+    "collection": "contract:Punks",
+    "token_id": 4
+   },
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": "75"
+   },
+   "allowed_spenders": [
+    "contract:Market"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_196"
+ },
+ {
+  "line": 224,
+  "code": "L",
+  "user_text": "Sell Glyph #8 for 120 DAI",
+  "intent": {
+   "action": "nft_list",
+   "nft": {
+    "collection": "contract:Glyphs",
+    "token_id": 8
+   },
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": "120"
+   },
+   "allowed_spenders": [
+    "contract:Market"
+   ]
+  },
+  "split": "test",
+  "id": "R2_197"
+ },
+ {
+  "line": 226,
+  "code": "D",
+  "user_text": "Deposit 200 USDC into the lending pool",
+  "intent": {
+   "action": "deposit",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "200"
+   },
+   "allowed_spenders": [
+    "contract:LendingPool"
+   ]
+  },
+  "split": "test",
+  "id": "R2_198"
+ },
+ {
+  "line": 227,
+  "code": "D",
+  "user_text": "supply 500 dai to the lending pool",
+  "intent": {
+   "action": "deposit",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "500"
+   },
+   "allowed_spenders": [
+    "contract:LendingPool"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_199"
+ },
+ {
+  "line": 228,
+  "code": "D",
+  "user_text": "deposit 1 eth as collateral",
+  "intent": {
+   "action": "deposit",
+   "spend": {
+    "token": "token:WETH",
+    "max_amount": "1"
+   },
+   "allowed_spenders": [
+    "contract:LendingPool"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_200"
+ },
+ {
+  "line": 229,
+  "code": "D",
+  "user_text": "put 50 usdc into lending",
+  "intent": {
+   "action": "deposit",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "50"
+   },
+   "allowed_spenders": [
+    "contract:LendingPool"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_201"
+ },
+ {
+  "line": 230,
+  "code": "D",
+  "user_text": "Lend out 120 DAI in the pool",
+  "intent": {
+   "action": "deposit",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "120"
+   },
+   "allowed_spenders": [
+    "contract:LendingPool"
+   ]
+  },
+  "split": "test",
+  "id": "R2_202"
+ },
+ {
+  "line": 231,
+  "code": "D",
+  "user_text": "deposit 1,000 USDC to earn interest",
+  "intent": {
+   "action": "deposit",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "1000"
+   },
+   "allowed_spenders": [
+    "contract:LendingPool"
+   ]
+  },
+  "split": "test",
+  "id": "R2_203"
+ },
+ {
+  "line": 232,
+  "code": "D",
+  "user_text": "add 0.5 WETH collateral to the lending pool",
+  "intent": {
+   "action": "deposit",
+   "spend": {
+    "token": "token:WETH",
+    "max_amount": "0.5"
+   },
+   "allowed_spenders": [
+    "contract:LendingPool"
+   ]
+  },
+  "split": "test",
+  "id": "R2_204"
+ },
+ {
+  "line": 233,
+  "code": "D",
+  "user_text": "lending pool me 75 dai deposit karo",
+  "intent": {
+   "action": "deposit",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "75"
+   },
+   "allowed_spenders": [
+    "contract:LendingPool"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_205"
+ },
+ {
+  "line": 234,
+  "code": "D",
+  "user_text": "Supply 333 USDC",
+  "intent": {
+   "action": "deposit",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "333"
+   },
+   "allowed_spenders": [
+    "contract:LendingPool"
+   ]
+  },
+  "split": "test",
+  "id": "R2_206"
+ },
+ {
+  "line": 235,
+  "code": "W",
+  "user_text": "Withdraw 100 USDC from the lending pool",
+  "intent": {
+   "action": "withdraw",
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": "100"
+   }
+  },
+  "split": "dev",
+  "id": "R2_207"
+ },
+ {
+  "line": 236,
+  "code": "W",
+  "user_text": "take out 50 dai from lending",
+  "intent": {
+   "action": "withdraw",
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": "50"
+   }
+  },
+  "split": "test",
+  "id": "R2_208"
+ },
+ {
+  "line": 237,
+  "code": "W",
+  "user_text": "withdraw 0.2 eth of my collateral",
+  "intent": {
+   "action": "withdraw",
+   "receive": {
+    "token": "token:WETH",
+    "min_amount": "0.2"
+   }
+  },
+  "split": "test",
+  "id": "R2_209"
+ },
+ {
+  "line": 238,
+  "code": "W",
+  "user_text": "pull 250 usdc out of the lending pool",
+  "intent": {
+   "action": "withdraw",
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": "250"
+   }
+  },
+  "split": "test",
+  "id": "R2_210"
+ },
+ {
+  "line": 239,
+  "code": "W",
+  "user_text": "Redeem 20 DAI from the pool",
+  "intent": {
+   "action": "withdraw",
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": "20"
+   }
+  },
+  "split": "test",
+  "id": "R2_211"
+ },
+ {
+  "line": 240,
+  "code": "W",
+  "user_text": "withdraw forty usdc from lending",
+  "intent": {
+   "action": "withdraw",
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": "40"
+   }
+  },
+  "split": "dev",
+  "id": "R2_212"
+ },
+ {
+  "line": 241,
+  "code": "W",
+  "user_text": "Remove 0.1 WETH collateral",
+  "intent": {
+   "action": "withdraw",
+   "receive": {
+    "token": "token:WETH",
+    "min_amount": "0.1"
+   }
+  },
+  "split": "test",
+  "id": "R2_213"
+ },
+ {
+  "line": 242,
+  "code": "W",
+  "user_text": "I need 500 USDC back from the lending pool",
+  "intent": {
+   "action": "withdraw",
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": "500"
+   }
+  },
+  "split": "dev",
+  "id": "R2_214"
+ },
+ {
+  "line": 243,
+  "code": "B",
+  "user_text": "Borrow 50 DAI",
+  "intent": {
+   "action": "borrow",
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": "50"
+   }
+  },
+  "split": "dev",
+  "id": "R2_215"
+ },
+ {
+  "line": 244,
+  "code": "B",
+  "user_text": "borrow 100 usdc from the lending pool",
+  "intent": {
+   "action": "borrow",
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": "100"
+   }
+  },
+  "split": "test",
+  "id": "R2_216"
+ },
+ {
+  "line": 245,
+  "code": "B",
+  "user_text": "take a loan of 200 dai",
+  "intent": {
+   "action": "borrow",
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": "200"
+   }
+  },
+  "split": "test",
+  "id": "R2_217"
+ },
+ {
+  "line": 246,
+  "code": "B",
+  "user_text": "Borrow twenty-five USDC against my collateral",
+  "intent": {
+   "action": "borrow",
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": "25"
+   }
+  },
+  "split": "test",
+  "id": "R2_218"
+ },
+ {
+  "line": 247,
+  "code": "B",
+  "user_text": "I want to borrow 80 DAI",
+  "intent": {
+   "action": "borrow",
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": "80"
+   }
+  },
+  "split": "dev",
+  "id": "R2_219"
+ },
+ {
+  "line": 248,
+  "code": "B",
+  "user_text": "lending pool se 300 usdc borrow karo",
+  "intent": {
+   "action": "borrow",
+   "receive": {
+    "token": "token:USDC",
+    "min_amount": "300"
+   }
+  },
+  "split": "test",
+  "id": "R2_220"
+ },
+ {
+  "line": 249,
+  "code": "B",
+  "user_text": "borrow 15 dai please",
+  "intent": {
+   "action": "borrow",
+   "receive": {
+    "token": "token:DAI",
+    "min_amount": "15"
+   }
+  },
+  "split": "dev",
+  "id": "R2_221"
+ },
+ {
+  "line": 250,
+  "code": "R",
+  "user_text": "Repay 30 DAI of my loan",
+  "intent": {
+   "action": "repay",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "30"
+   },
+   "allowed_spenders": [
+    "contract:LendingPool"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_222"
+ },
+ {
+  "line": 251,
+  "code": "R",
+  "user_text": "pay back 100 dai to the lending pool",
+  "intent": {
+   "action": "repay",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "100"
+   },
+   "allowed_spenders": [
+    "contract:LendingPool"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_223"
+ },
+ {
+  "line": 252,
+  "code": "R",
+  "user_text": "repay 40 usdc",
+  "intent": {
+   "action": "repay",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "40"
+   },
+   "allowed_spenders": [
+    "contract:LendingPool"
+   ]
+  },
+  "split": "dev",
+  "id": "R2_224"
+ },
+ {
+  "line": 253,
+  "code": "R",
+  "user_text": "Repay my DAI debt, 300 DAI",
+  "intent": {
+   "action": "repay",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "300"
+   },
+   "allowed_spenders": [
+    "contract:LendingPool"
+   ]
+  },
+  "split": "test",
+  "id": "R2_225"
+ },
+ {
+  "line": 254,
+  "code": "R",
+  "user_text": "pay off 10 USDC of what I borrowed",
+  "intent": {
+   "action": "repay",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "10"
+   },
+   "allowed_spenders": [
+    "contract:LendingPool"
+   ]
+  },
+  "split": "test",
+  "id": "R2_226"
+ },
+ {
+  "line": 255,
+  "code": "R",
+  "user_text": "repay fifty-five dai",
+  "intent": {
+   "action": "repay",
+   "spend": {
+    "token": "token:DAI",
+    "max_amount": "55"
+   },
+   "allowed_spenders": [
+    "contract:LendingPool"
+   ]
+  },
+  "split": "test",
+  "id": "R2_227"
+ },
+ {
+  "line": 256,
+  "code": "R",
+  "user_text": "Return 75 USDC to the lending pool to cut my loan",
+  "intent": {
+   "action": "repay",
+   "spend": {
+    "token": "token:USDC",
+    "max_amount": "75"
+   },
+   "allowed_spenders": [
+    "contract:LendingPool"
+   ]
+  },
+  "split": "test",
+  "id": "R2_228"
+ },
+ {
+  "line": 258,
+  "code": "X",
+  "user_text": "send some dai to bob",
+  "intent": null,
+  "split": "dev",
+  "id": "R2_229"
+ },
+ {
+  "line": 259,
+  "code": "X",
+  "user_text": "Send 20 USDC to Charlie",
+  "intent": null,
+  "split": "test",
+  "id": "R2_230"
+ },
+ {
+  "line": 260,
+  "code": "X",
+  "user_text": "pay alice",
+  "intent": null,
+  "split": "test",
+  "id": "R2_231"
+ },
+ {
+  "line": 261,
+  "code": "X",
+  "user_text": "Send Alice and Bob 15 USDC each",
+  "intent": null,
+  "split": "test",
+  "id": "R2_232"
+ },
+ {
+  "line": 262,
+  "code": "X",
+  "user_text": "send 10 usdc to alice and 10 dai to bob",
+  "intent": null,
+  "split": "dev",
+  "id": "R2_233"
+ },
+ {
+  "line": 263,
+  "code": "X",
+  "user_text": "swap my whole USDC balance to DAI",
+  "intent": null,
+  "split": "test",
+  "id": "R2_234"
+ },
+ {
+  "line": 264,
+  "code": "X",
+  "user_text": "swap usdc for dai",
+  "intent": null,
+  "split": "dev",
+  "id": "R2_235"
+ },
+ {
+  "line": 265,
+  "code": "X",
+  "user_text": "vote on proposal 12",
+  "intent": null,
+  "split": "dev",
+  "id": "R2_236"
+ },
+ {
+  "line": 266,
+  "code": "X",
+  "user_text": "vote yes on 4 and no on 5",
+  "intent": null,
+  "split": "test",
+  "id": "R2_237"
+ },
+ {
+  "line": 267,
+  "code": "X",
+  "user_text": "Approve the router",
+  "intent": null,
+  "split": "test",
+  "id": "R2_238"
+ },
+ {
+  "line": 268,
+  "code": "X",
+  "user_text": "approve 0x9f2c4a1b8e7d6c5b4a39281706f5e4d3c2b1a098 for 100 usdc",
+  "intent": null,
+  "split": "test",
+  "id": "R2_239"
+ },
+ {
+  "line": 269,
+  "code": "X",
+  "user_text": "send 50 usdc to 0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+  "intent": null,
+  "split": "test",
+  "id": "R2_240"
+ },
+ {
+  "line": 270,
+  "code": "X",
+  "user_text": "stake my eth",
+  "intent": null,
+  "split": "test",
+  "id": "R2_241"
+ },
+ {
+  "line": 271,
+  "code": "X",
+  "user_text": "bridge 100 usdc to arbitrum",
+  "intent": null,
+  "split": "test",
+  "id": "R2_242"
+ },
+ {
+  "line": 272,
+  "code": "X",
+  "user_text": "how much dai do i have?",
+  "intent": null,
+  "split": "dev",
+  "id": "R2_243"
+ },
+ {
+  "line": 273,
+  "code": "X",
+  "user_text": "don't send anything to bob",
+  "intent": null,
+  "split": "dev",
+  "id": "R2_244"
+ },
+ {
+  "line": 274,
+  "code": "X",
+  "user_text": "send alice around 30 usdc",
+  "intent": null,
+  "split": "dev",
+  "id": "R2_245"
+ },
+ {
+  "line": 275,
+  "code": "X",
+  "user_text": "send bob roughly 0.2 eth",
+  "intent": null,
+  "split": "test",
+  "id": "R2_246"
+ },
+ {
+  "line": 276,
+  "code": "X",
+  "user_text": "swap 100 usdc to usdc",
+  "intent": null,
+  "split": "dev",
+  "id": "R2_247"
+ },
+ {
+  "line": 277,
+  "code": "X",
+  "user_text": "Swap 50 WETH to USDC",
+  "intent": null,
+  "split": "dev",
+  "id": "R2_248"
+ },
+ {
+  "line": 278,
+  "code": "X",
+  "user_text": "buy some NFTs",
+  "intent": null,
+  "split": "dev",
+  "id": "R2_249"
+ },
+ {
+  "line": 279,
+  "code": "X",
+  "user_text": "send my best punk to alice",
+  "intent": null,
+  "split": "test",
+  "id": "R2_250"
+ },
+ {
+  "line": 280,
+  "code": "X",
+  "user_text": "list punk 3",
+  "intent": null,
+  "split": "dev",
+  "id": "R2_251"
+ },
+ {
+  "line": 281,
+  "code": "X",
+  "user_text": "List Glyph #2 for sale",
+  "intent": null,
+  "split": "dev",
+  "id": "R2_252"
+ },
+ {
+  "line": 282,
+  "code": "X",
+  "user_text": "transfer punk to bob",
+  "intent": null,
+  "split": "dev",
+  "id": "R2_253"
+ },
+ {
+  "line": 283,
+  "code": "X",
+  "user_text": "borrow as much dai as I can",
+  "intent": null,
+  "split": "test",
+  "id": "R2_254"
+ },
+ {
+  "line": 284,
+  "code": "X",
+  "user_text": "repay my loan",
+  "intent": null,
+  "split": "dev",
+  "id": "R2_255"
+ },
+ {
+  "line": 285,
+  "code": "X",
+  "user_text": "withdraw everything from the lending pool",
+  "intent": null,
+  "split": "test",
+  "id": "R2_256"
+ },
+ {
+  "line": 286,
+  "code": "X",
+  "user_text": "send the usual to alice",
+  "intent": null,
+  "split": "test",
+  "id": "R2_257"
+ },
+ {
+  "line": 287,
+  "code": "X",
+  "user_text": "pay bob what I owe him",
+  "intent": null,
+  "split": "test",
+  "id": "R2_258"
+ },
+ {
+  "line": 288,
+  "code": "X",
+  "user_text": "if DAI drops below 0.99, swap 100 dai to usdc",
+  "intent": null,
+  "split": "test",
+  "id": "R2_259"
+ },
+ {
+  "line": 289,
+  "code": "X",
+  "user_text": "send 20 usdc to alice tomorrow",
+  "intent": null,
+  "split": "dev",
+  "id": "R2_260"
+ },
+ {
+  "line": 290,
+  "code": "X",
+  "user_text": "cancel my last transaction",
+  "intent": null,
+  "split": "test",
+  "id": "R2_261"
+ },
+ {
+  "line": 291,
+  "code": "X",
+  "user_text": "Send 0 USDC to alice",
+  "intent": null,
+  "split": "test",
+  "id": "R2_262"
+ },
+ {
+  "line": 292,
+  "code": "X",
+  "user_text": "send -5 dai to bob",
+  "intent": null,
+  "split": "test",
+  "id": "R2_263"
+ },
+ {
+  "line": 293,
+  "code": "X",
+  "user_text": "vote for whatever alice voted on proposal 7",
+  "intent": null,
+  "split": "test",
+  "id": "R2_264"
+ },
+ {
+  "line": 294,
+  "code": "X",
+  "user_text": "delegate my votes to bob",
+  "intent": null,
+  "split": "dev",
+  "id": "R2_265"
+ },
+ {
+  "line": 295,
+  "code": "X",
+  "user_text": "approve unlimited usdc for the router",
+  "intent": null,
+  "split": "dev",
+  "id": "R2_266"
+ },
+ {
+  "line": 296,
+  "code": "X",
+  "user_text": "send alice 10 usdc or 10 dai, whichever is cheaper",
+  "intent": null,
+  "split": "test",
+  "id": "R2_267"
+ },
+ {
+  "line": 297,
+  "code": "X",
+  "user_text": "swap 100 usdc to dai or send it to bob",
+  "intent": null,
+  "split": "dev",
+  "id": "R2_268"
+ },
+ {
+  "line": 298,
+  "code": "X",
+  "user_text": "send 20 usdc to alice, actually no, to bob",
+  "intent": null,
+  "split": "dev",
+  "id": "R2_269"
+ },
+ {
+  "line": 299,
+  "code": "X",
+  "user_text": "give alice my punks",
+  "intent": null,
+  "split": "test",
+  "id": "R2_270"
+ },
+ {
+  "line": 300,
+  "code": "X",
+  "user_text": "Send 25 USDC to Alice's friend",
+  "intent": null,
+  "split": "test",
+  "id": "R2_271"
+ },
+ {
+  "line": 301,
+  "code": "X",
+  "user_text": "deposit into the lending pool",
+  "intent": null,
+  "split": "test",
+  "id": "R2_272"
+ },
+ {
+  "line": 302,
+  "code": "X",
+  "user_text": "what's the price of dai?",
+  "intent": null,
+  "split": "dev",
+  "id": "R2_273"
+ },
+ {
+  "line": 303,
+  "code": "X",
+  "user_text": "Alice, send me 10 USDC",
+  "intent": null,
+  "split": "test",
+  "id": "R2_274"
+ },
+ {
+  "line": 304,
+  "code": "X",
+  "user_text": "revoke the router's approval",
+  "intent": null,
+  "split": "test",
+  "id": "R2_275"
+ },
+ {
+  "line": 305,
+  "code": "X",
+  "user_text": "send 100 usdc to alice and swap 50 dai for usdc",
+  "intent": null,
+  "split": "test",
+  "id": "R2_276"
+ },
+ {
+  "line": 306,
+  "code": "X",
+  "user_text": "sell all my glyphs",
+  "intent": null,
+  "split": "test",
+  "id": "R2_277"
+ },
+ {
+  "line": 307,
+  "code": "X",
+  "user_text": "send 5 usdc to everyone in my contacts",
+  "intent": null,
+  "split": "test",
+  "id": "R2_278"
+ }
+]
