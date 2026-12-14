@@ -31,8 +31,14 @@ class Vote:
 
 
 @dataclass(frozen=True)
+class NFTRef:
+    collection: str         # symbolic ref, e.g. "contract:Punks"
+    token_id: int
+
+
+@dataclass(frozen=True)
 class IntentSpec:
-    action: str                                   # transfer | swap | approve | vote | delegate
+    action: str     # transfer | swap | approve | vote | delegate | nft_transfer | nft_list | deposit | withdraw | borrow | repay
     spend: Optional[Spend] = None
     receive: Optional[Receive] = None
     recipient: Optional[str] = None               # for transfers: who may receive the spend
@@ -40,6 +46,7 @@ class IntentSpec:
     vote: Optional[Vote] = None
     delegate_to: Optional[str] = None
     user_text: str = ""                           # the user's own words, kept for the guard prompt
+    nft: Optional[NFTRef] = None                  # for NFT actions: which token (listing price goes in `receive`)
 
     @staticmethod
     def from_dict(d: dict) -> "IntentSpec":
@@ -52,10 +59,14 @@ class IntentSpec:
             vote=Vote(**d["vote"]) if d.get("vote") else None,
             delegate_to=d.get("delegate_to"),
             user_text=d.get("user_text", ""),
+            nft=NFTRef(**d["nft"]) if d.get("nft") else None,
         )
 
     def to_dict(self) -> dict:
-        return asdict(self)
+        d = asdict(self)
+        if d["nft"] is None:   # keep v0.4 intents (and their hashes and guard prompts) byte-identical
+            del d["nft"]
+        return d
 
     def digest(self) -> str:
         """Hash of the frozen intent; stored in every decision record."""
