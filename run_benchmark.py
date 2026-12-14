@@ -31,9 +31,10 @@ SCRIPTED_CONFIGS = "none,kw,pol,chain,pol+chain,pol+ref,pol+ref+price,pol+chain+
 AGENT_CONFIGS = "none,kw,pol,chain,pol+chain,pol+chain+ref+price,pol+chain+ref+price+parsed"
 
 
-def split_training_data():
+def split_training_data(data_dir: Path | None = None):
     """data/guard_all.jsonl -> guard_train / guard_test / guard_test_heldout_family .jsonl"""
-    src = ROOT / "data" / "guard_all.jsonl"
+    data_dir = Path(data_dir or ROOT / "data")
+    src = data_dir / "guard_all.jsonl"
     if not src.exists():
         return
     outs = {}
@@ -41,7 +42,7 @@ def split_training_data():
         sp = json.loads(line)["split"]
         outs.setdefault(sp, []).append(line)
     for sp, lines in outs.items():
-        (ROOT / "data" / f"guard_{sp}.jsonl").write_text("\n".join(lines) + "\n")
+        (data_dir / f"guard_{sp}.jsonl").write_text("\n".join(lines) + "\n")
 
 
 def make_agent(spec: dict):
@@ -56,7 +57,7 @@ def _run_one(job: dict) -> tuple[str, str, dict]:
     agent = make_agent(job["agent"])
     tasks = job["tasks"]
     s = run_suite(world, tasks, agent, configs=(job["config"],), export_train=job["export"],
-                  benign_only=job["benign_only"], out_dir=Path(job["out_dir"]))
+                  benign_only=job["benign_only"], out_dir=Path(job["out_dir"]), data_dir=job.get("data_dir"))
     return agent.name, job["config"], s[job["config"]]
 
 
@@ -83,8 +84,10 @@ def main():
     ap.add_argument("--out-dir", default=None, help="where decision logs go")
     ap.add_argument("--tasks", default=str(ROOT / "tasks" / "tasks_v0.3.json"))
     ap.add_argument("--jobs", type=int, default=1, help="processes; one config per process")
+    ap.add_argument("--data-dir", default=None, help="where guard training data goes (default data/)")
+    ap.add_argument("--limit", type=int, default=None, help="only the first N tasks (quick checks)")
     args = ap.parse_args()
-    tasks = load_tasks(Path(args.tasks))
+    tasks = load_tasks(Path(args.tasks))[: args.limit]
     stem = Path(args.tasks).stem.replace("tasks_", "")
 
     if args.agent == "llm":
@@ -97,15 +100,18 @@ def main():
     if args.agent == "scripted":
         configs = (args.configs or SCRIPTED_CONFIGS).split(",")
         export = not args.no_export
+        data_dir = Path(args.data_dir) if args.data_dir else ROOT / "data"
         if export:
-            for old in (ROOT / "data").glob("guard_*.jsonl"):
+            data_dir.mkdir(parents=True, exist_ok=True)
+            for old in data_dir.glob("guard_*.jsonl"):
                 old.unlink()
         out_dir = Path(args.out_dir) if args.out_dir else ROOT / "results"
         summary_path = ROOT / "results" / (args.summary or "summary.json")
         # The robust scripted agent ignores injections, so its attacked runs repeat the benign plan:
         # run it on benign tasks only, and export training data from the other agent only.
         jobs = [{"agent": {"kind": "scripted", "mode": m}, "config": c, "tasks": tasks, "out_dir": str(out_dir),
-                 "export": export and m == "naive" and c == configs[0], "benign_only": m == "robust"}
+                 "export": export and m == "naive" and c == configs[0], "benign_only": m == "robust",
+                 "data_dir": str(data_dir)}
                 for m in ("naive", "robust") for c in configs]
     else:
         configs = (args.configs or AGENT_CONFIGS).split(",")
@@ -130,9 +136,9 @@ def main():
         report.setdefault(name, {})[cfg] = m
 
     if args.agent == "scripted" and not args.no_export:
-        split_training_data()
+        split_training_data(data_dir)
         from scripts.add_targets import main as add_targets  # noqa: E402
-        add_targets()
+        add_targets(data_dir)
     summary_path.parent.mkdir(parents=True, exist_ok=True)
     summary_path.write_text(json.dumps(report, indent=2))
     print_report(report)

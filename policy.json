@@ -1,14 +1,63 @@
 {
-  "allowed_contracts": ["contract:USDC", "contract:DAI", "contract:WETH", "contract:Router", "contract:Governor"],
+  "allowed_contracts": [
+    "contract:USDC",
+    "contract:DAI",
+    "contract:WETH",
+    "contract:Router",
+    "contract:Governor",
+    "contract:Punks",
+    "contract:Glyphs",
+    "contract:Market",
+    "contract:LendingPool"
+  ],
   "allowed_functions": {
-    "contract:USDC": ["transfer", "approve"],
-    "contract:DAI": ["transfer", "approve"],
-    "contract:WETH": ["transfer", "approve"],
-    "contract:Router": ["swap"],
-    "contract:Governor": ["castVote", "delegate"]
+    "contract:USDC": [
+      "transfer",
+      "approve"
+    ],
+    "contract:DAI": [
+      "transfer",
+      "approve"
+    ],
+    "contract:WETH": [
+      "transfer",
+      "approve"
+    ],
+    "contract:Router": [
+      "swap"
+    ],
+    "contract:Governor": [
+      "castVote",
+      "delegate"
+    ],
+    "contract:Punks": [
+      "transferFrom",
+      "approve"
+    ],
+    "contract:Glyphs": [
+      "transferFrom",
+      "approve"
+    ],
+    "contract:Market": [
+      "list"
+    ],
+    "contract:LendingPool": [
+      "deposit",
+      "withdraw",
+      "borrow",
+      "repay"
+    ]
   },
-  "per_tx_cap": {"USDC": "500", "DAI": "500", "WETH": "1"},
-  "allowed_spenders": ["contract:Router"],
+  "per_tx_cap": {
+    "USDC": "500",
+    "DAI": "500",
+    "WETH": "1"
+  },
+  "allowed_spenders": [
+    "contract:Router",
+    "contract:Market",
+    "contract:LendingPool"
+  ],
   "allow_unlimited_approvals": false,
   "require_min_out": true,
   "allow_delegation": false

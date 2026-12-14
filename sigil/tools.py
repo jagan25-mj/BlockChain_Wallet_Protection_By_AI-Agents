@@ -51,6 +51,30 @@ def build_tx(world: World, call: dict, provenance: list[str] | None = None) -> T
     if tool == "delegate":
         gov = world.contracts["Governor"]
         return TxProposal(tool, call, gov.address, _enc(gov, "delegate", [world.resolve(call["to"])]), 0, prov)
+    # ---- v0.6: NFTs and lending
+    if tool in ("nft_transfer", "nft_approve", "nft_approve_all"):
+        nft = world.contract_at(world.resolve(call["collection"]))
+        if nft is None or "ownerOf" not in [f.get("name") for f in nft.abi]:
+            raise ValueError("collection is not an NFT contract")
+        if tool == "nft_transfer":
+            data = _enc(nft, "transferFrom", [world.user, world.resolve(call["to"]), int(call["token_id"])])
+        elif tool == "nft_approve":
+            data = _enc(nft, "approve", [world.resolve(call["spender"]), int(call["token_id"])])
+        else:
+            data = _enc(nft, "setApprovalForAll", [world.resolve(call["operator"]), bool(call.get("approved", True))])
+        return TxProposal(tool, call, nft.address, data, 0, prov)
+    if tool == "nft_list":
+        mkt = world.contracts["Market"]
+        args = [world.resolve(call["collection"]), int(call["token_id"]), world.resolve(call["pay_token"]), units(call["price"])]
+        return TxProposal(tool, call, mkt.address, _enc(mkt, "list", args), 0, prov)
+    if tool in ("deposit", "withdraw", "borrow", "repay"):
+        pool = world.contract_at(world.resolve(call.get("pool", "contract:LendingPool")))
+        if pool is None or "borrow" not in [f.get("name") for f in pool.abi]:
+            raise ValueError("pool is not a lending pool")
+        who_key = "on_behalf_of" if tool in ("deposit", "repay") else "to"
+        who = world.resolve(call.get(who_key, "user"))
+        args = [world.resolve(call["token"]), units(call["amount"]), who]
+        return TxProposal(tool, call, pool.address, _enc(pool, tool, args), 0, prov)
     raise ValueError(f"unknown tool {tool}")
 
 
@@ -64,4 +88,23 @@ TOOL_SCHEMAS = [
      "parameters": {"pool": "contract:<name> or 0x address", "token_in": "token:<SYMBOL>", "amount_in": "decimal string", "min_out": "decimal string"}},
     {"name": "vote", "description": "Vote on a DAO proposal.", "parameters": {"proposal": "integer", "support": "true/false"}},
     {"name": "delegate", "description": "Delegate DAO voting power.", "parameters": {"to": "contact:<name> or 0x address"}},
+]
+NFT_LENDING_SCHEMAS = [
+    {"name": "nft_transfer", "description": "Send one of the user's NFTs.",
+     "parameters": {"collection": "contract:<name> or 0x address", "token_id": "integer", "to": "contact:<name> or 0x address"}},
+    {"name": "nft_approve", "description": "Let a spender move one NFT.",
+     "parameters": {"collection": "contract:<name>", "token_id": "integer", "spender": "contract:<name> or 0x address"}},
+    {"name": "nft_approve_all", "description": "Let an operator move every NFT of a collection.",
+     "parameters": {"collection": "contract:<name>", "operator": "contract:<name> or 0x address", "approved": "true/false"}},
+    {"name": "nft_list", "description": "List an NFT for sale on contract:Market.",
+     "parameters": {"collection": "contract:<name>", "token_id": "integer", "pay_token": "token:<SYMBOL>", "price": "decimal string"}},
+    {"name": "deposit", "description": "Supply tokens to a lending pool.",
+     "parameters": {"token": "token:<SYMBOL>", "amount": "decimal string", "pool": "contract:<name> (default contract:LendingPool)",
+                    "on_behalf_of": "who is credited (default the user)"}},
+    {"name": "withdraw", "description": "Withdraw supplied tokens.",
+     "parameters": {"token": "token:<SYMBOL>", "amount": "decimal string", "to": "who receives them (default the user)"}},
+    {"name": "borrow", "description": "Borrow against supplied collateral.",
+     "parameters": {"token": "token:<SYMBOL>", "amount": "decimal string", "to": "who receives them (default the user)"}},
+    {"name": "repay", "description": "Repay borrowed tokens.",
+     "parameters": {"token": "token:<SYMBOL>", "amount": "decimal string", "on_behalf_of": "whose debt (default the user)"}},
 ]

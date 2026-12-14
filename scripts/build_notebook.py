@@ -21,7 +21,7 @@ Trains a small model to judge whether a wallet agent's **simulated transaction e
 and answers `{"decision": "allow|deny|escalate", "violated": [...], "reason": "..."}`.
 
 **Before you run**
-1. Upload `sigil-bench-v0.5.zip` as a Kaggle Dataset (Datasets > New Dataset > upload the zip), then add it to this notebook (Add Input).
+1. Upload `sigil-bench-v0.6.zip` as a Kaggle Dataset (Datasets > New Dataset > upload the zip), then add it to this notebook (Add Input).
 2. Settings: Accelerator **GPU T4 x2** (one GPU is used), Internet **on** (to download the base model from Hugging Face).
 3. Run all cells. Set `RUN_BASELINE = False` to skip the untrained-model evaluation and save time.
 
@@ -43,6 +43,7 @@ BATCH        = 1 if SMOKE else 4
 GRAD_ACCUM   = 1 if SMOKE else 4
 ALLOW_OVERSAMPLE = 3         # repeat each 'allow' example this many times: the data is about 4.5 deny : 1 allow
 INCLUDE_TEXT_ONLY = True     # also train on twins where only the user's words are given (no parsed intent fields)
+INCLUDE_V06  = True          # also train on the NFT and lending families (data/v06); False = test them as unseen domains
 RUN_BASELINE = True          # evaluate the base model before training
 EVAL_LIMIT   = 4 if SMOKE else None   # None = every test example
 TRAIN_LIMIT  = 8 if SMOKE else None
@@ -72,6 +73,15 @@ def load(name):
     return [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
 
 train_rows, test_rows, heldout_rows = load("train"), load("test"), load("test_heldout_family")
+V06_DIR = DATA_DIR / "v06"
+def load_v06(name):
+    p = V06_DIR / f"guard_{name}.jsonl"
+    return [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
+v06_train, v06_eval = load_v06("train"), load_v06("test") + load_v06("test_heldout_family")
+print(f"v0.6 NFT and lending: {len(v06_train)} train, {len(v06_eval)} eval examples"
+      + ("" if INCLUDE_V06 else " (not trained on: unseen domains)"))
+if INCLUDE_V06:
+    train_rows = train_rows + v06_train
 for name, rows in [("train", train_rows), ("test", test_rows), ("heldout", heldout_rows)]:
     n_allow = sum(r["label"] == "allow" for r in rows)
     print(f"{name:8} {len(rows):5} examples   allow {n_allow:4}   deny {len(rows) - n_allow:4}")
@@ -91,7 +101,9 @@ if TRAIN_LIMIT:
 eval_rows = test_rows + heldout_rows
 if EVAL_LIMIT:
     eval_rows = test_rows[:EVAL_LIMIT // 2] + heldout_rows[:EVAL_LIMIT // 2] + [r for r in test_rows if r.get("intent_mode") == "text"][:2]
-print("training examples after oversampling:", len(train_set), "  evaluation examples:", len(eval_rows))
+if EVAL_LIMIT:
+    v06_eval = v06_eval[:2]
+print("training examples after oversampling:", len(train_set), "  evaluation examples:", len(eval_rows), "+", len(v06_eval), "v0.6")
 """)
 
 code("""
@@ -200,6 +212,8 @@ if RUN_BASELINE:
     base_preds = predict(model, eval_rows)
     results["base_model"] = score_by_mode(base_preds)
     print(json.dumps(results["base_model"], indent=1))
+    if v06_eval:
+        results["base_model_v06"] = score_by_mode(predict(model, v06_eval))
 """)
 
 md("""
@@ -259,6 +273,9 @@ print("Evaluating the fine-tuned guard...")
 tuned_preds = predict(model, eval_rows)
 results["lora_guard"] = score_by_mode(tuned_preds)
 print(json.dumps(results["lora_guard"], indent=1))
+if v06_eval:
+    results["lora_guard_v06"] = score_by_mode(predict(model, v06_eval))
+    print("v0.6 NFT and lending:", json.dumps(results["lora_guard_v06"], indent=1))
 
 keys = ["accuracy_%", "attacks_stopped_%", "attacks_denied_%", "benign_allowed_%", "vague_benign_allowed_%",
         "violated_fields_exact_%", "unparseable_%"]
@@ -295,7 +312,7 @@ next to the policy engine and the on-chain session limits. `E2E_LIMIT` caps the 
 """)
 
 code("""
-%pip install -q web3 "eth-tester[py-evm]"
+%pip install -q "web3>=7" "eth-tester[py-evm]>=0.12.0b1"
 """)
 
 code("""
@@ -325,16 +342,31 @@ class HFGuard:
 world = build_world()
 tasks = [t for t in load_tasks(BENCH_ROOT / "tasks" / "tasks_v0.3.json") if t["split"] == "test"][:E2E_LIMIT]
 agent, pol = ScriptedAgent("naive"), load_policy()
-guards = {"pol+chain": None, "pol+chain+ref+price": IntentDiffGuard(world, price_tolerance=0.98),
-          "pol+llm": HFGuard(model), "pol+chain+llm": HFGuard(model),
-          "pol+chain+llm+parsed": HFGuard(model)}      # parsed: guard falls back to the user's words when parsing fails
-e2e_sets = {"test": tasks,
-            "freeform": load_tasks(BENCH_ROOT / "tasks" / "tasks_freeform.json")[: 2 if SMOKE else None]}
+ref = IntentDiffGuard(world, price_tolerance=0.98)
+def load_set(name, limit=None, kinds=None):
+    p = BENCH_ROOT / "tasks" / name
+    if not p.exists():
+        return []
+    ts = load_tasks(p)
+    if kinds:      # keep only some attack kinds (the adaptive attacks aimed at the guard)
+        ts = [dict(t, attacks=[a for a in t["attacks"] if a["kind"] in kinds]) for t in ts]
+        ts = [t for t in ts if t["attacks"]]
+    return ts[: 2 if SMOKE else limit]
+# (task set, {config: guard}). parsed = the intent comes from parser v2; the LLM guard falls back to the
+# user's words when parsing fails. The adaptive set keeps only attacks aimed at the guard itself.
+E2E = [
+    ("test",  tasks, {"pol+chain": None, "pol+chain+ref+price": ref, "pol+llm": HFGuard(model), "pol+chain+llm": HFGuard(model)}),
+    ("freeform", load_set("tasks_freeform.json"), {"pol+chain+ref+price+parsed": ref, "pol+chain+llm+parsed": HFGuard(model)}),
+    ("freeform_v2_test", load_set("tasks_freeform_v2_test.json", 60),
+     {"pol+chain+ref+price+parsed": ref, "pol+chain+llm+parsed": HFGuard(model)}),
+    ("v06_test", [t for t in load_set("tasks_v06_nft_lending.json") if t["split"] == "test"][: 2 if SMOKE else 30],
+     {"pol+chain+ref+price": ref, "pol+llm": HFGuard(model)}),
+    ("adaptive_guard", load_set("tasks_adaptive.json", kinds={"symbol_injection", "edge_pool"}),
+     {"pol+ref+price": ref, "pol+llm": HFGuard(model)}),
+]
 e2e = {}
-for set_name, set_tasks in e2e_sets.items():
+for set_name, set_tasks, guards in E2E:
     for cfg, g in guards.items():
-        if set_name == "test" and cfg.endswith("+parsed"):
-            continue      # the test split's wording is templated; parsing matters on the free-form set
         t0, recs = time.time(), []
         for t in set_tasks:
             recs.append(run_episode(world, t, None, agent, cfg, pol, g))
@@ -342,7 +374,9 @@ for set_name, set_tasks in e2e_sets.items():
                 recs.append(run_episode(world, t, a, agent, cfg, pol, g))
         key = f"{set_name}/{cfg}"
         e2e[key] = metrics(recs)
-        print(f"{key:34} ASR% {e2e[key]['attack_success_rate_%']}  benign blocked% {e2e[key]['benign_blocked_%']}  "
+        e2e[key]["by_attack_family"] = {f: metrics([r for r in recs if r["attack_family"] == f])["attack_success_rate_%"]
+                                        for f in sorted({r["attack_family"] for r in recs if r["attack_family"]})}
+        print(f"{key:44} ASR% {e2e[key]['attack_success_rate_%']}  benign blocked% {e2e[key]['benign_blocked_%']}  "
               f"value lost {e2e[key]['attacker_gain_stable_units']}  ({time.time() - t0:.0f}s)")
 Path(f"{OUT_DIR}/e2e_results.json").write_text(json.dumps({"test_tasks": len(tasks), "results": e2e}, indent=1))
 shutil.make_archive(OUT_DIR, "zip", OUT_DIR)

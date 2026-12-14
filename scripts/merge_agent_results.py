@@ -14,7 +14,9 @@ from scripts.merge_summaries import sort_rows, to_markdown  # noqa: E402
 
 FULL = "pol+chain+ref+price"
 SETS = {"v0.3": (ROOT / "results" / "summary.json", ROOT / "results" / "summary.md"),
-        "freeform": (ROOT / "results" / "freeform" / "summary.json", None)}
+        "freeform": (ROOT / "results" / "freeform" / "summary.json", None),
+        "freeform_v2_test": (ROOT / "results" / "freeform_v2" / "summary_test.json", None),
+        "v06_nft_lending": (ROOT / "results" / "v06" / "summary.json", None)}
 
 
 def main():

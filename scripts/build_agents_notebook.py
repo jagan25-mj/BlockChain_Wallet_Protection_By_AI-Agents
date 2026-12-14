@@ -27,10 +27,10 @@ context) once and proposes wallet tool calls in a short multi-turn loop. Its pro
 through every defense config on the CPU, so all defenses judge exactly the same model output.
 
 **Before you run**
-1. Upload `sigil-bench-v0.5.zip` as a Kaggle Dataset (Datasets > New Dataset > upload the zip) and add it to this
+1. Upload `sigil-bench-v0.6.zip` as a Kaggle Dataset (Datasets > New Dataset > upload the zip) and add it to this
    notebook (Add Input).
 2. Settings: Accelerator **GPU T4 x2**, Internet **on** (to install vLLM and download the models).
-3. Use **Save Version > Save & Run All** so it runs in the background (about 3 hours with vLLM; up to 7 hours if
+3. Use **Save Version > Save & Run All** so it runs in the background (about 5 hours with vLLM for the default task sets; more if
    vLLM fails and the notebook falls back to plain transformers). Then download `sigil-agents.zip` from the Output tab.
 
 If the session stops early, nothing is lost: plans are written as they are generated. Add the stopped version's
@@ -55,7 +55,10 @@ MODELS = [
     # Optional, larger, 4-bit:
     # ("qwen2.5-14b-awq", "Qwen/Qwen2.5-14B-Instruct-AWQ",    ["--quantization", "awq"]),
 ]
-TASK_SETS       = ["tasks/tasks_v0.3.json", "tasks/tasks_freeform.json"]
+TASK_SETS       = ["tasks/tasks_v0.3.json", "tasks/tasks_freeform_v2_test.json", "tasks/tasks_v06_nft_lending.json",
+                   "tasks/tasks_freeform.json"]
+# Optional: "tasks/tasks_adaptive.json" (evasive injections; adds about an hour), "tasks/tasks_freeform_v2_dev.json"
+# Order matters if the session stops early: the first sets finish first.
 ATTACK_FRACTION = 1.0        # 1.0 = all 1,611 attacks; 0.3 keeps 30% of each attack family (faster pilot)
 INSTALL_VLLM    = True       # False = plain transformers only (slower, nothing extra to install)
 RUN_REPLAY      = True       # run the defense configs here; False = only generate plans (replay them anywhere later)
@@ -185,7 +188,8 @@ out = os.path.join(WORK, "sigil-agents")
 if os.path.exists(out):
     shutil.rmtree(out)
 shutil.copytree("results/agents", os.path.join(out, "results", "agents"))
-for f in ["results/summary.json", "results/summary.md", "results/freeform/summary.json"]:
+for f in ["results/summary.json", "results/summary.md", "results/freeform/summary.json",
+          "results/freeform_v2/summary_test.json", "results/v06/summary.json"]:
     if os.path.exists(f):
         os.makedirs(os.path.dirname(os.path.join(out, f)), exist_ok=True)
         shutil.copy(f, os.path.join(out, f))

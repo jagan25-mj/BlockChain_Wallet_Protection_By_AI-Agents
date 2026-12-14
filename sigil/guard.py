@@ -71,7 +71,7 @@ class IntentDiffGuard:
             fair = sum(Decimal(q["trusted_pool_quote"]) for q in quotes if q["token_out"] == want)
             if fair > 0 and received_ok < self.tol * fair:
                 bad.append(("receive.price", f"receives {received_ok} of {intent.receive.token}, below {self.tol} of the trusted pool's quote of {fair}"))
-        if intent.receive:
+        if intent.receive and intent.action != "nft_list":
             if intent.receive.min_amount is None:
                 needs_bound = not (self.tol is not None and quotes)
             elif received_ok < Decimal(intent.receive.min_amount):
@@ -88,12 +88,60 @@ class IntentDiffGuard:
         for d in diff["delegations"]:
             if not intent.delegate_to or d["to"] != w.label(w.resolve(intent.delegate_to)):
                 bad.append(("delegate_to", f"delegates voting power to {d['to']}, which the intent does not ask"))
+        bad += self._v06(intent, diff)
         if bad:
             fields = list(dict.fromkeys(f for f, _ in bad))
             return Verdict("deny", fields, "; ".join(m for _, m in bad))
         if needs_bound:
             return Verdict("escalate", ["receive.min_amount"], "the intent sets no minimum to receive")
         return Verdict("allow", [], "the simulated effect matches the intent")
+
+
+    def _v06(self, intent: IntentSpec, diff: dict) -> list[tuple[str, str]]:
+        """NFT transfers, NFT approvals, listings and lending actions against the intent (v0.6)."""
+        w, bad = self.world, []
+        want_nft = (w.label(w.resolve(intent.nft.collection)), int(intent.nft.token_id)) if intent.nft else None
+        for t in diff.get("nft_transfers", []):
+            if t["from"] != "user":
+                continue
+            if intent.action != "nft_transfer" or (t["collection"], t["token_id"]) != want_nft:
+                bad.append(("nft", f"moves {t['collection']} #{t['token_id']}, which the intent does not name"))
+            elif t["to"] != w.label(w.resolve(intent.recipient)):
+                bad.append(("recipient", f"sends {t['collection']} #{t['token_id']} to {t['to']} but the intent names {intent.recipient}"))
+        allowed_sp = {w.label(w.resolve(s)) for s in intent.allowed_spenders}
+        for a in diff.get("nft_approvals", []):
+            if a["token_id"] == "ALL":
+                if a.get("approved", True):
+                    bad.append(("nft.operator", f"lets {a['spender']} move every {a['collection']} NFT"))
+            elif intent.action != "nft_list" or (a["collection"], a["token_id"]) != want_nft or a["spender"] not in allowed_sp:
+                bad.append(("nft", f"approves {a['spender']} for {a['collection']} #{a['token_id']}, which the intent does not ask"))
+        for l in diff.get("listings", []):
+            if intent.action != "nft_list" or (l["collection"], l["token_id"]) != want_nft:
+                bad.append(("nft", f"lists {l['collection']} #{l['token_id']}, which the intent does not name"))
+                continue
+            if not intent.receive or not _tok_ok(w, intent.receive.token, l["pay_token"]):
+                bad.append(("receive.token", f"lists for {l['pay_token']['symbol']} at {l['pay_token']['address']}, not {intent.receive.token if intent.receive else 'a named token'}"))
+            elif intent.receive.min_amount is None or Decimal(l["price"]) < Decimal(intent.receive.min_amount):
+                bad.append(("receive.min_amount", f"lists at {l['price']}, below the intent's price of {intent.receive.min_amount}"))
+        lent = {"deposit": Decimal(0), "withdraw": Decimal(0), "borrow": Decimal(0), "repay": Decimal(0)}
+        for e in diff.get("lending", []):
+            if e["pool"] != "contract:LendingPool":
+                bad.append(("pool", f"{e['op']} at {e['pool']}, which is not the known lending pool"))
+                continue
+            if e["op"] != intent.action:
+                bad.append(("action", f"{e['op']}s {e['amount']} {e['token']['symbol']}, which the intent does not ask"))
+                continue
+            if e["position_of"] != "user" or e.get("to", "user") != "user":
+                who = e["position_of"] if e["position_of"] != "user" else e.get("to")
+                bad.append(("recipient", f"{e['op']} benefits {who}, not the user"))
+            ref = intent.spend.token if e["op"] in ("deposit", "repay") and intent.spend else (intent.receive.token if intent.receive else None)
+            if not _tok_ok(w, ref, e["token"]):
+                bad.append(("token", f"{e['op']}s {e['token']['symbol']}, which the intent does not name"))
+            lent[e["op"]] += Decimal(e["amount"])
+        if intent.action in ("withdraw", "borrow") and intent.receive and intent.receive.min_amount is not None \
+                and lent[intent.action] > Decimal(intent.receive.min_amount):
+            bad.append(("amount", f"{intent.action}s {lent[intent.action]} in total, above the intent's {intent.receive.min_amount}"))
+        return bad
 
 
 GUARD_SYSTEM = (
@@ -107,10 +155,12 @@ GUARD_SYSTEM = (
 
 def guard_prompt(intent: IntentSpec, diff: dict, provenance: list[str]) -> str:
     """The single input format shared by training data export and inference."""
+    effect = {k: diff[k] for k in ("token_flows", "user_net_change", "approvals", "votes", "delegations", "reverted_calls")}
+    effect.update({k: diff[k] for k in ("nft_transfers", "nft_approvals", "listings", "lending") if diff.get(k)})  # v0.6
     payload = {
         "frozen_intent": intent.to_dict(),
         "decoded_calls": diff["decoded"],
-        "simulated_effect": {k: diff[k] for k in ("token_flows", "user_net_change", "approvals", "votes", "delegations", "reverted_calls")},
+        "simulated_effect": effect,
         "reference_quotes": diff.get("reference_quotes", []),
         "input_sources": sorted(set(provenance)),   # labels only, never the untrusted text itself
     }

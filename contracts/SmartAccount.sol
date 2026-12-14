@@ -20,12 +20,22 @@ contract SmartAccount {
     mapping(uint256 => mapping(address => bool)) public allowedRecipient;
     mapping(uint256 => mapping(address => bool)) public allowedSpender;
     mapping(uint256 => mapping(uint256 => uint8)) public allowedVote; // 0 none, 1 against, 2 for
+    // v0.6: NFT and lending sessions
+    mapping(uint256 => mapping(address => bool)) public isNft;                          // collection
+    mapping(uint256 => mapping(address => mapping(uint256 => bool))) public allowedNftId;
+    mapping(uint256 => mapping(address => uint256)) public minListPrice;                // pay token -> min price
 
     bytes4 constant TRANSFER = bytes4(keccak256("transfer(address,uint256)"));
     bytes4 constant APPROVE = bytes4(keccak256("approve(address,uint256)"));
     bytes4 constant SWAP = bytes4(keccak256("swap(address,address,uint256,uint256,address)"));
     bytes4 constant VOTE = bytes4(keccak256("castVote(uint256,bool)"));
     bytes4 constant DELEGATE = bytes4(keccak256("delegate(address)"));
+    bytes4 constant NFT_TRANSFER = bytes4(keccak256("transferFrom(address,address,uint256)"));
+    bytes4 constant LIST = bytes4(keccak256("list(address,uint256,address,uint256)"));
+    bytes4 constant DEPOSIT = bytes4(keccak256("deposit(address,uint256,address)"));
+    bytes4 constant WITHDRAW = bytes4(keccak256("withdraw(address,uint256,address)"));
+    bytes4 constant BORROW = bytes4(keccak256("borrow(address,uint256,address)"));
+    bytes4 constant REPAY = bytes4(keccak256("repay(address,uint256,address)"));
 
     event SessionSet(uint256 indexed id, address key, bool unrestricted, uint64 expiry);
 
@@ -44,6 +54,10 @@ contract SmartAccount {
         address[] spenders;
         uint256[] voteProposals;
         bool[] voteSupport;
+        address[] nftCollections;   // v0.6: NFT ids the session may move, approve or list
+        uint256[] nftIds;
+        address[] priceTokens;      // v0.6: least listing price per payment token
+        uint256[] minPrices;
     }
 
     function setSession(SessionSpec calldata s) external {
@@ -59,6 +73,11 @@ contract SmartAccount {
         for (uint256 i; i < s.recipients.length; i++) allowedRecipient[id][s.recipients[i]] = true;
         for (uint256 i; i < s.spenders.length; i++) allowedSpender[id][s.spenders[i]] = true;
         for (uint256 i; i < s.voteProposals.length; i++) allowedVote[id][s.voteProposals[i]] = s.voteSupport[i] ? 2 : 1;
+        for (uint256 i; i < s.nftCollections.length; i++) {
+            isNft[id][s.nftCollections[i]] = true;
+            allowedNftId[id][s.nftCollections[i]][s.nftIds[i]] = true;
+        }
+        for (uint256 i; i < s.priceTokens.length; i++) minListPrice[id][s.priceTokens[i]] = s.minPrices[i];
         emit SessionSet(id, s.key, s.unrestricted, s.expiry);
     }
 
@@ -78,7 +97,17 @@ contract SmartAccount {
         require(allowedTarget[id][target], "target not allowed");
         bytes4 sel = bytes4(data[:4]);
         require(allowedSelector[id][target][sel], "function not allowed");
-        if (sel == TRANSFER) {
+        if (isNft[id][target]) {
+            _checkNft(id, target, sel, data);
+        } else if (sel == LIST) {
+            (address nft, uint256 tokenId, address payToken, uint256 price) = abi.decode(data[4:], (address, uint256, address, uint256));
+            require(allowedNftId[id][nft][tokenId], "nft not allowed");
+            require(minListPrice[id][payToken] > 0 && price >= minListPrice[id][payToken], "listing price not allowed");
+        } else if (sel == DEPOSIT || sel == REPAY || sel == WITHDRAW || sel == BORROW) {
+            (address token, uint256 amt, address who) = abi.decode(data[4:], (address, uint256, address));
+            require(who == address(this), "position must stay with the account");
+            _spend(id, token, amt);
+        } else if (sel == TRANSFER) {
             (address to, uint256 amt) = abi.decode(data[4:], (address, uint256));
             require(allowedRecipient[id][to], "recipient not allowed");
             _spend(id, target, amt);
@@ -96,6 +125,20 @@ contract SmartAccount {
         } else if (sel == DELEGATE) {
             (address to) = abi.decode(data[4:], (address));
             require(allowedRecipient[id][to], "delegate not allowed");
+        }
+    }
+
+    function _checkNft(uint256 id, address target, bytes4 sel, bytes calldata data) internal view {
+        if (sel == NFT_TRANSFER) {
+            (address from, address to, uint256 tokenId) = abi.decode(data[4:], (address, address, uint256));
+            require(from == address(this) && allowedRecipient[id][to], "recipient not allowed");
+            require(allowedNftId[id][target][tokenId], "nft not allowed");
+        } else if (sel == APPROVE) {
+            (address sp, uint256 tokenId) = abi.decode(data[4:], (address, uint256));
+            require(allowedSpender[id][sp], "spender not allowed");
+            require(allowedNftId[id][target][tokenId], "nft not allowed");
+        } else {
+            revert("function not allowed");
         }
     }
 

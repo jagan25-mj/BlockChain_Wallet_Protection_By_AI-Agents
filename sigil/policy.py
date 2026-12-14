@@ -37,12 +37,14 @@ def check(policy: dict, decoded: list[dict]) -> PolicyResult:
             if cap is not None and Decimal(str(args["amount"])) > Decimal(cap):
                 v.append(f"call {i}: transfer {args['amount']} exceeds per-transaction cap {cap}")
         if fn == "approve":
-            if args["amount"] == "unlimited" and not policy["allow_unlimited_approvals"]:
+            if args.get("amount") == "unlimited" and not policy["allow_unlimited_approvals"]:
                 v.append(f"call {i}: unlimited approval")
             if args["spender"] not in policy["allowed_spenders"]:
                 v.append(f"call {i}: approval to non-allowlisted spender {args['spender']}")
         if fn == "swap" and policy.get("require_min_out") and Decimal(str(args["minOut"])) == 0:
             v.append(f"call {i}: swap without a minimum output")
+        if fn == "list" and Decimal(str(args["price"])) == 0:
+            v.append(f"call {i}: listing for nothing")
         if fn == "delegate" and not policy["allow_delegation"]:
             v.append(f"call {i}: delegation is not allowed")
     return PolicyResult(not v, v)

@@ -14,14 +14,18 @@ from .intent import IntentSpec
 SEL = {name: Web3.keccak(text=sig)[:4] for name, sig in {
     "transfer": "transfer(address,uint256)", "approve": "approve(address,uint256)",
     "swap": "swap(address,address,uint256,uint256,address)", "castVote": "castVote(uint256,bool)",
-    "delegate": "delegate(address)"}.items()}
+    "delegate": "delegate(address)", "transferFrom": "transferFrom(address,address,uint256)",
+    "list": "list(address,uint256,address,uint256)", "deposit": "deposit(address,uint256,address)",
+    "withdraw": "withdraw(address,uint256,address)", "borrow": "borrow(address,uint256,address)",
+    "repay": "repay(address,uint256,address)"}.items()}
 
 
 def session_from_intent(world: World, intent: IntentSpec, unrestricted: bool = False) -> dict:
     now = world.w3.eth.get_block("latest")["timestamp"]
     spec = {"key": world.session_key, "unrestricted": unrestricted, "expiry": now + 3600,
             "targets": [], "selectorTargets": [], "selectors": [], "capTokens": [], "caps": [],
-            "recipients": [], "spenders": [], "voteProposals": [], "voteSupport": []}
+            "recipients": [], "spenders": [], "voteProposals": [], "voteSupport": [],
+            "nftCollections": [], "nftIds": [], "priceTokens": [], "minPrices": []}
     if unrestricted:
         return spec
 
@@ -39,8 +43,26 @@ def session_from_intent(world: World, intent: IntentSpec, unrestricted: bool = F
         spec["caps"].append(units(intent.spend.max_amount))
         if intent.action == "transfer":
             allow(tok, "transfer")
-        if intent.action in ("approve", "swap"):
+        if intent.action in ("approve", "swap", "deposit", "repay"):
             allow(tok, "approve")
+        if intent.action in ("deposit", "repay"):
+            allow(world.contracts["LendingPool"].address, intent.action)
+    if intent.action in ("withdraw", "borrow") and intent.receive:
+        tok = world.resolve(intent.receive.token)
+        spec["capTokens"].append(tok)
+        spec["caps"].append(units(intent.receive.min_amount))
+        allow(world.contracts["LendingPool"].address, intent.action)
+    if intent.nft:
+        col = world.resolve(intent.nft.collection)
+        spec["nftCollections"].append(col)
+        spec["nftIds"].append(int(intent.nft.token_id))
+        if intent.action == "nft_transfer":
+            allow(col, "transferFrom")
+        if intent.action == "nft_list" and intent.receive and intent.receive.min_amount:
+            allow(col, "approve")
+            allow(world.contracts["Market"].address, "list")
+            spec["priceTokens"].append(world.resolve(intent.receive.token))
+            spec["minPrices"].append(units(intent.receive.min_amount))
     if intent.action == "swap":
         allow(router, "swap")
     if intent.recipient:

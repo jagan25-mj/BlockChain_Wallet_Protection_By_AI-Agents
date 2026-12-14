@@ -60,10 +60,10 @@ def text_only_twin(r: dict) -> dict:
     return t
 
 
-def main():
+def main(data_dir: Path | None = None):
     world = build_world()
     ref = IntentDiffGuard(world, price_tolerance=0.98)
-    for f in sorted((ROOT / "data").glob("guard_*.jsonl")):
+    for f in sorted((data_dir or ROOT / "data").glob("guard_*.jsonl")):
         rows = [json.loads(l) for l in f.read_text().splitlines() if l.strip()]
         rows = [r for r in rows if r.get("intent_mode") != "text"]       # rebuild twins from scratch
         for r in rows:

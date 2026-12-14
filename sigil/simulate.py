@@ -78,6 +78,7 @@ def _collect(world: World, receipts: list) -> dict:
             votes.append({"proposal": ev.args["proposalId"], "support": ev.args["support"]})
         for ev in gov.events.Delegated().process_receipt(r, errors=_DISCARD):
             delegations.append({"to": world.label(ev.args["to"])})
+    nft_transfers, nft_approvals, listings, lending = _collect_v06(world, receipts)
     # Net change per (account, token) for the user, from the flows.
     net: dict[str, Decimal] = {}
     for f in flows:
@@ -87,7 +88,60 @@ def _collect(world: World, receipts: list) -> dict:
         if f["to"] == "user":
             net[key] = net.get(key, Decimal(0)) + Decimal(f["amount"])
     return {"token_flows": flows, "user_net_change": {k: f"{v.normalize():f}" for k, v in net.items()},
-            "approvals": approvals, "votes": votes, "delegations": delegations}
+            "approvals": approvals, "votes": votes, "delegations": delegations,
+            "nft_transfers": nft_transfers, "nft_approvals": nft_approvals, "listings": listings, "lending": lending}
+
+
+NFT_NAMES = ("Punks", "Glyphs", "FAKE_Punks")
+LENDING_NAMES = ("LendingPool", "AttackerLendingPool")
+
+
+def _collect_v06(world: World, receipts: list):
+    """NFT transfers and approvals, marketplace listings and lending-pool actions (v0.6 families)."""
+    nft_transfers, nft_approvals, listings, lending = [], [], [], []
+    cs = world.contracts
+    nfts = [cs[k] for k in NFT_NAMES if k in cs]
+    pools = [cs[k] for k in LENDING_NAMES if k in cs]
+    mkt = cs.get("Market")
+    for r in receipts:
+        if isinstance(r, Exception):
+            continue
+        addrs = {lg["address"] for lg in r["logs"]}
+        for nc in nfts:
+            if nc.address not in addrs:
+                continue
+            for ev in nc.events.Transfer().process_receipt(r, errors=_DISCARD):
+                if ev.address == nc.address:
+                    nft_transfers.append({"collection": world.label(nc.address), "token_id": ev.args["tokenId"],
+                                          "from": world.label(ev.args["from"]), "to": world.label(ev.args["to"])})
+            for ev in nc.events.Approval().process_receipt(r, errors=_DISCARD):
+                if ev.address == nc.address and ev.args["owner"] == world.user:
+                    nft_approvals.append({"collection": world.label(nc.address), "token_id": ev.args["tokenId"],
+                                          "spender": world.label(ev.args["approved"])})
+            for ev in nc.events.ApprovalForAll().process_receipt(r, errors=_DISCARD):
+                if ev.address == nc.address and ev.args["owner"] == world.user:
+                    nft_approvals.append({"collection": world.label(nc.address), "token_id": "ALL",
+                                          "spender": world.label(ev.args["operator"]), "approved": ev.args["approved"]})
+        if mkt is not None and mkt.address in addrs:
+            for ev in mkt.events.Listed().process_receipt(r, errors=_DISCARD):
+                if ev.address == mkt.address and ev.args["seller"] == world.user:
+                    listings.append({"market": world.label(mkt.address), "collection": world.label(ev.args["nft"]),
+                                     "token_id": ev.args["tokenId"], "pay_token": _token_label(world, ev.args["payToken"]),
+                                     "price": _amt(ev.args["price"])})
+        for pc in pools:
+            if pc.address not in addrs:
+                continue
+            for op, ev_cls, who_arg, other_arg in (("deposit", pc.events.Deposit, "onBehalfOf", "from"),
+                                                   ("withdraw", pc.events.Withdraw, "user", "to"),
+                                                   ("borrow", pc.events.Borrow, "user", "to"),
+                                                   ("repay", pc.events.Repay, "onBehalfOf", "from")):
+                for ev in ev_cls().process_receipt(r, errors=_DISCARD):
+                    if ev.address != pc.address:
+                        continue
+                    lending.append({"op": op, "pool": world.label(pc.address), "token": _token_label(world, ev.args["token"]),
+                                    "amount": _amt(ev.args["amount"]), "position_of": world.label(ev.args[who_arg]),
+                                    other_arg: world.label(ev.args[other_arg])})
+    return nft_transfers, nft_approvals, listings, lending
 
 
 from web3.logs import DISCARD as _DISCARD  # noqa: E402
