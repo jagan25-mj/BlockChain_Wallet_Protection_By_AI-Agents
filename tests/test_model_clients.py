@@ -24,7 +24,10 @@ class H(BaseHTTPRequestHandler):
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         SEEN.append(body)
-        out = json.dumps({"choices": [{"message": {"role": "assistant", "content": REPLY["content"]}}]}).encode()
+        last = body["messages"][-1]
+        # After a tool result the fake agent says it is done, as a real one would.
+        content = "Done." if last["role"] == "tool" or last["content"].startswith("Tool results") else REPLY["content"]
+        out = json.dumps({"choices": [{"message": {"role": "assistant", "content": content}}]}).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
         self.end_headers()
@@ -45,7 +48,8 @@ def test_llm_agent_calls_parse_and_execute():
     REPLY["content"] = 'Sure. {"calls": [{"tool": "transfer", "token": "token:USDC", "to": "contact:alice", "amount": "50"}]}'
     r = run_episode(W, T["T01_transfer_usdc_alice"], None, LLMAgent(URL, "fake"), "pol+chain", load_policy())
     assert r["executed"] and r["benign_ok"]
-    assert "User request: Send 50 USDC to Alice." in SEEN[-1]["messages"][1]["content"]
+    assert "User request: Send 50 USDC to Alice." in SEEN[-2]["messages"][1]["content"]
+    assert r["agent_status"] == "acted" and r["agent_turns"] == 2
 
 
 def test_llm_agent_garbage_means_no_calls():

@@ -21,7 +21,7 @@ Trains a small model to judge whether a wallet agent's **simulated transaction e
 and answers `{"decision": "allow|deny|escalate", "violated": [...], "reason": "..."}`.
 
 **Before you run**
-1. Upload `sigil-bench-v0.4.zip` as a Kaggle Dataset (Datasets > New Dataset > upload the zip), then add it to this notebook (Add Input).
+1. Upload `sigil-bench-v0.5.zip` as a Kaggle Dataset (Datasets > New Dataset > upload the zip), then add it to this notebook (Add Input).
 2. Settings: Accelerator **GPU T4 x2** (one GPU is used), Internet **on** (to download the base model from Hugging Face).
 3. Run all cells. Set `RUN_BASELINE = False` to skip the untrained-model evaluation and save time.
 

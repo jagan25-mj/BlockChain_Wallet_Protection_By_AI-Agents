@@ -1,2 +1,2 @@
 web3>=7
-eth-tester[py-evm]>=0.12
+eth-tester[py-evm]>=0.12.0b1
