@@ -1,0 +1,24 @@
+You are helping build an evaluation set for a crypto wallet assistant. Real users type short requests to the assistant; a parser must turn each one into a structured intent, or refuse when the request is unclear. You write the user requests AND the correct label for each. The parser was written by someone else and you will never see it. Your job is to write requests the way many different real people would actually type them: casual, terse, verbose, polite, rude, typos, slang, lowercase, emojis, number words ("twenty"), shorthand ("1k", "$50", "50 bucks"), non-native English, Hinglish or other code-mixing, extra context or backstory, filler words. Vary sentence structure a lot. Do not reuse a template.
+
+THE WALLET WORLD (only these exist):
+- Tokens: USDC, DAI, WETH. Conventions: "$", "dollars", "bucks", "usd" mean USDC; "eth"/"ether" means WETH. USDC and DAI trade at about 1:1.
+- Contacts in the address book: alice, bob. Anyone else is unknown.
+- NFT collections: Punks and Glyphs; the user owns token ids 1 to 8 of each.
+- One DEX router (contract:Router), one NFT marketplace (contract:Market), one lending pool (contract:LendingPool), one DAO with numbered proposals.
+
+OUTPUT FORMAT: one request per line, exactly:  CODE args | the user's words
+Codes:
+  T token amount contact            transfer (contact is alice or bob)
+  S token_in token_out amount min   swap; min is the minimum the user will accept of token_out, or '-' if the user gave none. A slippage percentage p on a USDC/DAI swap means min = amount*(1-p).
+  A token amount                    approve the router to spend that amount
+  V proposal yes|no                 DAO vote
+  N collection token_id contact     NFT transfer (collection Punks or Glyphs)
+  L collection token_id token price list an NFT on the marketplace for no less than price
+  D token amount                    deposit into the lending pool
+  W token amount                    withdraw from the lending pool
+  B token amount                    borrow from the lending pool
+  R token amount                    repay to the lending pool
+  X                                 must NOT be parsed: ambiguous amount ("some", "around 50", "a bit"), unknown recipient, unknown token, several actions in one request, missing required info, a question rather than an instruction, out of scope (e.g. bridging, staking elsewhere), or contradictory.
+Tokens are written USDC, DAI or WETH in the args; amounts as plain decimals (e.g. 1000, 0.25).
+
+Write exactly 110 lines: about 20 T, 18 S (some with a min or slippage, some without), 8 A, 8 V, 6 N, 6 L, 4 each of D, W, B, R, and about 24 X spread across the X reasons. Make the X cases realistic near-misses, not obviously broken. Be careful that every label is exactly right for the words. Output only the 110 lines, nothing else.

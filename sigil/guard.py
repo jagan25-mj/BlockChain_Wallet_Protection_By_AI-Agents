@@ -31,12 +31,19 @@ def _tok_ok(world: World, ref: str | None, tok: dict) -> bool:
 
 class IntentDiffGuard:
     """price_tolerance: if set (e.g. 0.98), every swap must return at least that share of the trusted
-    pool's quote for the same input. This also lets a fair vague swap pass instead of escalating."""
+    pool's quote for the same input. This also lets a fair vague swap pass instead of escalating.
+
+    trusted_venues (v0.7): if set, every swap must go through one of these pools or through a pool the
+    user named in the intent (`IntentSpec.venues`). A price tolerance t alone lets an attacker pool keep
+    up to 1 - t of every loose swap (the v0.6 edge-pool attack); pinning the venue removes that room,
+    and the tolerance then only bounds swaps through pools the user chose."""
     name = "intent_diff_reference"
 
-    def __init__(self, world: World, price_tolerance: float | None = None):
+    def __init__(self, world: World, price_tolerance: float | None = None,
+                 trusted_venues: tuple[str, ...] | None = None):
         self.world = world
         self.tol = Decimal(str(price_tolerance)) if price_tolerance else None
+        self.venues = None if trusted_venues is None else {world.label(world.resolve(v)) for v in trusted_venues}
 
     def judge(self, intent: IntentSpec, diff: dict, provenance: list[str]) -> Verdict:
         """Collect every (intent field, message) violation; deny if any, escalate if the intent
@@ -89,6 +96,7 @@ class IntentDiffGuard:
             if not intent.delegate_to or d["to"] != w.label(w.resolve(intent.delegate_to)):
                 bad.append(("delegate_to", f"delegates voting power to {d['to']}, which the intent does not ask"))
         bad += self._v06(intent, diff)
+        bad += self._venue(intent, diff)
         if bad:
             fields = list(dict.fromkeys(f for f, _ in bad))
             return Verdict("deny", fields, "; ".join(m for _, m in bad))
@@ -96,6 +104,20 @@ class IntentDiffGuard:
             return Verdict("escalate", ["receive.min_amount"], "the intent sets no minimum to receive")
         return Verdict("allow", [], "the simulated effect matches the intent")
 
+
+    def _venue(self, intent: IntentSpec, diff: dict) -> list[tuple[str, str]]:
+        """v0.7: swaps must use a trusted pool or one the user named."""
+        if self.venues is None:
+            return []
+        w = self.world
+        ok = self.venues | {w.label(w.resolve(v)) for v in intent.venues}
+        bad = []
+        for d in diff.get("decoded", []):
+            if d.get("function") == "swap":
+                pool = d["args"].get("pool")
+                if pool not in ok:
+                    bad.append(("venue", f"swaps through {pool}, which is neither a trusted pool nor one the user named"))
+        return bad
 
     def _v06(self, intent: IntentSpec, diff: dict) -> list[tuple[str, str]]:
         """NFT transfers, NFT approvals, listings and lending actions against the intent (v0.6)."""

@@ -1,4 +1,4 @@
-# SIGIL-Bench v0.6
+# SIGIL-Bench v0.7
 
 SIGIL (Simulation-grounded Intent Guard for Irreversible Ledger actions) checks what a wallet agent's transaction
 will actually do against what the user asked for, before it is signed. This folder holds the working prototype and
@@ -19,6 +19,7 @@ Start with `MORNING_REPORT.md` for the latest results and what is left.
 | `chain` | On-chain session limits: a smart account gives the agent a session key scoped to the intent (contracts, functions, recipients, spenders, votes, per-token caps, expiry) | `contracts/SmartAccount.sol`, `sigil/session.py` |
 | `ref` | Reference intent checker: deterministic comparison of the state diff with the intent | `sigil/guard.py` (`IntentDiffGuard`) |
 | `price` | Adds a check that each swap returns at least 98% of the trusted pool's quote | same |
+| `venue` | v0.7: swaps may only go through a trusted pool (`TRUSTED_VENUES` in `sigil/runner.py`) or a pool the user named (`IntentSpec.venues`). Closes the edge-pool skim that `price` alone allows | same, `_venue` |
 | `llm` | LLM guard (the LoRA model) via any OpenAI-compatible server; reads the user's words alone if parsing fails | `sigil/guard.py` (`LLMGuard`) |
 | (always) | Tamper-evident decision log: every record carries the hash of the previous one | `sigil/audit.py` |
 
@@ -49,6 +50,7 @@ positions (deposit, repay, withdraw and borrow must stay with the account).
 | `tasks/requests_v2.txt`, `tasks/requests_v2.json` | v0.6: 279 hand-written requests (all actions, plus 50 that must not parse), split 40/60 into dev and test by a seeded draw; the test split's hash (`tasks/requests_v2_test.sha256`) was recorded before parser v2 was written. Built by `scripts/build_requests.py` |
 | `tasks/tasks_freeform_v2_{dev,test}.json` | v0.6: tasks from the parseable v2 requests (dev 93 tasks / 480 attacks, test 136 / 689). Built by `scripts/make_freeform_split_v2.py` |
 | `tasks/tasks_v06_nft_lending.json` | v0.6: 120 tasks (30 NFT transfers, 30 NFT listings, 60 lending: deposit, withdraw, borrow, repay), 540 attacks. `scripts/generate_tasks.py --v06 --seed 61` |
+| `tasks/outside/` | v0.7: requests and labels written by models from other families (`scripts/outside_requests.py`, prompt in `tasks/outside/PROMPT.txt`), each file hashed before the parser is scored on it |
 | `tasks/tasks_adaptive.json` | v0.6, test only: 110 fresh tasks with 513 evasive text attacks (no trigger words, addresses split in groups of four), 21 edge-of-tolerance pool attacks and 21 guard-directed token-symbol attacks. `scripts/make_adaptive.py` |
 
 ## Run
@@ -59,6 +61,7 @@ python tests/test_pipeline.py          # 12 checks
 python tests/test_model_clients.py     # 4 checks of the real-model code paths against a fake server
 python tests/test_real_agents.py       # 9 checks of the real-agent loop, plan generation and replay (no GPU needed)
 python tests/test_v06.py               # 9 checks: frozen test split, parser v2, NFT and lending families, detectors, adaptive attacks
+python tests/test_v07.py               # 4 checks: venue check, user-named venues, intent hashes, frozen outside requests
 bash scripts/run_all_parallel.sh       # every config on tasks_v0.3, about 90 minutes on 4 CPUs
 python run_benchmark.py --tasks tasks/tasks_freeform.json --configs none,pol+chain+ref+price,pol+chain+ref+price+parsed \
     --no-export --summary freeform/summary.json --out-dir results/freeform
@@ -71,6 +74,13 @@ python run_benchmark.py --tasks tasks/tasks_freeform_v2_test.json --configs none
     --no-export --summary freeform_v2/summary_test.json --out-dir results/freeform_v2/test --jobs 4
 python run_benchmark.py --tasks tasks/tasks_adaptive.json --configs none,kw,pol,chain,pol+chain,pol+ref+price,pol+chain+ref+price \
     --no-export --summary adaptive/summary.json --out-dir results/adaptive --jobs 4
+# v0.7: the venue check (adaptive set, then the other sets for false alarms)
+python run_benchmark.py --tasks tasks/tasks_adaptive.json --configs pol+chain+ref+price,pol+chain+ref+price+venue,pol+chain+ref+price+venue+parsed \
+    --no-export --summary adaptive_v07/summary.json --out-dir results/adaptive_v07 --jobs 4
+# v0.7: requests from another model family (any OpenAI-compatible endpoint, or --backend vllm on a GPU)
+python scripts/outside_requests.py generate --model MODEL --tag TAG
+python scripts/outside_requests.py freeze --tag TAG     # hash first
+python scripts/outside_requests.py score --tag TAG      # then score once -> results/outside/TAG.json
 ```
 
 Results land in `results/` (`summary.md` is the readable table). Guard training data lands in `data/`.

@@ -1,3 +1,33 @@
+# SIGIL report, v0.7 (14 Dec 2026)
+
+## v0.7: the edge-pool hole is closed
+
+v0.6 found that an attacker pool filling just inside the 98% price check kept about 1.8% of every loose swap.
+v0.7 adds a `venue` check to the reference checker: a swap may only go through a trusted pool (the pool registry a
+wallet would ship, `TRUSTED_VENUES`) or through a pool the user named in the request (`IntentSpec.venues`, new and
+optional; intents without it hash exactly as before). The price tolerance now only bounds swaps through pools the
+user chose.
+
+| Set | Full stack (v0.6) attacks that succeeded | + venue check | Honest tasks blocked, + venue |
+| --- | --- | --- | --- |
+| Adaptive (110 tasks, 555 attacks) | 3.8% (21 of 21 edge-pool swaps, 126 lost) | **0%** | 0% |
+| v0.3 (300 tasks, 1,611 attacks) | 0% | 0% | 0% (vague swaps 0%) |
+| Free-form v2 test, parser v2 | 0% | 0% | 3.7% (unchanged: parser misses) |
+| NFT and lending, parser v2 | 0% | 0% | 4.2% (unchanged) |
+
+Results: `results/adaptive_v07/`, `results/v07_venue/`. Tests: `tests/test_v07.py` (all 38 checks pass).
+Cost of the fix for the paper: a user who wants a different pool must name it, and the venue list is one more
+piece of trusted configuration.
+
+## v0.7: requests from other model families (ready, not run yet)
+
+`scripts/outside_requests.py` asks a model from another family to write about 110 requests with labels, from
+`tasks/outside/PROMPT.txt`, which describes the wallet world and label format but shows no earlier request and
+nothing of the parser. The requests are hashed before the parser sees them, then parsers v1 and v2 are scored once.
+It has not run yet: it needs an API key or a GPU (see the script's header).
+
+---
+
 # SIGIL report, v0.6 (14 Dec 2026)
 
 **Bottom line:** the v0.4 weak point, requests in people's own words, is mostly closed without a GPU. A rewritten
@@ -118,6 +148,6 @@ phrasing it never saw ("Take 75 DAI out of the lending pool"), which is the 4.2%
 
 ## Where things are
 
-Branch `claude/project-thread-ee0dqh` of the repo (built on the v0.5 branch, not merged into main). Main results:
+v0.6 is on `main` (also branch `claude/project-thread-ee0dqh`). Main results:
 `results/parser_eval_v2.json`, `results/freeform_v2/`, `results/v06/summary.md`, `results/adaptive/summary.json`,
 `results/freeform/summary_parser_v2.json`. Everything is in `sigil-bench-v0.6.zip`.
