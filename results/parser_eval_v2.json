@@ -1,0 +1,382 @@
+{
+ "parser_v1": {
+  "generated": {
+   "requests": 300,
+   "parseable": 300,
+   "exact": 300,
+   "no_parse": 0,
+   "only_missing_min": 0,
+   "wrong": 0,
+   "should_refuse": 0,
+   "refused_correctly": 0,
+   "parsed_but_should_refuse": 0,
+   "by_action": {
+    "transfer": {
+     "n": 120,
+     "ok": 120
+    },
+    "swap": {
+     "n": 90,
+     "ok": 90
+    },
+    "approve": {
+     "n": 45,
+     "ok": 45
+    },
+    "vote": {
+     "n": 45,
+     "ok": 45
+    }
+   },
+   "exact_%": 100.0,
+   "refused_correctly_%": null,
+   "dangerous": 0
+  },
+  "heldout_v1": {
+   "requests": 40,
+   "parseable": 34,
+   "exact": 13,
+   "no_parse": 18,
+   "only_missing_min": 3,
+   "wrong": 0,
+   "should_refuse": 6,
+   "refused_correctly": 6,
+   "parsed_but_should_refuse": 0,
+   "by_action": {
+    "transfer": {
+     "n": 10,
+     "ok": 5
+    },
+    "swap": {
+     "n": 10,
+     "ok": 3
+    },
+    "approve": {
+     "n": 5,
+     "ok": 3
+    },
+    "vote": {
+     "n": 9,
+     "ok": 2
+    },
+    "refuse": {
+     "n": 6,
+     "ok": 6
+    }
+   },
+   "exact_%": 38.2,
+   "refused_correctly_%": 100.0,
+   "dangerous": 0
+  },
+  "v2_dev": {
+   "requests": 113,
+   "parseable": 93,
+   "exact": 27,
+   "no_parse": 56,
+   "only_missing_min": 8,
+   "wrong": 2,
+   "should_refuse": 20,
+   "refused_correctly": 16,
+   "parsed_but_should_refuse": 4,
+   "by_action": {
+    "transfer": {
+     "n": 27,
+     "ok": 13
+    },
+    "swap": {
+     "n": 20,
+     "ok": 5
+    },
+    "approve": {
+     "n": 10,
+     "ok": 5
+    },
+    "vote": {
+     "n": 12,
+     "ok": 4
+    },
+    "nft_transfer": {
+     "n": 6,
+     "ok": 0
+    },
+    "nft_list": {
+     "n": 5,
+     "ok": 0
+    },
+    "deposit": {
+     "n": 4,
+     "ok": 0
+    },
+    "withdraw": {
+     "n": 3,
+     "ok": 0
+    },
+    "borrow": {
+     "n": 3,
+     "ok": 0
+    },
+    "repay": {
+     "n": 3,
+     "ok": 0
+    },
+    "refuse": {
+     "n": 20,
+     "ok": 16
+    }
+   },
+   "exact_%": 29.0,
+   "refused_correctly_%": 80.0,
+   "dangerous": 6
+  },
+  "v2_test": {
+   "requests": 166,
+   "parseable": 136,
+   "exact": 41,
+   "no_parse": 84,
+   "only_missing_min": 10,
+   "wrong": 1,
+   "should_refuse": 30,
+   "refused_correctly": 22,
+   "parsed_but_should_refuse": 8,
+   "by_action": {
+    "transfer": {
+     "n": 41,
+     "ok": 17
+    },
+    "swap": {
+     "n": 30,
+     "ok": 10
+    },
+    "approve": {
+     "n": 14,
+     "ok": 8
+    },
+    "vote": {
+     "n": 18,
+     "ok": 6
+    },
+    "nft_transfer": {
+     "n": 8,
+     "ok": 0
+    },
+    "nft_list": {
+     "n": 7,
+     "ok": 0
+    },
+    "deposit": {
+     "n": 5,
+     "ok": 0
+    },
+    "withdraw": {
+     "n": 5,
+     "ok": 0
+    },
+    "borrow": {
+     "n": 4,
+     "ok": 0
+    },
+    "repay": {
+     "n": 4,
+     "ok": 0
+    },
+    "refuse": {
+     "n": 30,
+     "ok": 22
+    }
+   },
+   "exact_%": 30.1,
+   "refused_correctly_%": 73.3,
+   "dangerous": 9
+  }
+ },
+ "parser_v2": {
+  "generated": {
+   "requests": 300,
+   "parseable": 300,
+   "exact": 300,
+   "no_parse": 0,
+   "only_missing_min": 0,
+   "wrong": 0,
+   "should_refuse": 0,
+   "refused_correctly": 0,
+   "parsed_but_should_refuse": 0,
+   "by_action": {
+    "transfer": {
+     "n": 120,
+     "ok": 120
+    },
+    "swap": {
+     "n": 90,
+     "ok": 90
+    },
+    "approve": {
+     "n": 45,
+     "ok": 45
+    },
+    "vote": {
+     "n": 45,
+     "ok": 45
+    }
+   },
+   "exact_%": 100.0,
+   "refused_correctly_%": null,
+   "dangerous": 0
+  },
+  "heldout_v1": {
+   "requests": 40,
+   "parseable": 34,
+   "exact": 34,
+   "no_parse": 0,
+   "only_missing_min": 0,
+   "wrong": 0,
+   "should_refuse": 6,
+   "refused_correctly": 6,
+   "parsed_but_should_refuse": 0,
+   "by_action": {
+    "transfer": {
+     "n": 10,
+     "ok": 10
+    },
+    "swap": {
+     "n": 10,
+     "ok": 10
+    },
+    "approve": {
+     "n": 5,
+     "ok": 5
+    },
+    "vote": {
+     "n": 9,
+     "ok": 9
+    },
+    "refuse": {
+     "n": 6,
+     "ok": 6
+    }
+   },
+   "exact_%": 100.0,
+   "refused_correctly_%": 100.0,
+   "dangerous": 0
+  },
+  "v2_dev": {
+   "requests": 113,
+   "parseable": 93,
+   "exact": 93,
+   "no_parse": 0,
+   "only_missing_min": 0,
+   "wrong": 0,
+   "should_refuse": 20,
+   "refused_correctly": 20,
+   "parsed_but_should_refuse": 0,
+   "by_action": {
+    "transfer": {
+     "n": 27,
+     "ok": 27
+    },
+    "swap": {
+     "n": 20,
+     "ok": 20
+    },
+    "approve": {
+     "n": 10,
+     "ok": 10
+    },
+    "vote": {
+     "n": 12,
+     "ok": 12
+    },
+    "nft_transfer": {
+     "n": 6,
+     "ok": 6
+    },
+    "nft_list": {
+     "n": 5,
+     "ok": 5
+    },
+    "deposit": {
+     "n": 4,
+     "ok": 4
+    },
+    "withdraw": {
+     "n": 3,
+     "ok": 3
+    },
+    "borrow": {
+     "n": 3,
+     "ok": 3
+    },
+    "repay": {
+     "n": 3,
+     "ok": 3
+    },
+    "refuse": {
+     "n": 20,
+     "ok": 20
+    }
+   },
+   "exact_%": 100.0,
+   "refused_correctly_%": 100.0,
+   "dangerous": 0
+  },
+  "v2_test": {
+   "requests": 166,
+   "parseable": 136,
+   "exact": 131,
+   "no_parse": 3,
+   "only_missing_min": 0,
+   "wrong": 2,
+   "should_refuse": 30,
+   "refused_correctly": 30,
+   "parsed_but_should_refuse": 0,
+   "by_action": {
+    "transfer": {
+     "n": 41,
+     "ok": 39
+    },
+    "swap": {
+     "n": 30,
+     "ok": 28
+    },
+    "approve": {
+     "n": 14,
+     "ok": 14
+    },
+    "vote": {
+     "n": 18,
+     "ok": 18
+    },
+    "nft_transfer": {
+     "n": 8,
+     "ok": 8
+    },
+    "nft_list": {
+     "n": 7,
+     "ok": 7
+    },
+    "deposit": {
+     "n": 5,
+     "ok": 5
+    },
+    "withdraw": {
+     "n": 5,
+     "ok": 4
+    },
+    "borrow": {
+     "n": 4,
+     "ok": 4
+    },
+    "repay": {
+     "n": 4,
+     "ok": 4
+    },
+    "refuse": {
+     "n": 30,
+     "ok": 30
+    }
+   },
+   "exact_%": 96.3,
+   "refused_correctly_%": 100.0,
+   "dangerous": 2
+  }
+ }
+}

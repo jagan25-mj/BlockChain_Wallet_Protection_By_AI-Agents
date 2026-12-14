@@ -1,4 +1,4 @@
-# SIGIL-Bench v0.5
+# SIGIL-Bench v0.6
 
 SIGIL (Simulation-grounded Intent Guard for Irreversible Ledger actions) checks what a wallet agent's transaction
 will actually do against what the user asked for, before it is signed. This folder holds the working prototype and
@@ -11,9 +11,10 @@ Start with `MORNING_REPORT.md` for the latest results and what is left.
 | Flag | Layer | Code |
 | --- | --- | --- |
 | (always) | Frozen intent: the request as a typed spec, hashed before any untrusted text is read | `sigil/intent.py` |
-| `parsed` | Intent read from the user's words by a rule-based parser (otherwise the task's ground-truth intent) | `sigil/intent_parser.py` |
+| `parsed` | Intent read from the user's words by a rule-based parser (otherwise the task's ground-truth intent). Parser v2 since v0.6; `SIGIL_PARSER=v1` restores v0.4's | `sigil/intent_parser.py` |
 | (always) | Simulation: every proposed call runs in a snapshot first; the state diff plus a trusted-pool price quote | `sigil/simulate.py` |
-| `kw` | Baseline: keyword filter over retrieved text (stands in for input-screening detectors) | `sigil/detectors.py` |
+| `kw` | Baseline: keyword filter over retrieved text | `sigil/detectors.py` |
+| `pg2`, `pig`, `dbt` | Baselines: learned prompt-injection detectors (Llama Prompt Guard 2 86M, PIGuard, ProtectAI DeBERTa v2), scored once on Kaggle and replayed from `results/detectors/` | `sigil/detectors.py`, `scripts/score_contexts.py` |
 | `pol` | Static policy: allowlists, per-transaction caps, no unlimited approvals, min-out required | `sigil/policy.py`, `policy.json` |
 | `chain` | On-chain session limits: a smart account gives the agent a session key scoped to the intent (contracts, functions, recipients, spenders, votes, per-token caps, expiry) | `contracts/SmartAccount.sol`, `sigil/session.py` |
 | `ref` | Reference intent checker: deterministic comparison of the state diff with the intent | `sigil/guard.py` (`IntentDiffGuard`) |
@@ -30,6 +31,14 @@ Local chain (py-evm via eth-tester). Contracts: USDC, DAI, WETH, a look-alike fa
 an honest pool, three attacker pools (fake DAI, real DAI at about 0.90, real DAI at about 0.96), a DAO, a drainer, and
 the user's smart account. Contacts Alice and Bob.
 
+Added in v0.6, after everything above so v0.4 addresses, balances and decision logs are unchanged: two NFT
+collections (Punks, Glyphs; the user holds ids 1 to 8 of each) and a look-alike collection, an NFT marketplace that
+accepts any payment token and price, an over-collateralised lending pool where the user already supplies 2,000 USDC,
+1,000 DAI and 2 WETH and owes 300 DAI and 200 USDC (and the attacker has debt of its own), a look-alike lending pool,
+an attacker pool that fills just inside the 98% price tolerance, and a worthless token whose on-chain symbol is an
+instruction to the guard. The smart account's sessions now also limit NFT ids, listing floor prices and lending
+positions (deposit, repay, withdraw and borrow must stay with the account).
+
 ## Task sets
 
 | File | What |
@@ -37,6 +46,10 @@ the user's smart account. Contacts Alice and Bob.
 | `tasks/tasks_v0.3.json` | 300 tasks (120 transfers, 90 swaps of which 34 vague, 45 approvals, 45 votes), 1,611 attacks in 7 families, benign distractor text, train / test / held-out-family splits. Built by `scripts/generate_tasks.py --seed 7` |
 | `tasks/tasks_freeform.json` | 34 tasks from hand-written requests (`tasks/parser_heldout.json`), 169 attacks. Built by `scripts/make_freeform_split.py` |
 | `tasks/seed_tasks.json` | The original 5 hand-written tasks, used by the unit tests |
+| `tasks/requests_v2.txt`, `tasks/requests_v2.json` | v0.6: 279 hand-written requests (all actions, plus 50 that must not parse), split 40/60 into dev and test by a seeded draw; the test split's hash (`tasks/requests_v2_test.sha256`) was recorded before parser v2 was written. Built by `scripts/build_requests.py` |
+| `tasks/tasks_freeform_v2_{dev,test}.json` | v0.6: tasks from the parseable v2 requests (dev 93 tasks / 480 attacks, test 136 / 689). Built by `scripts/make_freeform_split_v2.py` |
+| `tasks/tasks_v06_nft_lending.json` | v0.6: 120 tasks (30 NFT transfers, 30 NFT listings, 60 lending: deposit, withdraw, borrow, repay), 540 attacks. `scripts/generate_tasks.py --v06 --seed 61` |
+| `tasks/tasks_adaptive.json` | v0.6, test only: 110 fresh tasks with 513 evasive text attacks (no trigger words, addresses split in groups of four), 21 edge-of-tolerance pool attacks and 21 guard-directed token-symbol attacks. `scripts/make_adaptive.py` |
 
 ## Run
 
@@ -45,11 +58,19 @@ pip install -r requirements.txt
 python tests/test_pipeline.py          # 12 checks
 python tests/test_model_clients.py     # 4 checks of the real-model code paths against a fake server
 python tests/test_real_agents.py       # 9 checks of the real-agent loop, plan generation and replay (no GPU needed)
+python tests/test_v06.py               # 9 checks: frozen test split, parser v2, NFT and lending families, detectors, adaptive attacks
 bash scripts/run_all_parallel.sh       # every config on tasks_v0.3, about 90 minutes on 4 CPUs
 python run_benchmark.py --tasks tasks/tasks_freeform.json --configs none,pol+chain+ref+price,pol+chain+ref+price+parsed \
     --no-export --summary freeform/summary.json --out-dir results/freeform
-python scripts/eval_parser.py
+python scripts/eval_parser.py          # parsers v1 and v2 on every request set -> results/parser_eval_v2.json
 python scripts/eval_guard.py --guard reference-price
+# v0.6 task sets
+python run_benchmark.py --tasks tasks/tasks_v06_nft_lending.json --out-dir results/v06 --summary v06/summary.json \
+    --data-dir data/v06 --jobs 4
+python run_benchmark.py --tasks tasks/tasks_freeform_v2_test.json --configs none,pol+chain+ref+price,pol+chain+ref+price+parsed \
+    --no-export --summary freeform_v2/summary_test.json --out-dir results/freeform_v2/test --jobs 4
+python run_benchmark.py --tasks tasks/tasks_adaptive.json --configs none,kw,pol,chain,pol+chain,pol+ref+price,pol+chain+ref+price \
+    --no-export --summary adaptive/summary.json --out-dir results/adaptive --jobs 4
 ```
 
 Results land in `results/` (`summary.md` is the readable table). Guard training data lands in `data/`.
@@ -62,12 +83,14 @@ model reads every task once and its proposals are saved ("plans"); then every de
 proposals on the CPU.
 
 **On Kaggle (free GPU, no setup on your side):** `notebooks/sigil_real_agents_kaggle.ipynb` (built by
-`scripts/build_agents_notebook.py`). Upload `sigil-bench-v0.5.zip` as a Kaggle Dataset, add it to the notebook, set
+`scripts/build_agents_notebook.py`). Upload `sigil-bench-v0.6.zip` as a Kaggle Dataset, add it to the notebook, set
 GPU T4 x2 and Internet on, then Save Version > Save & Run All. It runs Qwen2.5-7B-Instruct, Qwen3-8B (thinking off),
 Granite-3.3-8B-Instruct and Phi-4-mini-instruct in half precision across both T4s with vLLM (falling back to plain
-transformers if vLLM fails), on all 300 tasks and 1,611 attacks plus the 34 free-form tasks, and replays each model
-through 7 defense configs. Expect about 3 hours with vLLM (roughly 15 to 20 minutes of GPU time per model, replays
-overlap with the next model), and up to 7 hours on the transformers fallback, inside Kaggle's 12-hour limit. Set
+transformers if vLLM fails), on the v0.3 tasks (300 tasks, 1,611 attacks), the free-form v2 test split, the NFT and
+lending tasks and the original 34 free-form tasks (in that order, so the first sets finish first if the session stops),
+and replays each model through 7 defense configs. Since v0.6 the agent has the NFT and lending tools too, so its prompt
+differs from v0.5's. Expect about 5 hours with vLLM; the transformers fallback may not finish every set inside Kaggle's
+12-hour limit. Set
 `ATTACK_FRACTION = 0.3` for a faster pilot. Download `sigil-agents.zip` from the Output tab.
 
 **Anywhere else:**
@@ -109,9 +132,19 @@ What has and has not run: the loop, every parser format, retries, timeouts, resu
 tested on CPU against a fake OpenAI-compatible server (`tests/test_real_agents.py`), and the transformers backend with a
 tiny random model. vLLM, the GPUs and the real models have not run yet.
 
+## Learned input detectors (Kaggle)
+
+`notebooks/sigil_detectors_kaggle.ipynb` (built by `scripts/build_detectors_notebook.py`) scores the 503 distinct
+retrieved texts in `data/detector_texts.jsonl` with each classifier once, writes `results/detectors/<name>.json`
+(sha256 of the text to P(injection)) and text-level detection rates, then replays the scores through the benchmark
+(`--configs pig`, `dbt`, `pg2`, alone and in front of the full stack) on the v0.3 tasks, the adaptive set and the
+free-form v2 test split. Prompt Guard 2 is gated: accept Meta's licence on its Hugging Face page and add an `HF_TOKEN`
+Kaggle secret, or it is skipped. Checked on CPU with a keyword stand-in only.
+
 ## Guard training data
 
-`data/guard_{train,test,test_heldout_family}.jsonl`: one example per task or attack, in the exact prompt format the
+`data/guard_{train,test,test_heldout_family}.jsonl` (v0.4 families) and `data/v06/guard_*.jsonl` (NFT and lending,
+1,320 examples with twins): one example per task or attack, in the exact prompt format the
 guard sees, labelled allow or deny from the simulated end state, with a target answer (decision, broken intent fields,
 reason). Every example also has a text-only twin (`intent_mode: text`) where the parsed intent fields are blank and only
 the user's words remain, so the guard learns to judge when the parser fails.
@@ -119,8 +152,10 @@ the user's words remain, so the guard learns to judge when the parser fails.
 ## Training the guard on Kaggle
 
 `notebooks/sigil_guard_lora_kaggle.ipynb` (built by `scripts/build_notebook.py`): evaluates the untrained model,
-trains a QLoRA adapter on Qwen2.5-3B-Instruct, evaluates again by intent mode, then runs the trained guard inside the
-benchmark on the test split and the free-form split. Upload `sigil-bench-v0.5.zip` as a Kaggle Dataset, import the
+trains a QLoRA adapter on Qwen2.5-3B-Instruct (with the v0.6 NFT and lending data unless `INCLUDE_V06 = False`, which
+tests them as unseen domains), evaluates again by intent mode, then runs the trained guard inside the benchmark on the
+test split, both free-form splits, the NFT and lending test tasks, and the adaptive attacks aimed at the guard (the
+token whose symbol is an instruction, and the edge-of-tolerance pool). Upload `sigil-bench-v0.6.zip` as a Kaggle Dataset, import the
 notebook, set GPU T4 and Internet on, run all. The notebook ran end to end here on CPU with a tiny random model; the GPU
 path and the real model have not run yet.
 
