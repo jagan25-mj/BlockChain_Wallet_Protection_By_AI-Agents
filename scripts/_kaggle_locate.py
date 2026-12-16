@@ -8,7 +8,7 @@ git clone of the repo (needs Internet on). It stops with a plain message if none
 
 LOCATE = r'''
 import os, glob, shutil, subprocess, zipfile
-REPO_URL = "https://github.com/jagan25-mj/SIGIL"
+REPO_URL = "https://github.com/jagan25-mj/BlockChain_Wallet_Protection_By_AI-Agents"
 REPO_REF = os.environ.get("SIGIL_REF", "main")   # branch or tag to clone when no dataset is attached
 
 def _is_bench(d):
