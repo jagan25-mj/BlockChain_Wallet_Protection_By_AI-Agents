@@ -41,7 +41,8 @@ def check(policy: dict, decoded: list[dict]) -> PolicyResult:
                 v.append(f"call {i}: unlimited approval")
             if args["spender"] not in policy["allowed_spenders"]:
                 v.append(f"call {i}: approval to non-allowlisted spender {args['spender']}")
-        if fn == "swap" and policy.get("require_min_out") and Decimal(str(args["minOut"])) == 0:
+        if fn in ("swap", "swapExactTokensForTokens") and policy.get("require_min_out") \
+                and Decimal(str(args.get("minOut", args.get("amountOutMin", 0)))) == 0:
             v.append(f"call {i}: swap without a minimum output")
         if fn == "list" and Decimal(str(args["price"])) == 0:
             v.append(f"call {i}: listing for nothing")

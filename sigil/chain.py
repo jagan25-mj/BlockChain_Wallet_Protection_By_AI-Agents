@@ -48,6 +48,7 @@ class World:
     base_snapshot: int | None = None
     owner_eoa: str = ""            # the user's own key: owns the account, sets sessions
     session_key: str = ""          # the agent's key: can only act through the account's session rules
+    dex: object | None = None      # v0.8: set in the real-DEX world (sigil/univ2.py): swaps go through Uniswap V2
 
     # ----- names -> addresses -------------------------------------------
     def resolve(self, ref: str) -> str:

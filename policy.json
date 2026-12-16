@@ -24,7 +24,8 @@
       "approve"
     ],
     "contract:Router": [
-      "swap"
+      "swap",
+      "swapExactTokensForTokens"
     ],
     "contract:Governor": [
       "castVote",
