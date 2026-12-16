@@ -36,6 +36,7 @@ Report every number this notebook prints as a pilot result until it has been rep
 
 code("""
 import os
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")   # less fragmentation on the T4
 SMOKE = os.environ.get("SIGIL_SMOKE") == "1"      # tiny CPU check used while writing the notebook
 
 BASE_MODEL   = os.environ.get("SIGIL_BASE_MODEL", "Qwen/Qwen2.5-3B-Instruct")
@@ -43,8 +44,8 @@ LORA_RANK    = 16
 EPOCHS       = 2
 LR           = 2e-4
 MAX_LEN      = 1024          # prompts are about 300-700 tokens
-BATCH        = 1 if SMOKE else 4
-GRAD_ACCUM   = 1 if SMOKE else 4
+BATCH        = 1             # 4 ran out of memory on a 16 GB T4 (Qwen's 152k-token vocabulary makes the loss large)
+GRAD_ACCUM   = 1 if SMOKE else 16   # same effective batch of 16 as before
 ALLOW_OVERSAMPLE = 3         # repeat each 'allow' example this many times: the data is about 4.5 deny : 1 allow
 INCLUDE_TEXT_ONLY = True     # also train on twins where only the user's words are given (no parsed intent fields)
 INCLUDE_V06  = True          # also train on the NFT and lending families (data/v06); False = test them as unseen domains

@@ -49,6 +49,8 @@ def locate_benchmark(work, smoke=False):
         shutil.copytree(src, bench, dirs_exist_ok=True,
                         ignore=shutil.ignore_patterns("__pycache__", ".git", "node_modules", "agents-run"))
     assert _is_bench(bench), f"copy failed: {bench} has no run_benchmark.py / requirements.txt"
+    for tmp in ("_clone", "_unzipped"):          # keep Kaggle's Output tab to the results
+        shutil.rmtree(os.path.join(work, tmp), ignore_errors=True)
     print(f"benchmark at {bench} (from {how})")
     return bench
 '''
