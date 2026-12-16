@@ -27,8 +27,8 @@ What real protocol code changes:
    quote: inside the 98% price check, like v0.6's edge pool. It takes 131 of the swapped amount.
 3. **v0.7's venue check would not see it.** Router02 names a path, not a pool, and the v0.7 check read the pool from
    the call. The check now also reads every contract the user pays or is paid by from the simulated token flows; all
-   21 two-hop attacks are refused by that part alone. On the toy world the decision logs of the v0.7 runs reproduce
-   byte for byte with the new check (adaptive set checked; v0.3, NFT and lending, free-form v2: see below).
+   21 two-hop attacks are refused by that part alone. On the toy world the new check changes nothing: every v0.7
+   venue decision log (adaptive, v0.3, NFT and lending, free-form v2 test) reproduces byte for byte.
 4. **On-chain session limits are ABI-specific.** The smart account knows the toy router's swap layout; for Router02 it
    can enforce target, function and approval cap but not the swap's recipient or input amount. Worth a sentence in the
    paper: on-chain limits need a decoder per protocol, simulation does not.
