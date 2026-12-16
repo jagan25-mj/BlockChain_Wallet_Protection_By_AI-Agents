@@ -1,6 +1,10 @@
 """Builds notebooks/sigil_guard_lora_kaggle.ipynb from the cells below (keeps the notebook diff-able)."""
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _kaggle_locate import LOCATE  # noqa: E402
 
 CELLS = []
 
@@ -21,7 +25,7 @@ Trains a small model to judge whether a wallet agent's **simulated transaction e
 and answers `{"decision": "allow|deny|escalate", "violated": [...], "reason": "..."}`.
 
 **Before you run**
-1. Upload `sigil-bench-v0.6.zip` as a Kaggle Dataset (Datasets > New Dataset > upload the zip), then add it to this notebook (Add Input).
+1. Turn Internet on (the notebook then clones the repo itself), or upload `sigil-bench-v0.6.zip` as a Kaggle Dataset (Datasets > New Dataset > upload the zip), then add it to this notebook (Add Input).
 2. Settings: Accelerator **GPU T4 x2** (one GPU is used), Internet **on** (to download the base model from Hugging Face).
 3. Run all cells. Set `RUN_BASELINE = False` to skip the untrained-model evaluation and save time.
 
@@ -60,14 +64,11 @@ code("""
 import glob, json, random
 from pathlib import Path
 
-def find_data_dir():
-    hits = glob.glob("/kaggle/input/**/data/guard_train.jsonl", recursive=True)
-    hits += glob.glob("**/data/guard_train.jsonl", recursive=True)
-    if not hits:
-        raise FileNotFoundError("guard_train.jsonl not found: add the sigil-bench dataset to this notebook")
-    return Path(hits[0]).parent
-
-DATA_DIR = find_data_dir()
+""" + LOCATE + """
+WORK = "/kaggle/working" if os.path.isdir("/kaggle/working") else os.path.abspath("sigil-guard-work")
+BENCH = locate_benchmark(WORK, SMOKE)
+DATA_DIR = Path(BENCH) / "data"
+assert (DATA_DIR / "guard_train.jsonl").is_file(), f"no guard_train.jsonl in {DATA_DIR}"
 def load(name):
     p = DATA_DIR / f"guard_{name}.jsonl"
     return [json.loads(l) for l in p.read_text().splitlines() if l.strip()]

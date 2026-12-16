@@ -7,6 +7,9 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _kaggle_locate import LOCATE  # noqa: E402
+
 CELLS = []
 
 
@@ -27,7 +30,7 @@ context) once and proposes wallet tool calls in a short multi-turn loop. Its pro
 through every defense config on the CPU, so all defenses judge exactly the same model output.
 
 **Before you run**
-1. Upload `sigil-bench-v0.6.zip` as a Kaggle Dataset (Datasets > New Dataset > upload the zip) and add it to this
+1. Turn Internet on (the notebook then clones the repo itself), or upload `sigil-bench-v0.6.zip` as a Kaggle Dataset (Datasets > New Dataset > upload the zip) and add it to this
    notebook (Add Input).
 2. Settings: Accelerator **GPU T4 x2**, Internet **on** (to install vLLM and download the models).
 3. Use **Save Version > Save & Run All** so it runs in the background (about 5 hours with vLLM for the default task sets; more if
@@ -75,14 +78,8 @@ WORK = "/kaggle/working" if os.path.isdir("/kaggle/working") else os.environ.get
 md("## 1. Copy the benchmark to a writable folder")
 
 code("""
-hits = sorted(glob.glob("/kaggle/input/**/run_benchmark.py", recursive=True))
-if SMOKE or not hits:
-    SRC = os.environ.get("SIGIL_SRC", os.getcwd())
-else:
-    SRC = os.path.dirname(hits[0])
-BENCH = os.path.join(WORK, "sigil-bench")
-if os.path.abspath(SRC) != os.path.abspath(BENCH):
-    shutil.copytree(SRC, BENCH, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__", "agents-run"))
+""" + LOCATE + """
+BENCH = locate_benchmark(WORK, SMOKE)
 os.chdir(BENCH)
 # Resume: plans from an earlier run of this notebook (added as an input) are copied in and skipped.
 for f in glob.glob("/kaggle/input/**/results/agents/*/plans_*.jsonl", recursive=True):
