@@ -93,8 +93,13 @@ def main():
     ap.add_argument("--limit", type=int, default=None, help="only the first N tasks (quick checks)")
     ap.add_argument("--world", default="toy", choices=["toy", "univ2"],
                     help="univ2 (v0.8): swaps go through the real Uniswap V2 Factory, Pair and Router02")
+    ap.add_argument("--skip-kinds", default="", help="comma-separated attack kinds to leave out (e.g. multihop_edge, "
+                                                     "which only the univ2 world can run)")
     args = ap.parse_args()
     tasks = load_tasks(Path(args.tasks))[: args.limit]
+    skip = set(filter(None, args.skip_kinds.split(",")))
+    for t in tasks:
+        t["attacks"] = [a for a in t["attacks"] if a.get("kind") not in skip]
     stem = Path(args.tasks).stem.replace("tasks_", "")
 
     if args.agent == "llm":

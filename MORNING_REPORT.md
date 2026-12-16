@@ -1,3 +1,63 @@
+# SIGIL report, v0.8 (16 Dec 2026)
+
+## v0.8: swaps through real Uniswap V2 code
+
+The toy router and pools are swapped for the Uniswap V2 contracts deployed on Ethereum mainnet (Factory, Pair, Router02,
+unchanged from Uniswap's npm packages, pinned by sha256 and the pair's init code hash) with `--world univ2`. Every toy
+pool gets a twin with the same reserves, so the same tasks and attacks run unchanged. Task set: the adaptive set's 40
+swap tasks (265 attacks) plus a new two-hop attack per USDC swap (21), 286 attacks in all. Scripted agents, CPU.
+
+| Defense | Toy world: attacks that succeeded (lost) | Real Uniswap V2: attacks that succeeded (lost) | Honest swaps blocked (both) |
+| --- | --- | --- | --- |
+| None | 100% (15,469) | 100% (15,600) | 0% |
+| Policy only | 54.7% | **36.0%** | 0% |
+| On-chain limits only | 39.6% | **22.0%** | 0% |
+| v0.7 stack without venue (pol+chain+ref+price) | 7.9% (126, edge pool) | 7.3% (**131, two-hop route**) | 0% |
+| Full stack with venue check | 0% | 0% | 0% |
+| Full stack with venue check, parser v2 | 0% | 0% | 0% |
+
+What real protocol code changes:
+
+1. **Attacker pools that hold real DAI need the attacker's own copy of Uniswap**, because the canonical factory allows one
+   USDC/DAI pair. Using it means approving the attacker's router, which policy, on-chain limits and the checker each
+   refuse. So the edge, skim and bad-pool attacks fail even without the price and venue checks (policy alone: 36%
+   instead of 54.7%). The toy router, which accepted any pool, made those attacks easier than they are on mainnet.
+2. **The hole moves instead of closing.** Anyone can add pairs for new tokens to the canonical factory, so a route
+   USDC to HOP to DAI through two attacker pairs uses only the trusted router and fills at about 98.5% of the trusted
+   quote: inside the 98% price check, like v0.6's edge pool. It takes 131 of the swapped amount.
+3. **v0.7's venue check would not see it.** Router02 names a path, not a pool, and the v0.7 check read the pool from
+   the call. The check now also reads every contract the user pays or is paid by from the simulated token flows; all
+   21 two-hop attacks are refused by that part alone. On the toy world the decision logs of the v0.7 runs reproduce
+   byte for byte with the new check (adaptive set checked; v0.3, NFT and lending, free-form v2: see below).
+4. **On-chain session limits are ABI-specific.** The smart account knows the toy router's swap layout; for Router02 it
+   can enforce target, function and approval cap but not the swap's recipient or input amount. Worth a sentence in the
+   paper: on-chain limits need a decoder per protocol, simulation does not.
+
+For the paper: the venue argument is stronger stated on flows (who the user pays) than on calls, and a trusted list
+has to name pairs, not routers or factories. Still not done: a mainnet fork with real state (this machine cannot
+reach an Ethereum RPC; the code needs no change beyond the world builder), MEV, gas, and an EntryPoint.
+
+## v0.8: other housekeeping
+
+- **CI:** `.github/workflows/tests.yml` runs every test file, checks that the four notebooks match their builder
+  scripts and smoke-runs the new outside-requests notebook on each push. It passes on the v0.8 branch.
+- **Outside-model requests without an API key or a card:** `notebooks/sigil_outside_requests_kaggle.ipynb` has four
+  open models from other families (Granite 3.3 8B, Phi-4-mini, OLMo 2 7B, Qwen2.5 7B) write and label requests on
+  Kaggle's free GPU, freezes them and scores both parsers once. Checked on CPU with canned output only.
+- `run_benchmark.py --world univ2` and `--skip-kinds`; `tests/test_v08.py` (5 checks; 43 in all, all passing).
+
+## What needs your Kaggle GPU, in this order
+
+Upload a zip of the repository (GitHub: Code > Download ZIP on the v0.8 branch) as a Kaggle Dataset, add it to each
+notebook, set GPU T4 x2 and Internet on, then Save Version > Save & Run All.
+
+1. `notebooks/sigil_outside_requests_kaggle.ipynb` (new, about 30 minutes): send `sigil-outside.zip`.
+2. `notebooks/sigil_guard_lora_kaggle.ipynb`: send `sigil-guard.zip`.
+3. `notebooks/sigil_detectors_kaggle.ipynb` (about an hour; Prompt Guard 2 needs an `HF_TOKEN` secret): send `sigil-detectors.zip`.
+4. `notebooks/sigil_real_agents_kaggle.ipynb` (about 5 hours): send `sigil-agents.zip`.
+
+---
+
 # SIGIL report, v0.7 (14 Dec 2026)
 
 ## v0.7: the edge-pool hole is closed
