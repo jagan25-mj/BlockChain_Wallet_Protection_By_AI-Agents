@@ -54,13 +54,14 @@ With the session fix, every on-chain row keeps 100% honest utility on the test s
 
 Four open models (Qwen3-8B, Qwen2.5-7B, Phi-4-mini, Granite-3.3-8B) ran as the wallet agent on Kaggle (vLLM, temperature 0); their proposals were replayed through the full stack plus the venue check. With no defence 9–48% of attacks succeed; with the stack 0 of 1,611 (v0.3, upper 95% bound 0.2%) and 0 of 689 (free-form v2 test, bound 0.6%) for every model. The venue check adds no false alarms for any model. Honest utility falls 0.3 to 9.5 points; the higher "honest blocked" rates (8–43%, Granite ~90%) are mostly the agent's own wrong plans that the checker refuses to sign. Per-model tables: `results/agents/summary.md` and `results/agents/<model>/v07_*.json`; intervals from `scripts/confidence.py`.
 
-## v0.7: requests from other model families (ready, not run yet)
+## v0.7: requests from other model families (ran on Colab, 17 Dec)
 
-`scripts/outside_requests.py` asks a model from another family to write about 110 requests with labels, from
-`tasks/outside/PROMPT.txt`, which describes the wallet world and label format but shows no earlier request and
-nothing of the parser. The requests are hashed before the parser sees them, then parsers v1 and v2 are scored once.
-It has not run yet: it needs an API key or a GPU (see the script's header). The Kaggle notebook is built (`notebooks/sigil_outside_requests_kaggle.ipynb`), but the account's weekly 30-hour GPU quota ran out on 17 Dec.
+`scripts/outside_requests.py` gave `tasks/outside/PROMPT.txt` (the wallet world and label format, nothing of the earlier sets or the parser) to three open models on a free Colab T4 (`notebooks/sigil_outside_requests_colab.ipynb`; Qwen2.5-7B and Granite-3.3-8B in 4 bits), froze each set with a hash, then scored parsers v1 and v2 once.
 
+- **Granite-3.3-8B and Phi-4-mini produced no usable set.** Granite numbered its lines and put the words before the code (110 malformed lines); Phi-4-mini wrote 778 codes with no user words at all. Nothing was scored for them.
+- **Qwen2.5-7B produced 41 usable lines** (it stopped early and padded with repeated "X | unclear …" lines): 12 requests to parse and 29 to refuse. Parser v2 refused all 29 correctly, parsed 5 of the 12 exactly, refused the other 7, and **parsed nothing wrongly (0 dangerous)**. v1 scored the same.
+- **The 7 misses are real coverage gaps, and all fail safe:** v2 does not know "usd" or "dais" as token names, or "exchange"/"change"/"trade … accept at least" as swap verbs (`send 100 usd to alice` → refused; `send 100 USDC to alice` → parsed). Fixing them now would tune the parser on its test set, so they are left as reported.
+- **Honest limit:** 12 parseable requests is far too few for a number to quote, and the models' own labels are unreliable (e.g. Qwen labelled "with 25% slippage" on a 0.25 ETH swap as min 0.25). 7–8B open models cannot write this test set; it needs a frontier model through an API (GPT, Gemini) or human-written requests. The v2 parser figure (96.3%) should still be reported as same-author.
 ---
 
 # SIGIL report, v0.6 (14 Dec 2026)

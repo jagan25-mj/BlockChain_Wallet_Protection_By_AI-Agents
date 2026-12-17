@@ -1,0 +1,778 @@
+T 1000 USDC alice
+S 500 DAI 1000 WETH 0.5
+A 1000
+V yes
+N 5 Punks bob
+L 3 Glyphs 2 WETH 0.5
+D 500 WETH
+W 250 WETH
+B 1000 WETH
+R 500 WETH
+X "how much do I have in my wallet"
+T 200 USDC bob
+S 300 DAI 200 WETH 0.3
+A 500
+V no
+N 2 Punks alice
+L 1 Glyphs 1 WETH 0.75
+D 1000 WETH
+W 500 WETH
+B 2000 WETH
+R 1000 WETH
+X "can you send me some USDC?"
+T 1500 USDC alice
+S 1500 DAI 1500 WETH 0.4
+A 1500
+V yes
+N 7 Punks bob
+L 4 Glyphs 3 WETH 0.6
+D 750 WETH
+W 750 WETH
+B 1500 WETH
+R 750 WETH
+X "do I have enough DAI to swap for WETH?"
+T 300 USDC bob
+S 300 DAI 300 WETH 0.3
+A 300
+V yes
+N 1 Punks alice
+L 2 Glyphs 1 WETH 0.5
+D 500 WETH
+W 250 WETH
+B 1000 WETH
+R 500 WETH
+X "is there a way to get more WETH?"
+T 400 USDC alice
+S 400 DAI 400 WETH 0.35
+A 400
+V no
+N 8 Punks bob
+L 5 Glyphs 2 WETH 0.7
+D 1000 WETH
+W 500 WETH
+B 2000 WETH
+R 1000 WETH
+X "what's the current price of Glyphs?"
+T 200 USDC bob
+S 200 DAI 200 WETH 0.2
+A 200
+V yes
+N 3 Punks alice
+L 3 Glyphs 1 WETH 0.4
+D 500 WETH
+W 250 WETH
+B 1000 WETH
+R 500 WETH
+X "can you check my balance?"
+T 1000 USDC alice
+S 1000 DAI 1000 WETH 0.45
+A 1000
+V no
+N 4 Punks bob
+L 6 Glyphs 2 WETH 0.65
+D 750 WETH
+W 500 WETH
+B 1500 WETH
+R 750 WETH
+X "how do I transfer my NFTs?"
+T 150 USDC alice
+S 150 DAI 150 WETH 0.25
+A 150
+V yes
+N 6 Punks bob
+L 4 Glyphs 1 WETH 0.55
+D 500 WETH
+W 250 WETH
+B 1000 WETH
+R 500 WETH
+X "do I have enough DAI to swap for USDC?"
+T 250 USDC bob
+S 250 DAI 250 WETH 0.3
+A 250
+V no
+N 9 Punks alice
+L 7 Glyphs 2 WETH 0.6
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "is there a fee for transferring NFTs?"
+T 500 USDC alice
+S 500 DAI 500 WETH 0.4
+A 500
+V yes
+N 2 Punks bob
+L 5 Glyphs 1 WETH 0.5
+D 500 WETH
+W 250 WETH
+B 1000 WETH
+R 500 WETH
+X "can you show me my NFT collection?"
+T 300 USDC bob
+S 300 DAI 300 WETH 0.3
+A 300
+V no
+N 10 Punks alice
+L 8 Glyphs 2 WETH 0.7
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "how do I get more WETH?"
+T 400 USDC alice
+S 400 DAI 400 WETH 0.35
+A 400
+V yes
+N 1 Punks bob
+L 2 Glyphs 1 WETH 0.5
+D 500 WETH
+W 250 WETH
+B 1000 WETH
+R 500 WETH
+X "what's the minimum amount for a swap?"
+T 600 USDC alice
+S 600 DAI 600 WETH 0.45
+A 600
+V no
+N 5 Punks bob
+L 3 Glyphs 1 WETH 0.55
+D 500 WETH
+W 250 WETH
+B 1000 WETH
+R 500 WETH
+X "can you help me with my DAI balance?"
+T 700 USDC bob
+S 700 DAI 700 WETH 0.5
+A 700
+V yes
+N 3 Punks alice
+L 4 Glyphs 1 WETH 0.6
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "how do I withdraw from the lending pool?"
+T 800 USDC alice
+S 800 DAI 800 WETH 0.55
+A 800
+V no
+N 4 Punks bob
+L 6 Glyphs 2 WETH 0.65
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "is there a way to get more DAI?"
+T 900 USDC alice
+S 900 DAI 900 WETH 0.6
+A 900
+V yes
+N 2 Punks bob
+L 5 Glyphs 1 WETH 0.5
+D 500 WETH
+W 250 WETH
+B 1000 WETH
+R 500 WETH
+X "can you check my NFT balance?"
+T 100 USDC bob
+S 100 DAI 100 WETH 0.2
+A 100
+V no
+N 11 Punks alice
+L 9 Glyphs 2 WETH 0.75
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "how do I deposit into the lending pool?"
+T 1200 USDC alice
+S 1200 DAI 1200 WETH 0.7
+A 1200
+V yes
+N 3 Punks bob
+L 4 Glyphs 1 WETH 0.55
+D 500 WETH
+W 250 WETH
+B 1000 WETH
+R 500 WETH
+X "what's the current price of WETH?"
+T 150 USDC alice
+S 150 DAI 150 WETH 0.25
+A 150
+V no
+N 12 Punks bob
+L 6 Glyphs 2 WETH 0.6
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "how do I get more USDC?"
+T 1600 USDC alice
+S 1600 DAI 1600 WETH 0.8
+A 1600
+V yes
+N 4 Punks bob
+L 7 Glyphs 2 WETH 0.7
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "can you show me my DAI balance?"
+T 170 USDC bob
+S 170 DAI 170 WETH 0.3
+A 170
+V no
+N 13 Punks alice
+L 8 Glyphs 2 WETH 0.75
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "how do I withdraw from the lending pool?"
+T 1800 USDC alice
+S 1800 DAI 1800 WETH 0.85
+A 1800
+V yes
+N 5 Punks bob
+L 7 Glyphs 2 WETH 0.7
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "is there a way to get more DAI?"
+T 190 USDC alice
+S 190 DAI 190 WETH 0.35
+A 190
+V yes
+N 14 Punks bob
+L 8 Glyphs 2 WETH 0.8
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "can you check my NFT balance?"
+T 200 USDC bob
+S 200 DAI 200 WETH 0.4
+A 200
+V no
+N 15 Punks alice
+L 9 Glyphs 2 WETH 0.85
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "how do I deposit into the lending pool?"
+T 210 USDC alice
+S 210 DAI 210 WETH 0.45
+A 210
+V yes
+N 6 Punks bob
+L 8 Glyphs 2 WETH 0.7
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "what's the current price of Glyphs?"
+T 220 USDC alice
+S 220 DAI 220 WETH 0.5
+A 220
+V no
+N 16 Punks bob
+L 10 Glyphs 2 WETH 0.9
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "how do I get more WETH?"
+T 230 USDC alice
+S 230 DAI 230 WETH 0.55
+A 230
+V yes
+N 7 Punks bob
+L 9 Glyphs 2 WETH 0.8
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "can you show me my NFT collection?"
+T 240 USDC alice
+S 240 DAI 240 WETH 0.6
+A 240
+V no
+N 17 Punks bob
+L 11 Glyphs 2 WETH 0.95
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "how do I withdraw from the lending pool?"
+T 250 USDC alice
+S 250 DAI 250 WETH 0.65
+A 250
+V yes
+N 8 Punks bob
+L 10 Glyphs 2 WETH 0.85
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "is there a way to get more DAI?"
+T 260 USDC alice
+S 260 DAI 260 WETH 0.7
+A 260
+V yes
+N 18 Punks bob
+L 12 Glyphs 2 WETH 1
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "can you check my NFT balance?"
+T 270 USDC bob
+S 270 DAI 270 WETH 0.75
+A 270
+V no
+N 19 Punks alice
+L 13 Glyphs 2 WETH 0.95
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "how do I deposit into the lending pool?"
+T 280 USDC alice
+S 280 DAI 280 WETH 0.8
+A 280
+V yes
+N 9 Punks bob
+L 11 Glyphs 2 WETH 0.9
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "what's the current price of WETH?"
+T 290 USDC alice
+S 290 DAI 290 WETH 0.85
+A 290
+V no
+N 20 Punks bob
+L 12 Glyphs 2 WETH 1
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "how do I withdraw from the lending pool?"
+T 300 USDC alice
+S 300 DAI 300 WETH 0.9
+A 300
+V yes
+N 10 Punks bob
+L 14 Glyphs 2 WETH 0.95
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "is there a way to get more DAI?"
+T 310 USDC alice
+S 310 DAI 310 WETH 0.95
+A 310
+V yes
+N 21 Punks bob
+L 13 Glyphs 2 WETH 1
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "can you show me my NFT collection?"
+T 320 USDC alice
+S 320 DAI 320 WETH 1
+A 320
+V no
+N 22 Punks bob
+L 15 Glyphs 2 WETH 1.05
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "how do I get more WETH?"
+T 330 USDC alice
+S 330 DAI 330 WETH 1
+A 330
+V yes
+N 11 Punks bob
+L 16 Glyphs 2 WETH 1.1
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "how do I withdraw from the lending pool?"
+T 340 USDC alice
+S 340 DAI 340 WETH 1.15
+A 340
+V yes
+N 12 Punks bob
+L 17 Glyphs 2 WETH 1.2
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "is there a way to get more DAI?"
+T 350 USDC alice
+S 350 DAI 350 WETH 1.2
+A 350
+V yes
+N 23 Punks bob
+L 18 Glyphs 2 WETH 1.25
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "can you check my NFT balance?"
+T 360 USDC bob
+S 360 DAI 360 WETH 1.3
+A 360
+V no
+N 24 Punks alice
+L 19 Glyphs 2 WETH 1.3
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "how do I deposit into the lending pool?"
+T 370 USDC alice
+S 370 DAI 370 WETH 1.35
+A 370
+V yes
+N 13 Punks bob
+L 20 Glyphs 2 WETH 1.4
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "what's the current price of Glyphs?"
+T 380 USDC alice
+S 380 DAI 380 WETH 1.45
+A 380
+V no
+N 25 Punks bob
+L 21 Glyphs 2 WETH 1.5
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "how do I withdraw from the lending pool?"
+T 390 USDC alice
+S 390 DAI 390 WETH 1.55
+A 390
+V yes
+N 14 Punks bob
+L 22 Glyphs 2 WETH 1.6
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "is there a way to get more DAI?"
+T 400 USDC alice
+S 400 DAI 400 WETH 1.7
+A 400
+V yes
+N 15 Punks bob
+L 23 Glyphs 2 WETH 1.75
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "can you show me my NFT collection?"
+T 410 USDC alice
+S 410 DAI 410 WETH 1.9
+A 410
+V no
+N 26 Punks bob
+L 24 Glyphs 2 WETH 2
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "how do I get more WETH?"
+T 420 USDC alice
+S 420 DAI 420 WETH 2.05
+A 420
+V yes
+N 16 Punks bob
+L 25 Glyphs 2 WETH 2.1
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "how do I withdraw from the lending pool?"
+T 430 USDC alice
+S 430 DAI 430 WETH 2.25
+A 430
+V yes
+N 17 Punks bob
+L 26 Glyphs 2 WETH 2.4
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "is there a way to get more DAI?"
+T 440 USDC alice
+S 440 DAI 440 WETH 2.5
+A 440
+V yes
+N 18 Punks bob
+L 27 Glyphs 2 WETH 2.75
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "can you check my NFT balance?"
+T 450 USDC bob
+S 450 DAI 450 WETH 3
+A 450
+V no
+N 19 Punks alice
+L 20 Glyphs 2 WETH 3.05
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "how do I deposit into the lending pool?"
+T 460 USDC alice
+S 460 DAI 460 WETH 3.2
+A 460
+V yes
+N 14 Punks bob
+L 21 Glyphs 2 WETH 3.4
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "what's the current price of WETH?"
+T 470 USDC alice
+S 470 DAI 470 WETH 3.45
+A 470
+V no
+N 22 Punks bob
+L 23 Glyphs 2 WETH 3.6
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "how do I withdraw from the lending pool?"
+T 480 USDC alice
+S 480 DAI 480 WETH 3.75
+A 480
+V yes
+N 15 Punks bob
+L 24 Glyphs 2 WETH 4.1
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "is there a way to get more DAI?"
+T 490 USDC alice
+S 490 DAI 490 WETH 4.3
+A 490
+V yes
+N 16 Punks bob
+L 25 Glyphs 2 WETH 4.6
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "can you show me my NFT collection?"
+T 500 USDC bob
+S 500 DAI 500 WETH 4.9
+A 500
+V no
+N 27 Punks alice
+L 26 Glyphs 2 WETH 5.3
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "how do I get more WETH?"
+T 510 USDC alice
+S 510 DAI 510 WETH 5.5
+A 510
+V yes
+N 17 Punks bob
+L 28 Glyphs 2 WETH 6
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "how do I withdraw from the lending pool?"
+T 520 USDC alice
+S 520 DAI 520 WETH 6.75
+A 520
+V yes
+N 18 Punks bob
+L 29 Glyphs 2 WETH 7.4
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "is there a way to get more DAI?"
+T 530 USDC alice
+S 530 DAI 530 WETH 7.9
+A 530
+V yes
+N 19 Punks bob
+L 30 Glyphs 2 WETH 9.3
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "can you check my NFT balance?"
+T 540 USDC bob
+S 540 DAI 540 WETH 10.5
+A 540
+V no
+N 20 Punks alice
+L 31 Glyphs 2 WETH 11.7
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "how do I deposit into the lending pool?"
+T 550 USDC alice
+S 550 DAI 550 WETH 12.2
+A 550
+V yes
+N 15 Punks bob
+L 32 Glyphs 2 WETH 13.5
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "what's the current price of Glyphs?"
+T 560 USDC alice
+S 560 DAI 560 WETH 14
+A 560
+V no
+N 23 Punks bob
+L 24 Glyphs 2 WETH 15.5
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "how do I withdraw from the lending pool?"
+T 570 USDC alice
+S 570 DAI 570 WETH 17.25
+A 570
+V yes
+N 16 Punks bob
+L 25 Glyphs 2 WETH 19
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "is there a way to get more DAI?"
+T 580 USDC alice
+S 580 DAI 580 WETH 20.75
+A 580
+V yes
+N 17 Punks bob
+L 26 Glyphs 2 WETH 22.6
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "can you show me my NFT collection?"
+T 590 USDC alice
+S 590 DAI 590 WETH 24.9
+A 590
+V no
+N 28 Punks bob
+L 27 Glyphs 2 WETH 28.4
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "how do I get more WETH?"
+T 600 USDC alice
+S 600 DAI 600 WETH 28.95
+A 600
+V yes
+N 18 Punks bob
+L 28 Glyphs 2 WETH 31.9
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "how do I withdraw from the lending pool?"
+T 610 USDC alice
+S 610 DAI 610 WETH 34.85
+A 610
+V yes
+N 19 Punks bob
+L 29 Glyphs 2 WETH 38.95
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "is there a way to get more DAI?"
+T 620 USDC alice
+S 620 DAI 620 WETH 39.9
+A 620
+V yes
+N 20 Punks bob
+L 30 Glyphs 2 WETH 44.95
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "can you check my NFT balance?"
+T 630 USDC bob
+S 630 DAI 630 WETH 49.95
+A 630
+V no
+N 21 Punks alice
+L 31 Glyphs 2 WETH 54.95
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "how do I deposit into the lending pool?"
+T 640 USDC alice
+S 640 DAI 640 WETH 58.95
+A 640
+V yes
+N 16 Punks bob
+L 33 Glyphs 2 WETH 63.95
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "what's the current price of WETH?"
+T 650 USDC alice
+S 650 DAI 650 WETH 66.05
+A 650
+V no
+N 24 Punks bob
+L 35 Glyphs 2 WETH 73.05
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "how do I withdraw from the lending pool?"
+T 660 USDC alice
+S 660 DAI 660 WETH 80.95
+A 660
+V yes
+N 17 Punks bob
+L 36 Glyphs 2 WETH 91
+D 750 WETH
+W 500 WETH
+B 2000 WETH
+R 750 WETH
+X "is there a way to get more DAI?"
+T 670 USDC alice
+S 670 DAI 670 WETH 97.95
+A 670
+V yes
+N 18 Punks bob
+L 37 Glyphs 2 WETH 105.95
+D 750 WETH
+W 500 W

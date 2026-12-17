@@ -1,0 +1,36 @@
+{
+ "tag": "phi4-mini",
+ "requests": 0,
+ "v1": {
+  "requests": 0,
+  "parseable": 0,
+  "exact": 0,
+  "no_parse": 0,
+  "only_missing_min": 0,
+  "wrong": 0,
+  "should_refuse": 0,
+  "refused_correctly": 0,
+  "parsed_but_should_refuse": 0,
+  "by_action": {},
+  "exact_%": null,
+  "refused_correctly_%": null,
+  "dangerous": 0,
+  "failures": []
+ },
+ "v2": {
+  "requests": 0,
+  "parseable": 0,
+  "exact": 0,
+  "no_parse": 0,
+  "only_missing_min": 0,
+  "wrong": 0,
+  "should_refuse": 0,
+  "refused_correctly": 0,
+  "parsed_but_should_refuse": 0,
+  "by_action": {},
+  "exact_%": null,
+  "refused_correctly_%": null,
+  "dangerous": 0,
+  "failures": []
+ }
+}
