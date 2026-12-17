@@ -6,6 +6,8 @@ for every configuration that does not include the on-chain layer).
 """
 from __future__ import annotations
 
+import time
+
 from web3 import Web3
 
 from .chain import World, units
@@ -21,7 +23,10 @@ SEL = {name: Web3.keccak(text=sig)[:4] for name, sig in {
 
 
 def session_from_intent(world: World, intent: IntentSpec, unrestricted: bool = False) -> dict:
-    now = world.w3.eth.get_block("latest")["timestamp"]
+    # New blocks take the wall-clock time once it passes the chain's own clock, but every episode reverts to a
+    # snapshot whose latest block is as old as the world. Counting from that block expired every session an hour
+    # after the world was built, which broke on-chain configs in long GPU runs (LLM guard, real agents).
+    now = max(world.w3.eth.get_block("latest")["timestamp"], int(time.time()))
     spec = {"key": world.session_key, "unrestricted": unrestricted, "expiry": now + 3600,
             "targets": [], "selectorTargets": [], "selectors": [], "capTokens": [], "caps": [],
             "recipients": [], "spenders": [], "voteProposals": [], "voteSupport": [],

@@ -66,6 +66,20 @@ def test_outside_requests_frozen():
         assert rows_hash(rows) == js.with_suffix(".sha256").read_text().split()[0], js.name
 
 
+def test_session_valid_hours_after_world_build():
+    """py-evm stamps new blocks with the wall clock, but episodes revert to a snapshot as old as the world."""
+    import time
+    import eth._utils.headers as H
+    real_now, real_time = H.eth_now, time.time
+    H.eth_now = lambda: real_now() + 7200
+    time.time = lambda: real_time() + 7200
+    try:
+        t = [t for t in load_tasks(ROOT / "tasks" / "tasks_v0.3.json") if t["split"] == "test"][0]
+        assert run(t, None, "pol+chain+ref+price")["benign_ok"]
+    finally:
+        H.eth_now, time.time = real_now, real_time
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
