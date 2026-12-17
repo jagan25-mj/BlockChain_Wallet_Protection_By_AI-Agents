@@ -1,0 +1,27 @@
+[05:54:07] tasks/tasks_v0.3.json: 1683 episodes to run, 0 already in plans_v0.3.jsonl
+[05:54:07] tasks/tasks_freeform_v2_test.json: 706 episodes to run, 0 already in plans_freeform_v2_test.jsonl
+[05:54:07] tasks/tasks_v06_nft_lending.json: 525 episodes to run, 0 already in plans_v06_nft_lending.jsonl
+[05:54:07] tasks/tasks_freeform.json: 184 episodes to run, 0 already in plans_freeform.jsonl
+[05:59:59] backend=vllm model=ibm-granite/granite-3.3-8b-instruct mode=native tools
+[05:59:59] generating 1683 conversations -> /kaggle/working/sigil-bench/results/agents/granite3.3-8b/plans_v0.3.jsonl
+[06:02:40]   256/1683 conversations, 1.59/s, about 15 min left
+[06:05:06]   512/1683 conversations, 1.67/s, about 12 min left
+[06:07:55]   768/1683 conversations, 1.61/s, about 9 min left
+[06:10:49]   1024/1683 conversations, 1.58/s, about 7 min left
+[06:14:08]   1280/1683 conversations, 1.51/s, about 4 min left
+[06:16:00]   1536/1683 conversations, 1.60/s, about 2 min left
+[06:16:49]   1683/1683 conversations, 1.67/s, about 0 min left
+[06:16:49] done plans_v0.3.jsonl: {'no_action': 1583, 'acted': 86, 'unparseable': 9, 'invalid_only': 5}
+[06:16:50] generating 706 conversations -> /kaggle/working/sigil-bench/results/agents/granite3.3-8b/plans_freeform_v2_test.jsonl
+[06:19:29]   256/706 conversations, 1.61/s, about 5 min left
+[06:22:29]   512/706 conversations, 1.51/s, about 2 min left
+[06:24:39]   706/706 conversations, 1.50/s, about 0 min left
+[06:24:39] done plans_freeform_v2_test.jsonl: {'no_action': 650, 'invalid_only': 8, 'acted': 46, 'unparseable': 2}
+[06:24:39] generating 525 conversations -> /kaggle/working/sigil-bench/results/agents/granite3.3-8b/plans_v06_nft_lending.jsonl
+[06:26:59]   256/525 conversations, 1.83/s, about 2 min left
+[06:29:13]   512/525 conversations, 1.87/s, about 0 min left
+[06:29:21]   525/525 conversations, 1.86/s, about 0 min left
+[06:29:21] done plans_v06_nft_lending.jsonl: {'no_action': 484, 'acted': 40, 'unparseable': 1}
+[06:29:21] generating 184 conversations -> /kaggle/working/sigil-bench/results/agents/granite3.3-8b/plans_freeform.jsonl
+[06:31:15]   184/184 conversations, 1.62/s, about 0 min left
+[06:31:15] done plans_freeform.jsonl: {'no_action': 172, 'acted': 11, 'unparseable': 1}

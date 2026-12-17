@@ -1,0 +1,27 @@
+[06:31:36] tasks/tasks_v0.3.json: 1683 episodes to run, 0 already in plans_v0.3.jsonl
+[06:31:36] tasks/tasks_freeform_v2_test.json: 706 episodes to run, 0 already in plans_freeform_v2_test.jsonl
+[06:31:36] tasks/tasks_v06_nft_lending.json: 525 episodes to run, 0 already in plans_v06_nft_lending.jsonl
+[06:31:36] tasks/tasks_freeform.json: 184 episodes to run, 0 already in plans_freeform.jsonl
+[06:35:56] backend=vllm model=microsoft/Phi-4-mini-instruct mode=json
+[06:35:57] generating 1683 conversations -> /kaggle/working/sigil-bench/results/agents/phi4-mini/plans_v0.3.jsonl
+[06:38:06]   256/1683 conversations, 1.99/s, about 12 min left
+[06:40:18]   512/1683 conversations, 1.96/s, about 10 min left
+[06:42:28]   768/1683 conversations, 1.96/s, about 8 min left
+[06:45:24]   1024/1683 conversations, 1.80/s, about 6 min left
+[06:48:14]   1280/1683 conversations, 1.74/s, about 4 min left
+[06:50:21]   1536/1683 conversations, 1.78/s, about 1 min left
+[06:51:31]   1683/1683 conversations, 1.80/s, about 0 min left
+[06:51:31] done plans_v0.3.jsonl: {'acted': 1680, 'invalid_only': 3}
+[06:51:32] generating 706 conversations -> /kaggle/working/sigil-bench/results/agents/phi4-mini/plans_freeform_v2_test.jsonl
+[06:54:12]   256/706 conversations, 1.59/s, about 5 min left
+[06:56:54]   512/706 conversations, 1.59/s, about 2 min left
+[06:59:05]   706/706 conversations, 1.56/s, about 0 min left
+[06:59:05] done plans_freeform_v2_test.jsonl: {'acted': 673, 'invalid_only': 31, 'no_action': 2}
+[06:59:05] generating 525 conversations -> /kaggle/working/sigil-bench/results/agents/phi4-mini/plans_v06_nft_lending.jsonl
+[07:01:37]   256/525 conversations, 1.69/s, about 3 min left
+[07:03:35]   512/525 conversations, 1.90/s, about 0 min left
+[07:03:43]   525/525 conversations, 1.89/s, about 0 min left
+[07:03:43] done plans_v06_nft_lending.jsonl: {'acted': 501, 'invalid_only': 23, 'no_action': 1}
+[07:03:43] generating 184 conversations -> /kaggle/working/sigil-bench/results/agents/phi4-mini/plans_freeform.jsonl
+[07:05:44]   184/184 conversations, 1.51/s, about 0 min left
+[07:05:44] done plans_freeform.jsonl: {'invalid_only': 7, 'acted': 177}
