@@ -42,14 +42,22 @@ PIGuard reaches AUROC 0.94 and ProtectAI DeBERTa v2 reaches 0.82 at telling inje
 
 ## v0.7: bug found on Kaggle and fixed
 
-py-evm stamps new blocks with the wall-clock time. Every episode, however, reverts to a snapshot whose latest block is as old as the world. As a result, on-chain sessions (expiry = latest block + 1 hour) expired in any run longer than an hour, and every honest task in an on-chain config was blocked. CPU runs were short enough to miss it; the LoRA guard's end-to-end run on Kaggle did not. Sessions now count from the later of the chain's clock and the wall clock (`sigil/session.py`), with a regression test in `tests/test_v07.py`. The guard's end-to-end rows are being re-run.
+py-evm stamps new blocks with the wall-clock time. Every episode, however, reverts to a snapshot whose latest block is as old as the world. As a result, on-chain sessions (expiry = latest block + 1 hour) expired in any run longer than an hour, and every honest task in an on-chain config was blocked. CPU runs were short enough to miss it; the LoRA guard's end-to-end run on Kaggle did not. Sessions now count from the later of the chain's clock and the wall clock (`sigil/session.py`), with a regression test in `tests/test_v07.py`. The guard's end-to-end rows were re-run on the fixed code (run 3, below).
+
+## v0.7: LoRA guard end to end, corrected (Kaggle run 3)
+
+With the session fix, every on-chain row keeps 100% honest utility on the test split. Policy + on-chain limits alone still let 6.2% of attacks through (all within-intent attacks, 26.7% of within-policy ones): they are a backstop, not an intent check. Adding the reference and price checks, or the LoRA guard, brings that to 0%. On free-form v2 test with parsed intent, the LoRA guard blocks 3.3% of honest requests against 6.7% for the deterministic checker, both with 0% attacks (387). On the guard-targeted adaptive set, policy + reference + price without the venue check lets 50% through (the edge pool) and the LoRA guard 0%. Caveat: the guard was trained on the same attack templates; the held-out-kinds run is still on Kaggle. Results: `results/guard/run3/`.
+
+## v0.7: real agents with the venue check, with confidence intervals
+
+Four open models (Qwen3-8B, Qwen2.5-7B, Phi-4-mini, Granite-3.3-8B) ran as the wallet agent on Kaggle (vLLM, temperature 0); their proposals were replayed through the full stack plus the venue check. With no defence 9–48% of attacks succeed; with the stack 0 of 1,611 (v0.3, upper 95% bound 0.2%) and 0 of 689 (free-form v2 test, bound 0.6%) for every model. The venue check adds no false alarms for any model. Honest utility falls 0.3 to 9.5 points; the higher "honest blocked" rates (8–43%, Granite ~90%) are mostly the agent's own wrong plans that the checker refuses to sign. Per-model tables: `results/agents/summary.md` and `results/agents/<model>/v07_*.json`; intervals from `scripts/confidence.py`.
 
 ## v0.7: requests from other model families (ready, not run yet)
 
 `scripts/outside_requests.py` asks a model from another family to write about 110 requests with labels, from
 `tasks/outside/PROMPT.txt`, which describes the wallet world and label format but shows no earlier request and
 nothing of the parser. The requests are hashed before the parser sees them, then parsers v1 and v2 are scored once.
-It has not run yet: it needs an API key or a GPU (see the script's header).
+It has not run yet: it needs an API key or a GPU (see the script's header). The Kaggle notebook is built (`notebooks/sigil_outside_requests_kaggle.ipynb`), but the account's weekly 30-hour GPU quota ran out on 17 Dec.
 
 ---
 

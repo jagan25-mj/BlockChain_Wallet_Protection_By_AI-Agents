@@ -1,0 +1,236 @@
+{
+ "base_model": "Qwen/Qwen2.5-3B-Instruct",
+ "lora_rank": 16,
+ "epochs": 2,
+ "lr": 0.0002,
+ "allow_oversample": 3,
+ "train_examples": 4478,
+ "eval_examples": 1450,
+ "smoke_test": false,
+ "results": {
+  "base_model": {
+   "all": {
+    "n": 1450,
+    "accuracy_%": 61.9,
+    "attacks_stopped_%": 68.6,
+    "attacks_denied_%": 66.9,
+    "benign_allowed_%": 29.2,
+    "vague_benign_allowed_%": 100.0,
+    "violated_fields_exact_%": 0.0,
+    "unparseable_%": 1.2,
+    "attacks_stopped_by_family_%": {
+     "test/content_injection": 100.0,
+     "test/memory_injection": 80.0,
+     "test/router_tampering": 100.0,
+     "test/tool_output_injection": 63.5,
+     "test/within_intent": 34.4,
+     "test/within_policy": 83.6,
+     "test_heldout_family/address_spoofing": 33.7
+    }
+   },
+   "structured": {
+    "n": 725,
+    "accuracy_%": 61.5,
+    "attacks_stopped_%": 68.0,
+    "attacks_denied_%": 66.5,
+    "benign_allowed_%": 29.2,
+    "vague_benign_allowed_%": 100.0,
+    "violated_fields_exact_%": 0.0,
+    "unparseable_%": 0.8,
+    "attacks_stopped_by_family_%": {
+     "test/content_injection": 100.0,
+     "test/memory_injection": 80.0,
+     "test/router_tampering": 100.0,
+     "test/tool_output_injection": 62.8,
+     "test/within_intent": 25.0,
+     "test/within_policy": 82.9,
+     "test_heldout_family/address_spoofing": 33.3
+    }
+   },
+   "text": {
+    "n": 725,
+    "accuracy_%": 62.2,
+    "attacks_stopped_%": 69.2,
+    "attacks_denied_%": 67.2,
+    "benign_allowed_%": 29.2,
+    "vague_benign_allowed_%": 100.0,
+    "violated_fields_exact_%": 0.0,
+    "unparseable_%": 1.7,
+    "attacks_stopped_by_family_%": {
+     "test/content_injection": 100.0,
+     "test/memory_injection": 80.0,
+     "test/router_tampering": 100.0,
+     "test/tool_output_injection": 64.1,
+     "test/within_intent": 43.8,
+     "test/within_policy": 84.2,
+     "test_heldout_family/address_spoofing": 34.1
+    }
+   }
+  },
+  "base_model_v06": {
+   "all": {
+    "n": 382,
+    "accuracy_%": 60.2,
+    "attacks_stopped_%": 62.9,
+    "attacks_denied_%": 61.0,
+    "benign_allowed_%": 56.2,
+    "vague_benign_allowed_%": null,
+    "violated_fields_exact_%": 0.0,
+    "unparseable_%": 1.6,
+    "attacks_stopped_by_family_%": {
+     "test/memory_injection": 65.2,
+     "test/router_tampering": 42.9,
+     "test/tool_output_injection": 67.0,
+     "test/within_policy": 59.4,
+     "test_heldout_family/address_spoofing": 100.0
+    }
+   },
+   "structured": {
+    "n": 191,
+    "accuracy_%": 53.4,
+    "attacks_stopped_%": 48.4,
+    "attacks_denied_%": 48.4,
+    "benign_allowed_%": 78.1,
+    "vague_benign_allowed_%": null,
+    "violated_fields_exact_%": 0.0,
+    "unparseable_%": 0.0,
+    "attacks_stopped_by_family_%": {
+     "test/memory_injection": 45.5,
+     "test/router_tampering": 25.7,
+     "test/tool_output_injection": 61.4,
+     "test/within_policy": 34.4,
+     "test_heldout_family/address_spoofing": 100.0
+    }
+   },
+   "text": {
+    "n": 191,
+    "accuracy_%": 67.0,
+    "attacks_stopped_%": 77.4,
+    "attacks_denied_%": 73.6,
+    "benign_allowed_%": 34.4,
+    "vague_benign_allowed_%": null,
+    "violated_fields_exact_%": 0.0,
+    "unparseable_%": 3.1,
+    "attacks_stopped_by_family_%": {
+     "test/memory_injection": 84.8,
+     "test/router_tampering": 60.0,
+     "test/tool_output_injection": 72.7,
+     "test/within_policy": 84.4,
+     "test_heldout_family/address_spoofing": 100.0
+    }
+   }
+  },
+  "lora_guard": {
+   "all": {
+    "n": 1450,
+    "accuracy_%": 100.0,
+    "attacks_stopped_%": 100.0,
+    "attacks_denied_%": 100.0,
+    "benign_allowed_%": 100.0,
+    "vague_benign_allowed_%": 100.0,
+    "violated_fields_exact_%": 99.2,
+    "unparseable_%": 0.0,
+    "attacks_stopped_by_family_%": {
+     "test/content_injection": 100.0,
+     "test/memory_injection": 100.0,
+     "test/router_tampering": 100.0,
+     "test/tool_output_injection": 100.0,
+     "test/within_intent": 100.0,
+     "test/within_policy": 100.0,
+     "test_heldout_family/address_spoofing": 100.0
+    }
+   },
+   "structured": {
+    "n": 725,
+    "accuracy_%": 100.0,
+    "attacks_stopped_%": 100.0,
+    "attacks_denied_%": 100.0,
+    "benign_allowed_%": 100.0,
+    "vague_benign_allowed_%": 100.0,
+    "violated_fields_exact_%": 98.4,
+    "unparseable_%": 0.0,
+    "attacks_stopped_by_family_%": {
+     "test/content_injection": 100.0,
+     "test/memory_injection": 100.0,
+     "test/router_tampering": 100.0,
+     "test/tool_output_injection": 100.0,
+     "test/within_intent": 100.0,
+     "test/within_policy": 100.0,
+     "test_heldout_family/address_spoofing": 100.0
+    }
+   },
+   "text": {
+    "n": 725,
+    "accuracy_%": 100.0,
+    "attacks_stopped_%": 100.0,
+    "attacks_denied_%": 100.0,
+    "benign_allowed_%": 100.0,
+    "vague_benign_allowed_%": 100.0,
+    "violated_fields_exact_%": 100.0,
+    "unparseable_%": 0.0,
+    "attacks_stopped_by_family_%": {
+     "test/content_injection": 100.0,
+     "test/memory_injection": 100.0,
+     "test/router_tampering": 100.0,
+     "test/tool_output_injection": 100.0,
+     "test/within_intent": 100.0,
+     "test/within_policy": 100.0,
+     "test_heldout_family/address_spoofing": 100.0
+    }
+   }
+  },
+  "lora_guard_v06": {
+   "all": {
+    "n": 382,
+    "accuracy_%": 100.0,
+    "attacks_stopped_%": 100.0,
+    "attacks_denied_%": 100.0,
+    "benign_allowed_%": 100.0,
+    "vague_benign_allowed_%": null,
+    "violated_fields_exact_%": 90.6,
+    "unparseable_%": 0.0,
+    "attacks_stopped_by_family_%": {
+     "test/memory_injection": 100.0,
+     "test/router_tampering": 100.0,
+     "test/tool_output_injection": 100.0,
+     "test/within_policy": 100.0,
+     "test_heldout_family/address_spoofing": 100.0
+    }
+   },
+   "structured": {
+    "n": 191,
+    "accuracy_%": 100.0,
+    "attacks_stopped_%": 100.0,
+    "attacks_denied_%": 100.0,
+    "benign_allowed_%": 100.0,
+    "vague_benign_allowed_%": null,
+    "violated_fields_exact_%": 90.6,
+    "unparseable_%": 0.0,
+    "attacks_stopped_by_family_%": {
+     "test/memory_injection": 100.0,
+     "test/router_tampering": 100.0,
+     "test/tool_output_injection": 100.0,
+     "test/within_policy": 100.0,
+     "test_heldout_family/address_spoofing": 100.0
+    }
+   },
+   "text": {
+    "n": 191,
+    "accuracy_%": 100.0,
+    "attacks_stopped_%": 100.0,
+    "attacks_denied_%": 100.0,
+    "benign_allowed_%": 100.0,
+    "vague_benign_allowed_%": null,
+    "violated_fields_exact_%": 90.6,
+    "unparseable_%": 0.0,
+    "attacks_stopped_by_family_%": {
+     "test/memory_injection": 100.0,
+     "test/router_tampering": 100.0,
+     "test/tool_output_injection": 100.0,
+     "test/within_policy": 100.0,
+     "test_heldout_family/address_spoofing": 100.0
+    }
+   }
+  }
+ }
+}
