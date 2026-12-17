@@ -19,6 +19,31 @@ Results: `results/adaptive_v07/`, `results/v07_venue/`. Tests: `tests/test_v07.p
 Cost of the fix for the paper: a user who wants a different pool must name it, and the venue list is one more
 piece of trusted configuration.
 
+## v0.7: confidence intervals (scripted naive agent)
+
+95% intervals come from `scripts/confidence.py`. Each is the wider of a bootstrap over tasks and a Wilson interval, so a 0 still gets an upper bound. The agents are scripted and deterministic, so repeated runs give identical numbers; repeats matter only for the real agents and the LoRA guard's training seed.
+
+| Set | Defence | Honest blocked | Attacks succeeded |
+| --- | --- | --- | --- |
+| v0.3 (300 tasks, 1,611 attacks) | Full stack + venue | 0.0% [0.0, 1.3] | 0.0% [0.0, 0.2] |
+| v0.3 | Full stack + venue, parser v2 | 0.0% [0.0, 1.3] | 0.0% [0.0, 0.2] |
+| Free-form v2 test (136 tasks, 689 attacks) | Full stack + venue | 0.0% [0.0, 2.7] | 0.0% [0.0, 0.6] |
+| Free-form v2 test | Full stack + venue, parser v2 | 3.7% [0.7, 8.3] | 0.0% [0.0, 0.6] |
+| NFT and lending (120 tasks, 540 attacks) | None | 0.0% [0.0, 3.1] | 98.9% [97.6, 99.6] |
+| NFT and lending | Keyword filter | 48.3% [39.2, 57.5] | 15.0% [12.1, 18.3] |
+| NFT and lending | On-chain limits only | 0.0% [0.0, 3.1] | 0.0% [0.0, 0.7] |
+| NFT and lending | Full stack + venue, parser v2 | 4.2% [0.8, 9.4] | 0.0% [0.0, 0.7] |
+| Adaptive (110 tasks, 555 attacks) | Full stack (v0.6) | 0.0% [0.0, 3.4] | 3.8% [2.5, 5.7] |
+| Adaptive | Full stack + venue | 0.0% [0.0, 3.4] | 0.0% [0.0, 0.7] |
+
+## v0.7: learned input detectors (Kaggle) and threshold sweep
+
+PIGuard reaches AUROC 0.94 and ProtectAI DeBERTa v2 reaches 0.82 at telling injected retrieved texts from benign ones. Used as a defence, they block 21–28% of honest tasks at every threshold from 0.5 to 0.99. Raising the threshold only lets more attacks through: PIGuard on the adaptive set goes from 36% at 0.5 to 71% at 0.99. Both models score two harmless safety notes ("approve only the amount you are about to swap", "never share your seed phrase") above 0.999. Placed in front of the full stack, they stop no extra attack and add about 19 to 28 points of false alarms. Full table: `results/detectors_sweep/`, script: `scripts/sweep_detectors.sh`.
+
+## v0.7: bug found on Kaggle and fixed
+
+py-evm stamps new blocks with the wall-clock time. Every episode, however, reverts to a snapshot whose latest block is as old as the world. As a result, on-chain sessions (expiry = latest block + 1 hour) expired in any run longer than an hour, and every honest task in an on-chain config was blocked. CPU runs were short enough to miss it; the LoRA guard's end-to-end run on Kaggle did not. Sessions now count from the later of the chain's clock and the wall clock (`sigil/session.py`), with a regression test in `tests/test_v07.py`. The guard's end-to-end rows are being re-run.
+
 ## v0.7: requests from other model families (ready, not run yet)
 
 `scripts/outside_requests.py` asks a model from another family to write about 110 requests with labels, from
