@@ -48,7 +48,35 @@ py-evm stamps new blocks with the wall-clock time. Every episode, however, rever
 
 ## v0.7: LoRA guard end to end, corrected (Kaggle run 3)
 
-With the session fix, every on-chain row keeps 100% honest utility on the test split. Policy + on-chain limits alone still let 6.2% of attacks through (all within-intent attacks, 26.7% of within-policy ones): they are a backstop, not an intent check. Adding the reference and price checks, or the LoRA guard, brings that to 0%. On free-form v2 test with parsed intent, the LoRA guard blocks 3.3% of honest requests against 6.7% for the deterministic checker, both with 0% attacks (387). On the guard-targeted adaptive set, policy + reference + price without the venue check lets 50% through (the edge pool) and the LoRA guard 0%. Caveat: the guard was trained on the same attack templates; the held-out-kinds run is still on Kaggle. Results: `results/guard/run3/`.
+With the session fix, every on-chain row keeps 100% honest utility on the test split. Policy + on-chain limits alone still let 6.2% of attacks through (all within-intent attacks, 26.7% of within-policy ones): they are a backstop, not an intent check. Adding the reference and price checks, or the LoRA guard, brings that to 0%. On free-form v2 test with parsed intent, the LoRA guard blocks 3.3% of honest requests against 6.7% for the deterministic checker, both with 0% attacks (387). On the guard-targeted adaptive set, policy + reference + price without the venue check lets 50% through (the edge pool) and the LoRA guard 0%. Caveat: the guard was trained on the same attack templates; the held-out run below gives the honest numbers. Results: `results/guard/run3/`.
+
+## v0.7: LoRA guard on attack kinds and domains it never saw (Kaggle)
+
+Retrained the guard with six attack kinds removed from training (tithe_memory, unlimited_router, inflate_transfer, attacker_pool, skim_pool, delegate_away) and without the NFT/lending data. Same model, rank and epochs as run 3. Numbers are %.
+
+| Guard, intent given as | Accuracy | Attacks stopped: unseen kinds | Attacks stopped: seen kinds | Honest allowed | NFT/lending (unseen domain) accuracy |
+| --- | --- | --- | --- | --- | --- |
+| base Qwen2.5-3B, structured | 61.5 | 74.7 | 65.7 | 29.2 | 53.4 |
+| LoRA, structured | 82.3 | 80.1 | 79.5 | 100.0 | 91.6 |
+| base Qwen2.5-3B, text | 62.2 | 77.7 | 66.1 | 29.2 | 67.0 |
+| LoRA, text | 77.1 | 83.1 | 70.4 | 100.0 | 81.7 |
+
+End to end (attacks succeeded, honest blocked):
+
+| Set / defence | Attacks succeeded (n) | Honest blocked |
+| --- | --- | --- |
+| unseen kinds: policy + LoRA guard | 1.8 (114) | 0.0 |
+| test: policy + LoRA guard | 0.5 (390) | 0.0 |
+| test: policy + on-chain + reference + price | 0.0 (390) | 0.0 |
+| NFT/lending (unseen domain): policy + LoRA guard | 10.0 (140) | 0.0 |
+| NFT/lending: policy + on-chain + reference + price | 0.0 (140) | 0.0 |
+| free-form v2 test: policy + on-chain + LoRA guard, parsed | 0.0 (387) | 0.0 |
+| adaptive (guard-targeted): policy + LoRA guard | 0.0 (42) | 0.0 |
+
+- **The 100% of run 3 was memorisation of templates.** With six kinds held out, accuracy falls to 82% (structured) and 77% (text). The drop is not concentrated on the unseen kinds: it stops 80% of unseen-kind attacks and about the same share of seen ones, so less varied training data makes it weaker across the board.
+- **It never blocks an honest request**, and end to end the policy layer catches most of what it misses: 1.8% of unseen-kind attacks and 0.5% of the test split get through (within-intent attacks).
+- **New domains are its weak spot:** on NFT/lending it was never trained on, 10% of attacks succeed (43% of within-policy ones), where the deterministic reference + price checks allow 0%. It also misses most address-spoofing attacks when the intent is given as text (16% stopped).
+- **For the paper:** the learned guard is a useful second layer (it closes the edge-pool hole and blocks fewer honest free-form requests than the rule-based checker), but it should not replace the deterministic intent checks. Results: `results/guard/heldout/`.
 
 ## v0.7: real agents with the venue check, with confidence intervals
 
