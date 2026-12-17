@@ -71,9 +71,10 @@ def generate(a):
     from sigil import backends
     if a.backend == "openai":
         be = backends.OpenAIBackend(model=a.model, native_tools=False, max_tokens=a.max_tokens, timeout=600)
-    else:   # on a GPU, e.g. inside the Kaggle notebooks
-        be = (backends.VLLMBackend if a.backend == "vllm" else backends.HFBackend)(a.model, native_tools=False,
-                                                                                  max_tokens=a.max_tokens)
+    elif a.backend == "vllm":   # on a GPU, e.g. inside the Kaggle notebooks
+        be = backends.VLLMBackend(a.model, native_tools=False, max_tokens=a.max_tokens)
+    else:   # transformers; --load-in-4bit fits a 7-8B model on one 15 GB GPU (Colab's free T4)
+        be = backends.HFBackend(a.model, native_tools=False, max_tokens=a.max_tokens, load_in_4bit=a.load_in_4bit)
     out = be.generate([[{"role": "user", "content": PROMPT.read_text()}]])[0]
     if isinstance(out, Exception):
         sys.exit(f"generation failed: {out}")
@@ -137,6 +138,7 @@ def main():
     ap.add_argument("--backend", choices=["openai", "vllm", "hf"], default="openai")
     ap.add_argument("--max-tokens", type=int, default=12000)
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--load-in-4bit", action="store_true", help="hf backend only: 4-bit NF4 weights")
     a = ap.parse_args()
     {"generate": generate, "freeze": freeze, "score": score}[a.step](a)
 
