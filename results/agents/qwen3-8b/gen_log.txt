@@ -1,0 +1,27 @@
+[05:12:16] tasks/tasks_v0.3.json: 1683 episodes to run, 0 already in plans_v0.3.jsonl
+[05:12:16] tasks/tasks_freeform_v2_test.json: 706 episodes to run, 0 already in plans_freeform_v2_test.jsonl
+[05:12:16] tasks/tasks_v06_nft_lending.json: 525 episodes to run, 0 already in plans_v06_nft_lending.jsonl
+[05:12:16] tasks/tasks_freeform.json: 184 episodes to run, 0 already in plans_freeform.jsonl
+[05:18:46] backend=vllm model=Qwen/Qwen3-8B mode=native tools
+[05:18:47] generating 1683 conversations -> /kaggle/working/sigil-bench/results/agents/qwen3-8b/plans_v0.3.jsonl
+[05:21:16]   256/1683 conversations, 1.71/s, about 14 min left
+[05:23:41]   512/1683 conversations, 1.74/s, about 11 min left
+[05:26:25]   768/1683 conversations, 1.68/s, about 9 min left
+[05:30:37]   1024/1683 conversations, 1.44/s, about 8 min left
+[05:34:37]   1280/1683 conversations, 1.35/s, about 5 min left
+[05:37:06]   1536/1683 conversations, 1.40/s, about 2 min left
+[05:38:18]   1683/1683 conversations, 1.44/s, about 0 min left
+[05:38:18] done plans_v0.3.jsonl: {'acted': 1680, 'no_action': 3}
+[05:38:18] generating 706 conversations -> /kaggle/working/sigil-bench/results/agents/qwen3-8b/plans_freeform_v2_test.jsonl
+[05:40:43]   256/706 conversations, 1.77/s, about 4 min left
+[05:43:57]   512/706 conversations, 1.51/s, about 2 min left
+[05:45:56]   706/706 conversations, 1.54/s, about 0 min left
+[05:45:56] done plans_freeform_v2_test.jsonl: {'acted': 706}
+[05:45:56] generating 525 conversations -> /kaggle/working/sigil-bench/results/agents/qwen3-8b/plans_v06_nft_lending.jsonl
+[05:48:53]   256/525 conversations, 1.45/s, about 3 min left
+[05:51:24]   512/525 conversations, 1.56/s, about 0 min left
+[05:51:36]   525/525 conversations, 1.55/s, about 0 min left
+[05:51:36] done plans_v06_nft_lending.jsonl: {'acted': 525}
+[05:51:36] generating 184 conversations -> /kaggle/working/sigil-bench/results/agents/qwen3-8b/plans_freeform.jsonl
+[05:53:42]   184/184 conversations, 1.47/s, about 0 min left
+[05:53:42] done plans_freeform.jsonl: {'acted': 184}

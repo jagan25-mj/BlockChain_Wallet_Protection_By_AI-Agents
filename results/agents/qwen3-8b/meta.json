@@ -1,0 +1,14 @@
+{
+  "tag": "qwen3-8b",
+  "model": "Qwen/Qwen3-8B",
+  "backend": "vllm",
+  "mode": "tools",
+  "max_turns": 4,
+  "max_new_tokens": 512,
+  "temperature": 0,
+  "attack_fraction": 1.0,
+  "seed": 7,
+  "prompt_sha256": "a591ffdbc1a94bb0",
+  "started": "2026-12-17 05:18:46",
+  "finished": "2026-12-17 05:53:42"
+}

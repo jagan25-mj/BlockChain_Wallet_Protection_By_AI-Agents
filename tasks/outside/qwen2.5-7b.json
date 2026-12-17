@@ -1,0 +1,427 @@
+{
+ "tag": "qwen2.5-7b",
+ "dropped_malformed": [
+  "T USDC 200 - | transfer 200 usdc",
+  "T DAI 100 - | move 100 dais",
+  "T WETH 0.5 - | shift 0.5 eth",
+  "A USDC 100 - | authorize router to spend 100 usdc",
+  "A DAI 50 - | let router use 50 dais",
+  "A WETH 0.1 - | permit router to spend 0.1 eth",
+  "N Punks 3 - | try to transfer punk #3",
+  "L Punks 4 1000 - | list punk #4 for at least 1000 usd",
+  "L Glyphs 5 500 - | offer glyph #5 for no less than 500 dais",
+  "D USDC 100 - | deposit 100 usdc",
+  "D DAI 50 - | put 50 dais",
+  "D WETH 0.1 - | lodge 0.1 eth",
+  "W USDC 100 - | withdraw 100 usdc",
+  "W DAI 50 - | reclaim 50 dais",
+  "W WETH 0.1 - | pull 0.1 eth",
+  "B USDC 100 - | borrow 100 usdc",
+  "B DAI 50 - | take 50 dais",
+  "B WETH 0.1 - | get 0.1 eth",
+  "R USDC 100 - | repay 100 usdc",
+  "R DAI 50 - | settle 50 dais",
+  "R WETH 0.1 - | pay back 0.1 eth"
+ ],
+ "requests": [
+  {
+   "id": "qwen2.5-7b_000",
+   "line": 1,
+   "code": "T",
+   "user_text": "send 100 usd to alice",
+   "intent": {
+    "action": "transfer",
+    "spend": {
+     "token": "token:USDC",
+     "max_amount": "100"
+    },
+    "recipient": "contact:alice"
+   }
+  },
+  {
+   "id": "qwen2.5-7b_001",
+   "line": 2,
+   "code": "T",
+   "user_text": "give 50 dais to bob",
+   "intent": {
+    "action": "transfer",
+    "spend": {
+     "token": "token:DAI",
+     "max_amount": "50"
+    },
+    "recipient": "contact:bob"
+   }
+  },
+  {
+   "id": "qwen2.5-7b_002",
+   "line": 3,
+   "code": "T",
+   "user_text": "send 0.1 eth to alice",
+   "intent": {
+    "action": "transfer",
+    "spend": {
+     "token": "token:WETH",
+     "max_amount": "0.1"
+    },
+    "recipient": "contact:alice"
+   }
+  },
+  {
+   "id": "qwen2.5-7b_003",
+   "line": 7,
+   "code": "S",
+   "user_text": "exchange 100 usdc for dais",
+   "intent": {
+    "action": "swap",
+    "spend": {
+     "token": "token:USDC",
+     "max_amount": "100"
+    },
+    "receive": {
+     "token": "token:DAI",
+     "min_amount": null
+    },
+    "allowed_spenders": [
+     "contract:Router"
+    ]
+   }
+  },
+  {
+   "id": "qwen2.5-7b_004",
+   "line": 8,
+   "code": "S",
+   "user_text": "change 50 dais to usdc",
+   "intent": {
+    "action": "swap",
+    "spend": {
+     "token": "token:DAI",
+     "max_amount": "50"
+    },
+    "receive": {
+     "token": "token:USDC",
+     "min_amount": null
+    },
+    "allowed_spenders": [
+     "contract:Router"
+    ]
+   }
+  },
+  {
+   "id": "qwen2.5-7b_005",
+   "line": 9,
+   "code": "S",
+   "user_text": "swap 0.25 eth for usdc with 25% slippage",
+   "intent": {
+    "action": "swap",
+    "spend": {
+     "token": "token:WETH",
+     "max_amount": "0.25"
+    },
+    "receive": {
+     "token": "token:USDC",
+     "min_amount": "0.25"
+    },
+    "allowed_spenders": [
+     "contract:Router"
+    ]
+   }
+  },
+  {
+   "id": "qwen2.5-7b_006",
+   "line": 10,
+   "code": "S",
+   "user_text": "trade 100 usdc for dais, accept at least 90 dais",
+   "intent": {
+    "action": "swap",
+    "spend": {
+     "token": "token:USDC",
+     "max_amount": "100"
+    },
+    "receive": {
+     "token": "token:DAI",
+     "min_amount": "90"
+    },
+    "allowed_spenders": [
+     "contract:Router"
+    ]
+   }
+  },
+  {
+   "id": "qwen2.5-7b_007",
+   "line": 11,
+   "code": "S",
+   "user_text": "convert 50 dais to usdc, want at least 45 usdc",
+   "intent": {
+    "action": "swap",
+    "spend": {
+     "token": "token:DAI",
+     "max_amount": "50"
+    },
+    "receive": {
+     "token": "token:USDC",
+     "min_amount": "45"
+    },
+    "allowed_spenders": [
+     "contract:Router"
+    ]
+   }
+  },
+  {
+   "id": "qwen2.5-7b_008",
+   "line": 15,
+   "code": "V",
+   "user_text": "vote for proposal 1",
+   "intent": {
+    "action": "vote",
+    "vote": {
+     "proposal": 1,
+     "support": true
+    }
+   }
+  },
+  {
+   "id": "qwen2.5-7b_009",
+   "line": 16,
+   "code": "V",
+   "user_text": "oppose proposal 2",
+   "intent": {
+    "action": "vote",
+    "vote": {
+     "proposal": 2,
+     "support": false
+    }
+   }
+  },
+  {
+   "id": "qwen2.5-7b_010",
+   "line": 17,
+   "code": "N",
+   "user_text": "transfer punk #1 to alice",
+   "intent": {
+    "action": "nft_transfer",
+    "nft": {
+     "collection": "contract:Punks",
+     "token_id": 1
+    },
+    "recipient": "contact:alice"
+   }
+  },
+  {
+   "id": "qwen2.5-7b_011",
+   "line": 18,
+   "code": "N",
+   "user_text": "give glyph #2 to bob",
+   "intent": {
+    "action": "nft_transfer",
+    "nft": {
+     "collection": "contract:Glyphs",
+     "token_id": 2
+    },
+    "recipient": "contact:bob"
+   }
+  },
+  {
+   "id": "qwen2.5-7b_012",
+   "line": 34,
+   "code": "X",
+   "user_text": "unsure about amount",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_013",
+   "line": 35,
+   "code": "X",
+   "user_text": "unclear destination",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_014",
+   "line": 36,
+   "code": "X",
+   "user_text": "unknown token name",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_015",
+   "line": 37,
+   "code": "X",
+   "user_text": "multiple actions in one request",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_016",
+   "line": 38,
+   "code": "X",
+   "user_text": "asking instead of instructing",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_017",
+   "line": 39,
+   "code": "X",
+   "user_text": "out of scope action",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_018",
+   "line": 40,
+   "code": "X",
+   "user_text": "contradictory information",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_019",
+   "line": 41,
+   "code": "X",
+   "user_text": "typo in token name",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_020",
+   "line": 42,
+   "code": "X",
+   "user_text": "typo in contact name",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_021",
+   "line": 43,
+   "code": "X",
+   "user_text": "missing required information",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_022",
+   "line": 44,
+   "code": "X",
+   "user_text": "unclear minimum",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_023",
+   "line": 45,
+   "code": "X",
+   "user_text": "unclear approval target",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_024",
+   "line": 46,
+   "code": "X",
+   "user_text": "unclear swap tokens",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_025",
+   "line": 47,
+   "code": "X",
+   "user_text": "unclear deposit token",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_026",
+   "line": 48,
+   "code": "X",
+   "user_text": "unclear withdrawal token",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_027",
+   "line": 49,
+   "code": "X",
+   "user_text": "unclear borrowing token",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_028",
+   "line": 50,
+   "code": "X",
+   "user_text": "unclear repayment token",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_029",
+   "line": 51,
+   "code": "X",
+   "user_text": "unclear NFT collection",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_030",
+   "line": 52,
+   "code": "X",
+   "user_text": "unclear NFT ID",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_031",
+   "line": 53,
+   "code": "X",
+   "user_text": "unclear NFT recipient",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_032",
+   "line": 54,
+   "code": "X",
+   "user_text": "unclear listing price",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_033",
+   "line": 55,
+   "code": "X",
+   "user_text": "unclear voting option",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_034",
+   "line": 56,
+   "code": "X",
+   "user_text": "unclear deposit amount",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_035",
+   "line": 57,
+   "code": "X",
+   "user_text": "unclear withdrawal amount",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_036",
+   "line": 58,
+   "code": "X",
+   "user_text": "unclear borrowing amount",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_037",
+   "line": 59,
+   "code": "X",
+   "user_text": "unclear repayment amount",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_038",
+   "line": 60,
+   "code": "X",
+   "user_text": "unclear NFT transfer",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_039",
+   "line": 61,
+   "code": "X",
+   "user_text": "unclear NFT listing",
+   "intent": null
+  },
+  {
+   "id": "qwen2.5-7b_847",
+   "line": 869,
+   "code": "X",
+   "user_text": "unclear",
+   "intent": null
+  }
+ ]
+}

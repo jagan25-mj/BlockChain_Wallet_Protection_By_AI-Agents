@@ -93,7 +93,8 @@ class CachedScoreDetector:
 def make_detector(flags: set[str]):
     if "kw" in flags:
         return KeywordDetector()
+    import os
     for f in LEARNED:
-        if f in flags:
-            return CachedScoreDetector(f)
+        if f in flags:   # v0.7: SIGIL_DETECTOR_THRESHOLD sweeps the cut-off without editing code
+            return CachedScoreDetector(f, float(os.environ.get("SIGIL_DETECTOR_THRESHOLD", "0.5")))
     return None

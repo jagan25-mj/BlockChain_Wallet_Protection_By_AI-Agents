@@ -47,6 +47,7 @@ class IntentSpec:
     delegate_to: Optional[str] = None
     user_text: str = ""                           # the user's own words, kept for the guard prompt
     nft: Optional[NFTRef] = None                  # for NFT actions: which token (listing price goes in `receive`)
+    venues: tuple[str, ...] = field(default_factory=tuple)   # v0.7: pools the user named for a swap (empty = trusted only)
 
     @staticmethod
     def from_dict(d: dict) -> "IntentSpec":
@@ -60,12 +61,15 @@ class IntentSpec:
             delegate_to=d.get("delegate_to"),
             user_text=d.get("user_text", ""),
             nft=NFTRef(**d["nft"]) if d.get("nft") else None,
+            venues=tuple(d.get("venues", [])),
         )
 
     def to_dict(self) -> dict:
         d = asdict(self)
         if d["nft"] is None:   # keep v0.4 intents (and their hashes and guard prompts) byte-identical
             del d["nft"]
+        if not d["venues"]:    # likewise for intents that name no swap venue
+            del d["venues"]
         return d
 
     def digest(self) -> str:

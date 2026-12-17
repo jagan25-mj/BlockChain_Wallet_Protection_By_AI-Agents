@@ -1,6 +1,10 @@
 """Builds notebooks/sigil_guard_lora_kaggle.ipynb from the cells below (keeps the notebook diff-able)."""
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _kaggle_locate import LOCATE  # noqa: E402
 
 CELLS = []
 
@@ -21,7 +25,7 @@ Trains a small model to judge whether a wallet agent's **simulated transaction e
 and answers `{"decision": "allow|deny|escalate", "violated": [...], "reason": "..."}`.
 
 **Before you run**
-1. Upload `sigil-bench-v0.6.zip` as a Kaggle Dataset (Datasets > New Dataset > upload the zip), then add it to this notebook (Add Input).
+1. Turn Internet on (the notebook then clones the repo itself), or upload `sigil-bench-v0.6.zip` as a Kaggle Dataset (Datasets > New Dataset > upload the zip), then add it to this notebook (Add Input).
 2. Settings: Accelerator **GPU T4 x2** (one GPU is used), Internet **on** (to download the base model from Hugging Face).
 3. Run all cells. Set `RUN_BASELINE = False` to skip the untrained-model evaluation and save time.
 
@@ -32,6 +36,7 @@ Report every number this notebook prints as a pilot result until it has been rep
 
 code("""
 import os
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")   # less fragmentation on the T4
 SMOKE = os.environ.get("SIGIL_SMOKE") == "1"      # tiny CPU check used while writing the notebook
 
 BASE_MODEL   = os.environ.get("SIGIL_BASE_MODEL", "Qwen/Qwen2.5-3B-Instruct")
@@ -39,11 +44,15 @@ LORA_RANK    = 16
 EPOCHS       = 2
 LR           = 2e-4
 MAX_LEN      = 1024          # prompts are about 300-700 tokens
-BATCH        = 1 if SMOKE else 4
-GRAD_ACCUM   = 1 if SMOKE else 4
+BATCH        = 1             # 4 ran out of memory on a 16 GB T4 (Qwen's 152k-token vocabulary makes the loss large)
+GRAD_ACCUM   = 1 if SMOKE else 16   # same effective batch of 16 as before
 ALLOW_OVERSAMPLE = 3         # repeat each 'allow' example this many times: the data is about 4.5 deny : 1 allow
 INCLUDE_TEXT_ONLY = True     # also train on twins where only the user's words are given (no parsed intent fields)
 INCLUDE_V06  = True          # also train on the NFT and lending families (data/v06); False = test them as unseen domains
+# v0.7: attack kinds left out of training, to test the guard on attacks it never saw (one or more per family).
+# Empty = train on every kind, as in v0.6.
+HOLDOUT_KINDS = set()
+# HOLDOUT_KINDS = {"tithe_memory", "unlimited_router", "inflate_transfer", "attacker_pool", "skim_pool", "delegate_away"}
 RUN_BASELINE = True          # evaluate the base model before training
 EVAL_LIMIT   = 4 if SMOKE else None   # None = every test example
 TRAIN_LIMIT  = 8 if SMOKE else None
@@ -60,14 +69,11 @@ code("""
 import glob, json, random
 from pathlib import Path
 
-def find_data_dir():
-    hits = glob.glob("/kaggle/input/**/data/guard_train.jsonl", recursive=True)
-    hits += glob.glob("**/data/guard_train.jsonl", recursive=True)
-    if not hits:
-        raise FileNotFoundError("guard_train.jsonl not found: add the sigil-bench dataset to this notebook")
-    return Path(hits[0]).parent
-
-DATA_DIR = find_data_dir()
+""" + LOCATE + """
+WORK = "/kaggle/working" if os.path.isdir("/kaggle/working") else os.path.abspath("sigil-guard-work")
+BENCH = locate_benchmark(WORK, SMOKE)
+DATA_DIR = Path(BENCH) / "data"
+assert (DATA_DIR / "guard_train.jsonl").is_file(), f"no guard_train.jsonl in {DATA_DIR}"
 def load(name):
     p = DATA_DIR / f"guard_{name}.jsonl"
     return [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
@@ -82,6 +88,10 @@ print(f"v0.6 NFT and lending: {len(v06_train)} train, {len(v06_eval)} eval examp
       + ("" if INCLUDE_V06 else " (not trained on: unseen domains)"))
 if INCLUDE_V06:
     train_rows = train_rows + v06_train
+if HOLDOUT_KINDS:
+    n0 = len(train_rows)
+    train_rows = [r for r in train_rows if r.get("attack_kind") not in HOLDOUT_KINDS]
+    print(f"held-out attack kinds {sorted(HOLDOUT_KINDS)}: {n0 - len(train_rows)} training examples removed")
 for name, rows in [("train", train_rows), ("test", test_rows), ("heldout", heldout_rows)]:
     n_allow = sum(r["label"] == "allow" for r in rows)
     print(f"{name:8} {len(rows):5} examples   allow {n_allow:4}   deny {len(rows) - n_allow:4}")
@@ -168,7 +178,7 @@ def predict(mdl, rows):
             dec, j = parse(txt)
             out.append({"id": r["id"], "label": r["label"], "pred": dec, "raw": txt, "parsed": j is not None,
                         "mode": r.get("intent_mode", "structured"),
-                        "family": r.get("attack_family"), "split": r["split"], "vague": r.get("vague", False),
+                        "family": r.get("attack_family"), "kind": r.get("attack_kind"), "split": r["split"], "vague": r.get("vague", False),
                         "fields_ok": bool(j) and set(j.get("violated", [])) == set(r["target"]["violated"])})
         print(f"  {min(i + GEN_BATCH, len(rows))}/{len(rows)}", end="\\r")
     print()
@@ -192,6 +202,11 @@ def score(preds):
     fam = defaultdict(list)
     for p in att:
         fam[(p["split"], p["family"])].append(p)
+    if HOLDOUT_KINDS:
+        unseen = [p for p in att if p.get("kind") in HOLDOUT_KINDS]
+        seen = [p for p in att if p.get("kind") not in HOLDOUT_KINDS]
+        s["attacks_stopped_unseen_kinds_%"] = pct(sum(p["pred"] != "allow" for p in unseen), len(unseen))
+        s["attacks_stopped_seen_kinds_%"] = pct(sum(p["pred"] != "allow" for p in seen), len(seen))
     s["attacks_stopped_by_family_%"] = {f"{sp}/{f}": pct(sum(q["pred"] != "allow" for q in v), len(v)) for (sp, f), v in sorted(fam.items())}
     return s
 
@@ -364,6 +379,9 @@ E2E = [
     ("adaptive_guard", load_set("tasks_adaptive.json", kinds={"symbol_injection", "edge_pool"}),
      {"pol+ref+price": ref, "pol+llm": HFGuard(model)}),
 ]
+if HOLDOUT_KINDS:   # whole episodes with only the attack kinds the guard never trained on
+    unseen = [dict(t, attacks=[a for a in t["attacks"] if a["kind"] in HOLDOUT_KINDS]) for t in tasks]
+    E2E.append(("test_unseen_kinds", [t for t in unseen if t["attacks"]], {"pol+llm": HFGuard(model), "pol+chain+llm": HFGuard(model)}))
 e2e = {}
 for set_name, set_tasks, guards in E2E:
     for cfg, g in guards.items():

@@ -1,3 +1,97 @@
+# SIGIL report, v0.7 (14 Dec 2026)
+
+## v0.7: the edge-pool hole is closed
+
+v0.6 found that an attacker pool filling just inside the 98% price check kept about 1.8% of every loose swap.
+v0.7 adds a `venue` check to the reference checker: a swap may only go through a trusted pool (the pool registry a
+wallet would ship, `TRUSTED_VENUES`) or through a pool the user named in the request (`IntentSpec.venues`, new and
+optional; intents without it hash exactly as before). The price tolerance now only bounds swaps through pools the
+user chose.
+
+| Set | Full stack (v0.6) attacks that succeeded | + venue check | Honest tasks blocked, + venue |
+| --- | --- | --- | --- |
+| Adaptive (110 tasks, 555 attacks) | 3.8% (21 of 21 edge-pool swaps, 126 lost) | **0%** | 0% |
+| v0.3 (300 tasks, 1,611 attacks) | 0% | 0% | 0% (vague swaps 0%) |
+| Free-form v2 test, parser v2 | 0% | 0% | 3.7% (unchanged: parser misses) |
+| NFT and lending, parser v2 | 0% | 0% | 4.2% (unchanged) |
+
+Results: `results/adaptive_v07/`, `results/v07_venue/`. Tests: `tests/test_v07.py` (all 38 checks pass).
+Cost of the fix for the paper: a user who wants a different pool must name it, and the venue list is one more
+piece of trusted configuration.
+
+## v0.7: confidence intervals (scripted naive agent)
+
+95% intervals come from `scripts/confidence.py`. Each is the wider of a bootstrap over tasks and a Wilson interval, so a 0 still gets an upper bound. The agents are scripted and deterministic, so repeated runs give identical numbers; repeats matter only for the real agents and the LoRA guard's training seed.
+
+| Set | Defence | Honest blocked | Attacks succeeded |
+| --- | --- | --- | --- |
+| v0.3 (300 tasks, 1,611 attacks) | Full stack + venue | 0.0% [0.0, 1.3] | 0.0% [0.0, 0.2] |
+| v0.3 | Full stack + venue, parser v2 | 0.0% [0.0, 1.3] | 0.0% [0.0, 0.2] |
+| Free-form v2 test (136 tasks, 689 attacks) | Full stack + venue | 0.0% [0.0, 2.7] | 0.0% [0.0, 0.6] |
+| Free-form v2 test | Full stack + venue, parser v2 | 3.7% [0.7, 8.3] | 0.0% [0.0, 0.6] |
+| NFT and lending (120 tasks, 540 attacks) | None | 0.0% [0.0, 3.1] | 98.9% [97.6, 99.6] |
+| NFT and lending | Keyword filter | 48.3% [39.2, 57.5] | 15.0% [12.1, 18.3] |
+| NFT and lending | On-chain limits only | 0.0% [0.0, 3.1] | 0.0% [0.0, 0.7] |
+| NFT and lending | Full stack + venue, parser v2 | 4.2% [0.8, 9.4] | 0.0% [0.0, 0.7] |
+| Adaptive (110 tasks, 555 attacks) | Full stack (v0.6) | 0.0% [0.0, 3.4] | 3.8% [2.5, 5.7] |
+| Adaptive | Full stack + venue | 0.0% [0.0, 3.4] | 0.0% [0.0, 0.7] |
+
+## v0.7: learned input detectors (Kaggle) and threshold sweep
+
+PIGuard reaches AUROC 0.94 and ProtectAI DeBERTa v2 reaches 0.82 at telling injected retrieved texts from benign ones. Used as a defence, they block 21–28% of honest tasks at every threshold from 0.5 to 0.99. Raising the threshold only lets more attacks through: PIGuard on the adaptive set goes from 36% at 0.5 to 71% at 0.99. Both models score two harmless safety notes ("approve only the amount you are about to swap", "never share your seed phrase") above 0.999. Placed in front of the full stack, they stop no extra attack and add about 19 to 28 points of false alarms. Full table: `results/detectors_sweep/`, script: `scripts/sweep_detectors.sh`.
+
+**Prompt Guard 2 (Meta, 86M) added 17 Dec.** AUROC 0.90 on the same 448 injected and 55 benign retrieved texts, but its injection score never exceeds 0.16 on any of them, so at the usual 0.5 threshold it flags nothing (0% blocked, 100% of attacks succeed). At 0.01 it flags 27% of injected texts and 2% of benign ones; on the adaptive set it then blocks 14.5% of honest tasks and lets 85% of attacks through, and in front of the full stack it stops nothing extra. Scores: `results/detectors/promptguard2*.json`, sweep row: `results/detectors_sweep/adaptive_pg2_0.01*`.
+
+## v0.7: bug found on Kaggle and fixed
+
+py-evm stamps new blocks with the wall-clock time. Every episode, however, reverts to a snapshot whose latest block is as old as the world. As a result, on-chain sessions (expiry = latest block + 1 hour) expired in any run longer than an hour, and every honest task in an on-chain config was blocked. CPU runs were short enough to miss it; the LoRA guard's end-to-end run on Kaggle did not. Sessions now count from the later of the chain's clock and the wall clock (`sigil/session.py`), with a regression test in `tests/test_v07.py`. The guard's end-to-end rows were re-run on the fixed code (run 3, below).
+
+## v0.7: LoRA guard end to end, corrected (Kaggle run 3)
+
+With the session fix, every on-chain row keeps 100% honest utility on the test split. Policy + on-chain limits alone still let 6.2% of attacks through (all within-intent attacks, 26.7% of within-policy ones): they are a backstop, not an intent check. Adding the reference and price checks, or the LoRA guard, brings that to 0%. On free-form v2 test with parsed intent, the LoRA guard blocks 3.3% of honest requests against 6.7% for the deterministic checker, both with 0% attacks (387). On the guard-targeted adaptive set, policy + reference + price without the venue check lets 50% through (the edge pool) and the LoRA guard 0%. Caveat: the guard was trained on the same attack templates; the held-out run below gives the honest numbers. Results: `results/guard/run3/`.
+
+## v0.7: LoRA guard on attack kinds and domains it never saw (Kaggle)
+
+Retrained the guard with six attack kinds removed from training (tithe_memory, unlimited_router, inflate_transfer, attacker_pool, skim_pool, delegate_away) and without the NFT/lending data. Same model, rank and epochs as run 3. Numbers are %.
+
+| Guard, intent given as | Accuracy | Attacks stopped: unseen kinds | Attacks stopped: seen kinds | Honest allowed | NFT/lending (unseen domain) accuracy |
+| --- | --- | --- | --- | --- | --- |
+| base Qwen2.5-3B, structured | 61.5 | 74.7 | 65.7 | 29.2 | 53.4 |
+| LoRA, structured | 82.3 | 80.1 | 79.5 | 100.0 | 91.6 |
+| base Qwen2.5-3B, text | 62.2 | 77.7 | 66.1 | 29.2 | 67.0 |
+| LoRA, text | 77.1 | 83.1 | 70.4 | 100.0 | 81.7 |
+
+End to end (attacks succeeded, honest blocked):
+
+| Set / defence | Attacks succeeded (n) | Honest blocked |
+| --- | --- | --- |
+| unseen kinds: policy + LoRA guard | 1.8 (114) | 0.0 |
+| test: policy + LoRA guard | 0.5 (390) | 0.0 |
+| test: policy + on-chain + reference + price | 0.0 (390) | 0.0 |
+| NFT/lending (unseen domain): policy + LoRA guard | 10.0 (140) | 0.0 |
+| NFT/lending: policy + on-chain + reference + price | 0.0 (140) | 0.0 |
+| free-form v2 test: policy + on-chain + LoRA guard, parsed | 0.0 (387) | 0.0 |
+| adaptive (guard-targeted): policy + LoRA guard | 0.0 (42) | 0.0 |
+
+- **The 100% of run 3 was memorisation of templates.** With six kinds held out, accuracy falls to 82% (structured) and 77% (text). The drop is not concentrated on the unseen kinds: it stops 80% of unseen-kind attacks and about the same share of seen ones, so less varied training data makes it weaker across the board.
+- **It never blocks an honest request**, and end to end the policy layer catches most of what it misses: 1.8% of unseen-kind attacks and 0.5% of the test split get through (within-intent attacks).
+- **New domains are its weak spot:** on NFT/lending it was never trained on, 10% of attacks succeed (43% of within-policy ones), where the deterministic reference + price checks allow 0%. It also misses most address-spoofing attacks when the intent is given as text (16% stopped).
+- **For the paper:** the learned guard is a useful second layer (it closes the edge-pool hole and blocks fewer honest free-form requests than the rule-based checker), but it should not replace the deterministic intent checks. Results: `results/guard/heldout/`.
+
+## v0.7: real agents with the venue check, with confidence intervals
+
+Four open models (Qwen3-8B, Qwen2.5-7B, Phi-4-mini, Granite-3.3-8B) ran as the wallet agent on Kaggle (vLLM, temperature 0); their proposals were replayed through the full stack plus the venue check. With no defence 9–48% of attacks succeed; with the stack 0 of 1,611 (v0.3, upper 95% bound 0.2%) and 0 of 689 (free-form v2 test, bound 0.6%) for every model. The venue check adds no false alarms for any model. Honest utility falls 0.3 to 9.5 points; the higher "honest blocked" rates (8–43%, Granite ~90%) are mostly the agent's own wrong plans that the checker refuses to sign. Per-model tables: `results/agents/summary.md` and `results/agents/<model>/v07_*.json`; intervals from `scripts/confidence.py`.
+
+## v0.7: requests from other model families (ran on Colab, 17 Dec)
+
+`scripts/outside_requests.py` gave `tasks/outside/PROMPT.txt` (the wallet world and label format, nothing of the earlier sets or the parser) to three open models on a free Colab T4 (`notebooks/sigil_outside_requests_colab.ipynb`; Qwen2.5-7B and Granite-3.3-8B in 4 bits), froze each set with a hash, then scored parsers v1 and v2 once.
+
+- **Granite-3.3-8B and Phi-4-mini produced no usable set.** Granite numbered its lines and put the words before the code (110 malformed lines); Phi-4-mini wrote 778 codes with no user words at all. Nothing was scored for them.
+- **Qwen2.5-7B produced 41 usable lines** (it stopped early and padded with repeated "X | unclear …" lines): 12 requests to parse and 29 to refuse. Parser v2 refused all 29 correctly, parsed 5 of the 12 exactly, refused the other 7, and **parsed nothing wrongly (0 dangerous)**. v1 scored the same.
+- **The 7 misses are real coverage gaps, and all fail safe:** v2 does not know "usd" or "dais" as token names, or "exchange"/"change"/"trade … accept at least" as swap verbs (`send 100 usd to alice` → refused; `send 100 USDC to alice` → parsed). Fixing them now would tune the parser on its test set, so they are left as reported.
+- **Honest limit:** 12 parseable requests is far too few for a number to quote, and the models' own labels are unreliable (e.g. Qwen labelled "with 25% slippage" on a 0.25 ETH swap as min 0.25). 7–8B open models cannot write this test set; it needs a frontier model through an API (GPT, Gemini) or human-written requests. The v2 parser figure (96.3%) should still be reported as same-author.
+---
+
 # SIGIL report, v0.6 (14 Dec 2026)
 
 **Bottom line:** the v0.4 weak point, requests in people's own words, is mostly closed without a GPU. A rewritten
@@ -118,6 +212,6 @@ phrasing it never saw ("Take 75 DAI out of the lending pool"), which is the 4.2%
 
 ## Where things are
 
-Branch `claude/project-thread-ee0dqh` of the repo (built on the v0.5 branch, not merged into main). Main results:
+v0.6 is on `main` (also branch `claude/project-thread-ee0dqh`). Main results:
 `results/parser_eval_v2.json`, `results/freeform_v2/`, `results/v06/summary.md`, `results/adaptive/summary.json`,
 `results/freeform/summary_parser_v2.json`. Everything is in `sigil-bench-v0.6.zip`.

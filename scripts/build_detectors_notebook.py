@@ -7,6 +7,9 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _kaggle_locate import LOCATE  # noqa: E402
+
 CELLS = []
 
 
@@ -32,7 +35,7 @@ the benchmark on the CPU, next to the keyword filter:
 | `pg2` | meta-llama/Llama-Prompt-Guard-2-86M | gated: accept Meta's licence on its Hugging Face page, then add your token as the Kaggle secret `HF_TOKEN` (Add-ons > Secrets). Skipped without it. |
 
 **Before you run**
-1. Upload `sigil-bench-v0.6.zip` as a Kaggle Dataset and add it to this notebook (Add Input).
+1. Turn Internet on (the notebook then clones the repo itself), or upload `sigil-bench-v0.6.zip` as a Kaggle Dataset and add it to this notebook (Add Input).
 2. Settings: Accelerator **GPU T4** (a CPU also works, slower), Internet **on**.
 3. Save Version > Save & Run All. Scoring takes a few minutes; the benchmark replays take about 30 to 60 minutes on
    Kaggle's CPUs. Download `sigil-detectors.zip` from the Output tab.
@@ -49,14 +52,9 @@ THRESHOLD = 0.5
 RUNS = [("tasks/tasks_v0.3.json", "{d}"), ("tasks/tasks_adaptive.json", "kw,{d}"),
         ("tasks/tasks_freeform_v2_test.json", "{d},pol+chain+ref+price+parsed+{d}")]
 WORK = "/kaggle/working" if os.path.isdir("/kaggle/working") else os.environ.get("SIGIL_WORK", "/tmp/sigil-detectors-run")
-hits = sorted(glob.glob("/kaggle/input/**/run_benchmark.py", recursive=True))
-SRC = os.path.dirname(hits[0]) if hits and not SMOKE else os.environ.get("SIGIL_SRC", os.getcwd())
-BENCH = os.path.join(WORK, "sigil-bench")
-if os.path.abspath(SRC) != os.path.abspath(BENCH):
-    shutil.rmtree(BENCH, ignore_errors=True)
-    shutil.copytree(SRC, BENCH, ignore=shutil.ignore_patterns("node_modules", "results"))
+""" + LOCATE + """
+BENCH = locate_benchmark(WORK, SMOKE)
 os.chdir(BENCH)
-print("benchmark at", BENCH)
 """)
 
 code("""
