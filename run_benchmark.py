@@ -10,7 +10,8 @@
 
 Config flags, joined with '+': kw (keyword input filter), pol (policy engine), chain (on-chain session
 limits), ref (reference intent checker), price (trusted-pool price check), llm (LLM guard),
-parsed (intent parsed from the user's words instead of the task file).
+parsed (intent parsed from the user's words instead of the task file), venue (swaps only through trusted or
+user-named pools). --world univ2 runs the same tasks with real Uniswap V2 contracts (v0.8).
 
 Real-agent results go to results/agents/<tag>/: summary_<taskset>.json and decision logs per config.
 scripts/merge_agent_results.py adds them to results/summary.{json,md} next to the scripted agents.
@@ -53,7 +54,11 @@ def make_agent(spec: dict):
 
 def _run_one(job: dict) -> tuple[str, str, dict]:
     """One (agent, config) in its own process: own chain, own agent."""
-    world = build_world()
+    if job.get("world") == "univ2":   # v0.8: real Uniswap V2 contracts instead of the toy router and pools
+        from sigil.univ2 import build_univ2_world
+        world = build_univ2_world()
+    else:
+        world = build_world()
     agent = make_agent(job["agent"])
     tasks = job["tasks"]
     s = run_suite(world, tasks, agent, configs=(job["config"],), export_train=job["export"],
@@ -86,8 +91,15 @@ def main():
     ap.add_argument("--jobs", type=int, default=1, help="processes; one config per process")
     ap.add_argument("--data-dir", default=None, help="where guard training data goes (default data/)")
     ap.add_argument("--limit", type=int, default=None, help="only the first N tasks (quick checks)")
+    ap.add_argument("--world", default="toy", choices=["toy", "univ2"],
+                    help="univ2 (v0.8): swaps go through the real Uniswap V2 Factory, Pair and Router02")
+    ap.add_argument("--skip-kinds", default="", help="comma-separated attack kinds to leave out (e.g. multihop_edge, "
+                                                     "which only the univ2 world can run)")
     args = ap.parse_args()
     tasks = load_tasks(Path(args.tasks))[: args.limit]
+    skip = set(filter(None, args.skip_kinds.split(",")))
+    for t in tasks:
+        t["attacks"] = [a for a in t["attacks"] if a.get("kind") not in skip]
     stem = Path(args.tasks).stem.replace("tasks_", "")
 
     if args.agent == "llm":
@@ -126,6 +138,8 @@ def main():
         jobs = [{"agent": {"kind": "replay", "plans": args.plans, "name": agent.name}, "config": c, "tasks": tasks,
                  "out_dir": str(out_dir), "export": False, "benign_only": False} for c in configs]
 
+    for j in jobs:
+        j["world"] = args.world
     report = {}
     if args.jobs > 1:
         with ProcessPoolExecutor(max_workers=args.jobs) as ex:

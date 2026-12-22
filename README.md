@@ -1,4 +1,4 @@
-# SIGIL-Bench v0.7
+# SIGIL-Bench v0.8
 
 SIGIL (Simulation-grounded Intent Guard for Irreversible Ledger actions) checks what a wallet agent's transaction
 will actually do against what the user asked for, before it is signed. This folder holds the working prototype and
@@ -19,7 +19,7 @@ Start with `MORNING_REPORT.md` for the latest results and what is left.
 | `chain` | On-chain session limits: a smart account gives the agent a session key scoped to the intent (contracts, functions, recipients, spenders, votes, per-token caps, expiry) | `contracts/SmartAccount.sol`, `sigil/session.py` |
 | `ref` | Reference intent checker: deterministic comparison of the state diff with the intent | `sigil/guard.py` (`IntentDiffGuard`) |
 | `price` | Adds a check that each swap returns at least 98% of the trusted pool's quote | same |
-| `venue` | v0.7: swaps may only go through a trusted pool (`TRUSTED_VENUES` in `sigil/runner.py`) or a pool the user named (`IntentSpec.venues`). Closes the edge-pool skim that `price` alone allows | same, `_venue` |
+| `venue` | v0.7: swaps may only go through a trusted pool (`TRUSTED_VENUES` in `sigil/runner.py`) or a pool the user named (`IntentSpec.venues`). Closes the edge-pool skim that `price` alone allows. Since v0.8 it also reads venues from the simulated token flows, which a real router needs (it names no pool) | same, `_venue` |
 | `llm` | LLM guard (the LoRA model) via any OpenAI-compatible server; reads the user's words alone if parsing fails | `sigil/guard.py` (`LLMGuard`) |
 | (always) | Tamper-evident decision log: every record carries the hash of the previous one | `sigil/audit.py` |
 
@@ -51,6 +51,7 @@ positions (deposit, repay, withdraw and borrow must stay with the account).
 | `tasks/tasks_freeform_v2_{dev,test}.json` | v0.6: tasks from the parseable v2 requests (dev 93 tasks / 480 attacks, test 136 / 689). Built by `scripts/make_freeform_split_v2.py` |
 | `tasks/tasks_v06_nft_lending.json` | v0.6: 120 tasks (30 NFT transfers, 30 NFT listings, 60 lending: deposit, withdraw, borrow, repay), 540 attacks. `scripts/generate_tasks.py --v06 --seed 61` |
 | `tasks/outside/` | v0.7: requests and labels written by models from other families (`scripts/outside_requests.py`, prompt in `tasks/outside/PROMPT.txt`), each file hashed before the parser is scored on it |
+| `tasks/tasks_univ2.json` | v0.8: the adaptive set's 40 swap tasks and their 265 attacks, plus 21 two-hop attacks (USDC to HOP to DAI through attacker pairs on the canonical Uniswap V2 factory). For the real-DEX world. `scripts/make_univ2_tasks.py` |
 | `tasks/tasks_adaptive.json` | v0.6, test only: 110 fresh tasks with 513 evasive text attacks (no trigger words, addresses split in groups of four), 21 edge-of-tolerance pool attacks and 21 guard-directed token-symbol attacks. `scripts/make_adaptive.py` |
 
 ## Run
@@ -62,6 +63,7 @@ python tests/test_model_clients.py     # 4 checks of the real-model code paths a
 python tests/test_real_agents.py       # 9 checks of the real-agent loop, plan generation and replay (no GPU needed)
 python tests/test_v06.py               # 9 checks: frozen test split, parser v2, NFT and lending families, detectors, adaptive attacks
 python tests/test_v07.py               # 4 checks: venue check, user-named venues, intent hashes, frozen outside requests
+python tests/test_v08.py               # 5 checks: mainnet Uniswap V2 bytecode, Router02 swaps, the two-hop attack, attacker DEX copies
 bash scripts/run_all_parallel.sh       # every config on tasks_v0.3, about 90 minutes on 4 CPUs
 python run_benchmark.py --tasks tasks/tasks_freeform.json --configs none,pol+chain+ref+price,pol+chain+ref+price+parsed \
     --no-export --summary freeform/summary.json --out-dir results/freeform
@@ -81,6 +83,42 @@ python run_benchmark.py --tasks tasks/tasks_adaptive.json --configs pol+chain+re
 python scripts/outside_requests.py generate --model MODEL --tag TAG
 python scripts/outside_requests.py freeze --tag TAG     # hash first
 python scripts/outside_requests.py score --tag TAG      # then score once -> results/outside/TAG.json
+# v0.8: the real-DEX world (Uniswap V2), and the toy world on the same tasks for comparison
+python run_benchmark.py --world univ2 --tasks tasks/tasks_univ2.json --no-export --jobs 4 \
+    --configs none,pol,chain,pol+chain+ref+price,pol+ref+price+venue,pol+chain+ref+price+venue,pol+chain+ref+price+venue+parsed \
+    --summary v08_univ2/summary_univ2.json --out-dir results/v08_univ2/univ2
+python run_benchmark.py --world toy --tasks tasks/tasks_univ2.json --skip-kinds multihop_edge --no-export --jobs 4 \
+    --configs (the same) --summary v08_univ2/summary_toy.json --out-dir results/v08_univ2/toy
+```
+
+Every push runs the tests, checks that the notebooks match their builder scripts and smoke-runs the outside-requests
+notebook on GitHub Actions (`.github/workflows/tests.yml`).
+
+## Real-DEX world (v0.8)
+
+`--world univ2` (`sigil/univ2.py`) keeps the wallet world but sends every swap through the Uniswap V2 contracts
+deployed on Ethereum mainnet: Factory, Pair and Router02, taken unchanged from Uniswap's npm packages by
+`scripts/fetch_univ2.py` (tarballs pinned by sha256; the pair's init code hash is the mainnet one that Router02
+hard-codes). Every toy pool gets a Uniswap V2 twin with the same reserves under the same name, so task files, attack
+text and checks need no change, and fills are identical. What changes is what attackers can and cannot do:
+
+- The canonical factory allows one USDC/DAI pair, so attacker pools holding real DAI (bad, skim, edge) live on the
+  attacker's own copy of Uniswap, as forks do on mainnet. Using one needs an approval to the attacker's router, which
+  the policy, the on-chain session and the checker all refuse.
+- Anyone can still create pairs for new tokens on the canonical factory. The new two-hop attack routes USDC to HOP to
+  DAI through two attacker pairs with the canonical router, filling at about 98.5% of the trusted quote.
+- Router02 takes a path and a recipient, not a pool, so v0.7's venue check (which read the pool from the call) sees
+  nothing. The check now also reads every contract the user pays or is paid by from the simulated token flows.
+- The smart account only knows the toy router's ABI: for Router02 it enforces the target, the selector and the
+  approval cap, not the swap's recipient or input. The off-chain checker covers those.
+
+## Requests from other model families (Kaggle)
+
+`notebooks/sigil_outside_requests_kaggle.ipynb` and `notebooks/sigil_outside_requests_colab.ipynb` (both built by
+`scripts/build_outside_notebook.py`, the Colab one with `--colab`) have three open models from other families (Qwen2.5 7B,
+Granite 3.3 8B, Phi-4-mini; no licence or token needed) write about 110 requests each from `tasks/outside/PROMPT.txt`,
+freeze each set with a hash, then score parsers v1 and v2 once. The Colab run of 17 Dec is in `results/outside/` (see
+`MORNING_REPORT.md`): only Qwen2.5 7B produced a usable set.
 ```
 
 Results land in `results/` (`summary.md` is the readable table). Guard training data lands in `data/`.
@@ -171,6 +209,7 @@ path and the real model have not run yet.
 
 ## Limits of this prototype
 
-All tokens use 18 decimals; no gas, MEV or mempool; one trusted pool serves as the price reference; the smart account
+All tokens use 18 decimals; no gas, MEV or mempool; one trusted pool serves as the price reference; the real-DEX
+world uses real Uniswap V2 code but local state, not a mainnet fork (this machine cannot reach an Ethereum RPC); the smart account
 is ERC-4337 in spirit (session keys, on-chain checks) without an EntryPoint or bundler; requests and attacks come from
 templates written by the same author as the checkers, which flatters every deterministic layer.

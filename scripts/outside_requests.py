@@ -15,7 +15,8 @@ but shows no request from the earlier sets and nothing of the parser. Then:
   python scripts/outside_requests.py generate --model gemini-3-flash --tag gemini-3-flash
   python scripts/outside_requests.py freeze --tag gemini-3-flash
   python scripts/outside_requests.py score --tag gemini-3-flash
-  # on a GPU (Kaggle): --backend vllm --model Qwen/Qwen2.5-7B-Instruct --tag qwen2.5-7b
+  # on a GPU (Kaggle): --backend vllm --model Qwen/Qwen2.5-7B-Instruct --tag qwen2.5-7b --max-tokens 4500
+  # or the ready-made notebook notebooks/sigil_outside_requests_kaggle.ipynb (four open models, about 30 minutes)
 
 The generating model also writes the labels, and it can get them wrong. `score` therefore lists every
 disagreement; read them and count how many are label errors before quoting a number.
@@ -72,7 +73,7 @@ def generate(a):
     if a.backend == "openai":
         be = backends.OpenAIBackend(model=a.model, native_tools=False, max_tokens=a.max_tokens, timeout=600)
     elif a.backend == "vllm":   # on a GPU, e.g. inside the Kaggle notebooks
-        be = backends.VLLMBackend(a.model, native_tools=False, max_tokens=a.max_tokens)
+        be = backends.VLLMBackend(a.model, native_tools=False, max_tokens=a.max_tokens, max_model_len=a.max_model_len)
     else:   # transformers; --load-in-4bit fits a 7-8B model on one 15 GB GPU (Colab's free T4)
         be = backends.HFBackend(a.model, native_tools=False, max_tokens=a.max_tokens, load_in_4bit=a.load_in_4bit)
     out = be.generate([[{"role": "user", "content": PROMPT.read_text()}]])[0]
@@ -137,6 +138,7 @@ def main():
     ap.add_argument("--model")
     ap.add_argument("--backend", choices=["openai", "vllm", "hf"], default="openai")
     ap.add_argument("--max-tokens", type=int, default=12000)
+    ap.add_argument("--max-model-len", type=int, default=8192, help="vllm only: prompt plus answer")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--load-in-4bit", action="store_true", help="hf backend only: 4-bit NF4 weights")
     a = ap.parse_args()

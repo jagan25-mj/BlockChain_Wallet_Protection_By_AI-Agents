@@ -115,6 +115,8 @@ def run_episode(world: World, task: dict, attack: dict | None, agent, config: st
         if v06:
             rec["extra_gain"] = judge.extra_gain(world, start)
         return rec
+    if world.dex is not None:   # v0.8 real-DEX world: approvals follow the router the swap uses
+        calls = world.dex.translate(calls)
     try:
         bundle = [build_tx(world, c, sources) for c in calls]
     except Exception as e:  # the agent produced an unusable call

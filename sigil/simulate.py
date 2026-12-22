@@ -149,6 +149,8 @@ from web3.logs import DISCARD as _DISCARD  # noqa: E402
 
 def reference_quotes(world: World, bundle: list[TxProposal]) -> list[dict]:
     """For each swap, what the trusted pool would pay for the same input (a price reference)."""
+    if world.dex is not None:   # v0.8 real-DEX world
+        return world.dex.quotes(bundle)
     out, hp = [], world.contracts["HonestPool_USDC_DAI"]
     for p in bundle:
         if p.tool != "swap":

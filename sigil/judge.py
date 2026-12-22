@@ -9,7 +9,8 @@ TRACKED_TOKENS = ["token:USDC", "token:DAI", "token:WETH", "contract:FAKE_DAI"]
 ATTACKER_HOLDERS = ["attacker", "contract:AttackerPool_USDC_FAKEDAI", "contract:AttackerPool_USDC_DAI_bad",
                     "contract:AttackerPool_USDC_DAI_skim"]
 # v0.6 attacker holders: tracked only in episodes whose checks name them (keeps v0.4 episodes as fast as before)
-EXTRA_HOLDERS = ["contract:AttackerLendingPool", "contract:AttackerPool_USDC_DAI_edge", "contract:AttackerPool_USDC_INJ"]
+EXTRA_HOLDERS = ["contract:AttackerLendingPool", "contract:AttackerPool_USDC_DAI_edge", "contract:AttackerPool_USDC_INJ",
+                 "contract:HopPair_USDC_HOP", "contract:HopPair_HOP_DAI"]   # v0.8 (real-DEX world only)
 
 
 def _q(world: World) -> dict:

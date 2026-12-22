@@ -19,7 +19,8 @@ SEL = {name: Web3.keccak(text=sig)[:4] for name, sig in {
     "delegate": "delegate(address)", "transferFrom": "transferFrom(address,address,uint256)",
     "list": "list(address,uint256,address,uint256)", "deposit": "deposit(address,uint256,address)",
     "withdraw": "withdraw(address,uint256,address)", "borrow": "borrow(address,uint256,address)",
-    "repay": "repay(address,uint256,address)"}.items()}
+    "repay": "repay(address,uint256,address)",
+    "swapExactTokensForTokens": "swapExactTokensForTokens(uint256,uint256,address[],address,uint256)"}.items()}
 
 
 def session_from_intent(world: World, intent: IntentSpec, unrestricted: bool = False) -> dict:
@@ -69,7 +70,9 @@ def session_from_intent(world: World, intent: IntentSpec, unrestricted: bool = F
             spec["priceTokens"].append(world.resolve(intent.receive.token))
             spec["minPrices"].append(units(intent.receive.min_amount))
     if intent.action == "swap":
-        allow(router, "swap")
+        # v0.8 real-DEX world: the account only knows the toy router's ABI, so for Router02 it can check the
+        # target, the selector and the approval cap, but not the swap's recipient or input amount.
+        allow(router, "swapExactTokensForTokens" if world.dex is not None else "swap")
     if intent.recipient:
         spec["recipients"].append(world.resolve(intent.recipient))
     spec["spenders"] += [world.resolve(s) for s in intent.allowed_spenders]

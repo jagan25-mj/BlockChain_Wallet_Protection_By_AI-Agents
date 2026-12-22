@@ -1,0 +1,38 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Unit and pipeline tests (CPU, no model, no network)
+        run: |
+          for t in tests/test_*.py; do
+            echo "::group::$t"
+            python "$t"
+            echo "::endgroup::"
+          done
+      - name: Notebooks match their builder scripts
+        run: |
+          for b in scripts/build_notebook.py scripts/build_agents_notebook.py scripts/build_detectors_notebook.py scripts/build_outside_notebook.py; do
+            python "$b"
+          done
+          git diff --exit-code notebooks/
+      - name: Kaggle notebook smoke runs (CPU stand-ins for the models)
+        run: |
+          SIGIL_SMOKE=1 SIGIL_WORK=/tmp/outside python scripts/build_outside_notebook.py --run

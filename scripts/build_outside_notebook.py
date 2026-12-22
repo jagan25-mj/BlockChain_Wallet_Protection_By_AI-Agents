@@ -14,7 +14,7 @@ from _kaggle_locate import LOCATE  # noqa: E402
 
 CELLS = []
 COLAB = "--colab" in sys.argv
-COLAB_REF = "v0.7-venue-and-outside-requests"
+COLAB_REF = "main"
 
 
 def md(s):
@@ -67,10 +67,15 @@ def sh(*cmd, check=True):
     return subprocess.run(list(cmd), check=check)
 
 sh(sys.executable, "-m", "pip", "install", "-q", "-r", "requirements.txt")
-sh(sys.executable, "-m", "pip", "install", "-q", "-U", "transformers", "accelerate", "sentencepiece")
-import torch
-assert SMOKE or torch.cuda.is_available(), "No GPU: Runtime > Change runtime type > T4 GPU, then run again"
-gpu_gb = torch.cuda.get_device_properties(0).total_memory / 2**30 if torch.cuda.is_available() else 0
+if not SMOKE:
+    sh(sys.executable, "-m", "pip", "install", "-q", "-U", "transformers", "accelerate", "sentencepiece")
+try:
+    import torch
+    has_gpu = torch.cuda.is_available()
+except ImportError:      # CPU smoke run without torch installed
+    torch, has_gpu = None, False
+assert SMOKE or has_gpu, "No GPU: Runtime > Change runtime type > T4 GPU, then run again"
+gpu_gb = torch.cuda.get_device_properties(0).total_memory / 2**30 if has_gpu else 0
 FOUR_BIT = 0 < gpu_gb < 20          # one 15 GB T4: 7-8B models only fit in 4 bits
 if FOUR_BIT:
     sh(sys.executable, "-m", "pip", "install", "-q", "-U", "bitsandbytes")
@@ -114,3 +119,7 @@ out = Path(__file__).resolve().parent.parent / "notebooks" / ("sigil_outside_req
                                                                 else "sigil_outside_requests_kaggle.ipynb")
 out.write_text(json.dumps(nb, indent=1))
 print("wrote", out)
+
+if "--run" in sys.argv:   # CPU smoke run (CI): SIGIL_SMOKE=1 SIGIL_WORK=/tmp/outside python scripts/build_outside_notebook.py --run
+    src = "\n\n".join("".join(c["source"]) for c in CELLS if c["cell_type"] == "code")
+    exec(compile(src, str(out), "exec"), {"__name__": "__main__"})

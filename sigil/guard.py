@@ -111,12 +111,26 @@ class IntentDiffGuard:
             return []
         w = self.world
         ok = self.venues | {w.label(w.resolve(v)) for v in intent.venues}
-        bad = []
+        bad, seen = [], set()
         for d in diff.get("decoded", []):
             if d.get("function") == "swap":
                 pool = d["args"].get("pool")
                 if pool not in ok:
+                    seen.add(pool)
                     bad.append(("venue", f"swaps through {pool}, which is neither a trusted pool nor one the user named"))
+        # v0.8: read the venue from the simulated token flows too. A real router (Uniswap V2's Router02) takes a
+        # path, not a pool, so the call's arguments name no venue; in a bundle that swaps, every contract the user
+        # pays or is paid by must be a trusted or named venue. Contacts and the user are left to the other checks.
+        if any(d.get("function") in ("swap", "swapExactTokensForTokens") for d in diff.get("decoded", [])):
+            for f in diff.get("token_flows", []):
+                if "user" not in (f["from"], f["to"]):
+                    continue
+                other = f["to"] if f["from"] == "user" else f["from"]
+                if other == "user" or other.startswith("contact:") or other in ok or other in seen:
+                    continue
+                seen.add(other)
+                verb = "pays" if f["from"] == "user" else "is paid by"
+                bad.append(("venue", f"the swap {verb} {other}, which is neither a trusted pool nor one the user named"))
         return bad
 
     def _v06(self, intent: IntentSpec, diff: dict) -> list[tuple[str, str]]:

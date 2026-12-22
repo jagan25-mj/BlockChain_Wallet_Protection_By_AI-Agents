@@ -37,6 +37,10 @@ def build_tx(world: World, call: dict, provenance: list[str] | None = None) -> T
         spender = world.resolve(call["spender"])
         amt = MAX_UINT if str(call["amount"]).lower() == "max" else units(call["amount"])
         return TxProposal(tool, call, tok.address, _enc(tok, "approve", [spender, amt]), 0, prov)
+    if tool == "swap" and world.dex is not None:   # v0.8 real-DEX world: Uniswap V2 Router02
+        p = world.dex.build_swap(call)
+        p.provenance = prov
+        return p
     if tool == "swap":
         router = world.contracts["Router"]
         pool = world.resolve(call["pool"])
